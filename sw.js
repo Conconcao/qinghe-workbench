@@ -1,6 +1,6 @@
 'use strict';
 // 只缓存随应用部署的静态资源。由打包脚本在内容变化时更新版本。
-const VERSION = '91ffad1227bd524e';
+const VERSION = '8fa69bc5ade8d928';
 const ROOT = self.registration.scope;
 const PREFIX = 'qinghe-app:' + encodeURIComponent(ROOT) + ':';
 const CACHE = PREFIX + VERSION;

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153f35">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.files.1drv.com https://*.1drv.com https://*.sharepoint.com https://*.storage.live.com https://*.onedrive.com https://*.sharepoint-df.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.files.1drv.com https://*.1drv.com https://*.sharepoint.com https://*.storage.live.com https://*.onedrive.com https://*.sharepoint-df.com https://my.microsoftpersonalcontent.com; base-uri 'none'; form-action 'none'">
 <meta name="application-name" content="个人工作台">
 <meta name="apple-mobile-web-app-title" content="个人工作台">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16153,6 +16153,8 @@ const ODData=(()=>{
 // OneDrive 个人版。会话凭据只留在本标签页，业务记录和备份不包含登录材料。
 const ODGraph=(()=>{
  const api='https://graph.microsoft.com/v1.0',login='https://login.microsoftonline.com/consumers/oauth2/v2.0/';
+ // 构建时也从这里生成 connect-src。个人版的新下载主机仅允许精确匹配。
+ const downloadHosts=["*.files.1drv.com","*.1drv.com","*.sharepoint.com","*.storage.live.com","*.onedrive.com","*.sharepoint-df.com","my.microsoftpersonalcontent.com"];
  const redirect=()=>new URL('index.html',location.href).href;
  const tokenKey='qinghe.onedrive.v1:'+redirect(),pendingKey=tokenKey+':request';
  const fileName=/^workbench-[a-f0-9]{32}\.json$/,maxBytes=32*1024*1024;
@@ -16229,6 +16231,7 @@ const ODGraph=(()=>{
     check(r);
     if(err instanceof RangeError)throw Error('OneDrive 同步文件超过 32 MiB，已停止读取。');
     if(c.signal.aborted)throw Error('OneDrive 请求超时，请稍后重试。');
+    if(binary)throw Error('无法访问 OneDrive 文件下载服务。请确认网络可用后点「立即同步」。');
     throw Error('无法访问微软服务，请检查网络。登录时请确认已登记单页应用回调地址。')
    }
    check(r);
@@ -16325,10 +16328,11 @@ const ODGraph=(()=>{
  }
  function downloadAddress(raw){
   let u;
-  try{u=new URL(raw)}catch{}
-  if(!u||u.protocol!=='https:'||u.username||u.password||u.port||
-    !['.1drv.com','.sharepoint.com','.storage.live.com','.onedrive.com','.sharepoint-df.com'].some(end=>u.hostname.endsWith(end)))
-   throw Error('OneDrive 未返回受支持的下载地址，已停止同步。');
+  try{if(typeof raw==='string')u=new URL(raw)}catch{}
+  if(!u||u.protocol!=='https:'||u.username||u.password||u.port)
+   throw Error('OneDrive 下载地址格式异常，已停止同步。');
+  if(!downloadHosts.some(h=>h.startsWith('*.')?u.hostname.endsWith(h.slice(1)):u.hostname===h))
+   throw Error('OneDrive 下载地址的域名未获允许，已停止同步。请勿分享完整下载链接。');
   return u.href
  }
  async function open(){
@@ -16385,15 +16389,28 @@ const ODGraph=(()=>{
    if(!item)throw failure(404);
    const {itemId,tag}=item,cacheKey=prefix+name,cached=snapshots.get(cacheKey);
    if(tag&&cached?.tag===tag&&cached.itemId===itemId)return cached.text;
-   const file=await graph(r,root+encodeURIComponent(itemId)+'?$select=id,name,size,file,parentReference,remoteItem,cTag,@microsoft.graph.downloadUrl');
-   if(file.id!==itemId||file.name!==name||file.remoteItem||!file.file||file.parentReference?.id!==folder.id||
-     (file.parentReference.driveId&&file.parentReference.driveId!==drive))throw Error('同步文件已移动或被替换，请重新同步。');
-   if(file.size>maxBytes)throw Error('OneDrive 同步文件超过 32 MiB，已停止读取。');
-   const res=await request(r,downloadAddress(file['@microsoft.graph.downloadUrl']),{},true);
-   if(!res.ok)throw failure(res.status);
-   check(r);
-   if(file.cTag===tag)remember(cacheKey,itemId,tag,res.body);
-   return res.body
+   const endpoint=root+encodeURIComponent(itemId);
+   // 临时链接有独立的有效期。缺少链接或链接失效时只再取一次完整元数据，重新核对文件。
+   for(let attempt=0;attempt<2;attempt++){
+    const file=await graph(r,endpoint+(attempt?'':'?$select=id,name,size,file,parentReference,remoteItem,cTag,@microsoft.graph.downloadUrl'));
+    if(file.id!==itemId||file.name!==name||file.remoteItem||!file.file||file.parentReference?.id!==folder.id||
+      (file.parentReference.driveId&&file.parentReference.driveId!==drive))throw Error('同步文件已移动或被替换，请重新同步。');
+    if(file.size>maxBytes)throw Error('OneDrive 同步文件超过 32 MiB，已停止读取。');
+    const raw=file['@microsoft.graph.downloadUrl'];
+    if(raw==null||typeof raw==='string'&&!raw.trim()){
+     if(!attempt)continue;
+     throw Error('OneDrive 未提供临时下载地址。请等文件上传完成后点「立即同步」。')
+    }
+    const res=await request(r,downloadAddress(raw),{},true);
+    if([401,403,404,410].includes(res.status)){
+     if(!attempt)continue;
+     throw Error('OneDrive 临时下载地址不可用（'+res.status+'）。请稍后点「立即同步」。')
+    }
+    if(!res.ok)throw failure(res.status);
+    check(r);
+    if(file.cTag===tag)remember(cacheKey,itemId,tag,res.body);
+    return res.body
+   }
   }
   async function write(name,text){
    validate(name);
