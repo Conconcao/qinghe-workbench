@@ -1,0 +1,16 @@
+{
+  "name": "个人工作台",
+  "short_name": "个人工作台",
+  "lang": "zh-CN",
+  "description": "管理账本、日程、阅读笔记和个人计划。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f3",
+  "theme_color": "#153f35",
+  "icons": [
+    { "src": "./icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "./icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}
