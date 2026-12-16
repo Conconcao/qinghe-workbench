@@ -3535,6 +3535,9 @@ dialog.od-dialog{width:min(548px,calc(100% - 24px));color:#203e34;--green:#1c594
 .od-list label{display:flex;gap:9px;align-items:center;border-bottom:1px solid #edf1ed;min-height:44px;cursor:pointer}
 .od-list small{margin-left:auto;font-size:12px;color:#577062}
 .od-list input,.od-opt input{width:18px;height:18px;accent-color:#205343;flex-shrink:0;appearance:auto;margin:0}
+.od-trust{padding:8px 14px 13px;background:#f1f7f4;border-radius:12px}
+.od-trust .od-opt{min-height:40px;cursor:pointer;color:#1d5143}
+.od-trust .od-help{font-size:13px}
 .od-version pre{font:13px/1.6 monospace;white-space:pre-wrap;word-break:break-all;max-height:25vh;overflow:auto;margin:7px 0}
 @media(max-width:1130px) and (min-width:941px){.hub header{gap:9px}.hub .hub-title{gap:7px}.hub .hub-title span{display:none}.hub .hub-date{font-size:13px}}
 @media(max-width:940px){.hub .od-actions{grid-area:2/2/3/3;gap:7px}.hub .od-top{font-size:13px}}
@@ -16150,7 +16153,7 @@ const ODData=(()=>{
  }
  return Object.freeze({modules,validate,blank:id=>source(id).blank(),demo:id=>source(id).demo()})
 })();
-// OneDrive 个人版。会话凭据只留在本标签页，业务记录和备份不包含登录材料。
+// 默认只在当前窗口登录。仅在用户选择保持登录后，在本浏览器单独保存加密的刷新令牌。
 const ODGraph=(()=>{
  const api='https://graph.microsoft.com/v1.0',login='https://login.microsoftonline.com/consumers/oauth2/v2.0/';
  // 构建时也从这里生成 connect-src。个人版的新下载主机仅允许精确匹配。
@@ -16199,22 +16202,122 @@ const ODGraph=(()=>{
   for(const c of active)c.abort();
   forget(tokenKey);forget(pendingKey)
  }
+ const deviceKey=tokenKey+':device',exitKey=tokenKey+':exit';
+ const epoch=()=>{try{return localStorage.getItem(exitKey)||''}catch{return ''}};
+ let warning='';
+ function device(){
+  try{
+   const d=JSON.parse(localStorage.getItem(deviceKey));
+   if(d&&/^[a-f0-9]{32}$/.test(d.id)&&/^[\w-]{43}$/.test(d.ref)&&validClient(d.clientId)&&validMode(d.mode))return d
+  }catch{}
+  return null
+ }
+ function trusted(id,clientId,mode){
+  const d=device();
+  return !!d&&d.id===id&&d.clientId===clientId&&d.mode===mode
+ }
+ // 登录材料和工作台数据分库存放。密钥不可导出，同源脚本仍有权调用它。
+ function vault(op,ref,value){
+  return new Promise((resolve,reject)=>{
+   const req=indexedDB.open(deviceKey,1);
+   req.onupgradeneeded=()=>req.result.createObjectStore('auth');
+   req.onblocked=req.onerror=()=>reject(Error('无法打开登录存储。'));
+   req.onsuccess=()=>{
+    const db=req.result;
+    try{
+     const tx=db.transaction('auth',op==='get'?'readonly':'readwrite'),os=tx.objectStore('auth');
+     const q=op==='put'?os.put(value,ref):os[op](ref);
+     tx.oncomplete=()=>{db.close();resolve(q.result)};
+     tx.onabort=()=>{db.close();reject(Error('登录存储不可用。'))}
+    }catch(e){db.close();reject(e)}
+   }
+  })
+ }
+ function binding(d){
+  return new TextEncoder().encode(JSON.stringify([tokenKey,d.id,d.clientId,d.mode,d.ref]))
+ }
+ async function unseal(d){
+  const v=await vault('get',d.ref);
+  if(!v||v.key?.extractable!==false)throw Error();
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv,additionalData:binding(d)},v.key,v.box);
+  const x=JSON.parse(new TextDecoder().decode(plain));
+  if(!x||typeof x.refresh!=='string'||!x.refresh||!Number.isFinite(x.issued))throw Error();
+  return x
+ }
+ async function removeSaved(d){
+  if(!d||device()?.ref!==d.ref)return;
+  localStorage.removeItem(deviceKey);
+  await vault('delete',d.ref).catch(()=>{warning='已停止自动登录，浏览器未能删除加密缓存。'})
+ }
+ async function signout(id){
+  logout();warning='';
+  const d=device();
+  if(id){
+   localStorage.setItem(exitKey,random());
+   if(d?.id===id)await removeSaved(d)
+  }
+ }
+ // 必须先由同步模块核对微软账号的云盘及目录。新授权和令牌轮换共用此入口。
+ async function bind(id,explicit=false){
+  const s=readSession(tokenKey),r=revision;
+  if(!s||(!explicit&&!s.keep))return;
+  const old=device(),d={id,clientId:s.clientId,mode:s.mode,ref:s.ref||random()};
+  if(s.ref&&(old?.ref!==s.ref||!trusted(id,s.clientId,s.mode)))throw oauthFailure();
+  if(!s.refresh){
+   warning='本次授权未提供保持登录所需的凭据。请重新登录授权。';
+   store(tokenKey,{...s,keep:false});return
+  }
+  try{
+   const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+   const iv=crypto.getRandomValues(new Uint8Array(12));
+   const plain=new TextEncoder().encode(JSON.stringify({refresh:s.refresh,issued:s.issued||Date.now()}));
+   const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:binding(d)},key,plain);
+   check(r);
+   await vault('put',d.ref,{key,iv,box});
+   if((await unseal(d)).refresh!==s.refresh)throw Error();
+   check(r);
+   if(device()?.ref!==old?.ref||epoch()!==(s.epoch||''))throw Error();
+   if(!s.ref)localStorage.setItem(deviceKey,JSON.stringify(d));
+   store(tokenKey,{...s,ref:d.ref,keep:false});
+   warning='';
+   if(old&&old.ref!==d.ref)await vault('delete',old.ref).catch(()=>{})
+  }catch{
+   if(device()?.ref!==d.ref)await vault('delete',d.ref).catch(()=>{});
+   check(r);
+   warning='此浏览器未能保存登录。当前窗口仍可同步，请检查是否使用了无痕模式或限制了网站存储。';
+   store(tokenKey,{...s,keep:false})
+  }
+ }
+ async function restore(id,clientId,mode){
+  if(session()||!trusted(id,clientId,mode))return;
+  const d=device(),r=revision;
+  let x;
+  try{x=await unseal(d)}catch{
+   check(r);await removeSaved(d);
+   throw Error('本机的登录凭据已不可用，请重新登录授权。个人记录仍保留在本机。')
+  }
+  check(r);
+  if(device()?.ref!==d.ref)throw oauthFailure();
+  await exchange(r,{...d,...x,epoch:epoch()},{grant_type:'refresh_token',refresh_token:x.refresh})
+ }
  function session(){
   const s=readSession(tokenKey);
+  if(s&&((s.epoch||'')!==epoch()||s.ref&&s.ref!==device()?.ref)){forget(tokenKey);return null}
   return validClient(s?.clientId)&&validMode(s.mode)&&s.access&&(s.refresh||s.expires>Date.now())?{clientId:s.clientId,mode:s.mode}:null
  }
- async function start(clientId,mode){
+ async function start(clientId,mode,keep=false,profile='',silent=false,canLeave=()=>true){
   available();
   if(!validClient(clientId)||!validMode(mode))throw Error('请填写微软应用的客户端 ID，并选择同步目录。');
   if(navigator.onLine===false)throw Error('当前处于离线状态，请联网后再登录。');
   const verifier=random(),state='wbod_'+random(),r=revision;
   const challenge=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
-  check(r);logout();
+  check(r);if(!canLeave())return false;
+  logout();warning='';
   const route=/^#[a-z0-9/_-]{1,240}$/i.test(location.hash)?location.hash:'';
-  store(pendingKey,{clientId,mode,route,state,verifier,uri:redirect(),time:Date.now()});
+  store(pendingKey,{clientId,mode,keep,profile,silent,epoch:epoch(),route,state,verifier,uri:redirect(),time:Date.now()});
   const params=new URLSearchParams({client_id:clientId,response_type:'code',redirect_uri:redirect(),response_mode:'query',
-    scope:scope(mode),state,prompt:'select_account',code_challenge:challenge,code_challenge_method:'S256'});
-  location.assign(login+'authorize?'+params)
+    scope:scope(mode),state,prompt:silent?'none':'select_account',code_challenge:challenge,code_challenge_method:'S256'});
+  location.assign(login+'authorize?'+params);return true
  }
  // 所有请求禁止跨域重定向。预授权下载链接不接收登录令牌，也不会持久化。
  async function request(r,url,init,binary=false){
@@ -16232,7 +16335,7 @@ const ODGraph=(()=>{
     if(err instanceof RangeError)throw Error('OneDrive 同步文件超过 32 MiB，已停止读取。');
     if(c.signal.aborted)throw Error('OneDrive 请求超时，请稍后重试。');
     if(binary)throw Error('无法访问 OneDrive 文件下载服务。请确认网络可用后点「立即同步」。');
-    throw Error('无法访问微软服务，请检查网络。登录时请确认已登记单页应用回调地址。')
+    throw Error('暂时无法访问微软服务，请检查网络后点「立即同步」。')
    }
    check(r);
    if(binary&&new Blob([text]).size>maxBytes)throw Error('OneDrive 同步文件超过 32 MiB，已停止读取。');
@@ -16242,11 +16345,12 @@ const ODGraph=(()=>{
   }finally{clearTimeout(timer);active.delete(c)}
  }
  function oauthFailure(code){
+  if(['interaction_required','login_required','consent_required','account_selection_required'].includes(code))return Error('微软需要你确认身份，请点「登录授权」。本机记录已保留。');
   if(code==='access_denied')return Error('授权已取消或被拒绝，未连接 OneDrive。');
   if(code==='invalid_scope')return Error('微软未授予所选目录的权限，请核对应用的委托权限。');
   if(['invalid_client','unauthorized_client','invalid_request'].includes(code))return Error('请核对客户端 ID、个人微软账号支持和单页应用回调地址。');
   if(['server_error','temporarily_unavailable'].includes(code))return Error('微软登录服务暂时不可用，请稍后再试。');
-  return Error('微软登录已失效，请重新连接 OneDrive。')
+  return Error('微软授权已失效，请点「登录授权」继续同步。')
  }
  async function exchange(r,config,grant){
   const {clientId,mode}=config;
@@ -16256,15 +16360,26 @@ const ODGraph=(()=>{
   check(r);
   const data=result.body;
   if(!result.ok){
-   if(result.status===429||result.status>=500)throw oauthFailure('temporarily_unavailable');
-   forget(tokenKey);throw oauthFailure(data?.error)
+   if(result.status===429||result.status>=500||['temporarily_unavailable','server_error'].includes(data?.error))throw oauthFailure('temporarily_unavailable');
+   forget(tokenKey);
+   const problem=oauthFailure(data?.error),d=device();
+   if(config.ref&&d?.ref===config.ref){
+    // 过期的授权只允许在安全的启动时机尝试一次无提示登录。撤销授权时要求本人确认。
+    const codes=Array.isArray(data?.error_codes)?data.error_codes.map(Number):[];
+    if(data?.error==='invalid_grant'&&!codes.includes(50173)&&
+      (codes.includes(700084)||codes.includes(700082)||!codes.length&&Date.now()-config.issued>=86400000))problem.expired=d;
+    await removeSaved(d);check(r)
+   }
+   throw problem
   }
   if(!data?.access_token||!/^Bearer$/i.test(data.token_type)||!(Number(data.expires_in)>0))throw Error('微软授权返回的信息不完整，请重新登录。');
+  if((config.epoch||'')!==epoch()||config.ref&&device()?.ref!==config.ref)throw oauthFailure();
   store(tokenKey,{clientId,mode,access:data.access_token,refresh:data.refresh_token||config.refresh||'',
+    epoch:epoch(),issued:config.issued||Date.now(),keep:!!(config.keep||config.ref),ref:config.ref,
     expires:Date.now()+Number(data.expires_in)*1000});
   return data.access_token
  }
- async function callback(){
+ async function callback(profile=''){
   const q=new URLSearchParams(location.search),state=q.get('state');
   if(!state?.startsWith('wbod_')||(!q.has('code')&&!q.has('error')))return false;
   const s=readSession(pendingKey),matching=!!s&&s.state===state&&q.getAll('state').length===1;
@@ -16279,17 +16394,18 @@ const ODGraph=(()=>{
    throw Error('无法匹配这次登录，请在发起登录的工作台窗口重新连接。');
   forget(pendingKey);
   const age=Date.now()-s.time;
-  if(!(age>=0&&age<15*60*1000)||!validMode(s.mode)||!validClient(s.clientId)||!/^[\w-]{43}$/.test(s.verifier))
+  if(!(age>=0&&age<15*60*1000)||!validMode(s.mode)||!validClient(s.clientId)||!/^[\w-]{43}$/.test(s.verifier)||
+    (s.profile||'')!==profile||(s.epoch||'')!==epoch())
    throw Error('登录请求已过期，请重新连接 OneDrive。');
   if(q.has('error'))throw oauthFailure(q.get('error'));
   if(!q.get('code')||q.getAll('code').length!==1)throw Error('微软登录回调无效，请重新连接。');
   await exchange(revision,s,{grant_type:'authorization_code',code_verifier:s.verifier,code:q.get('code'),redirect_uri:s.uri});
-  return true
+  return s.silent?'silent':true
  }
  async function token(r,failed=''){
   check(r);
   const s=readSession(tokenKey);
-  if(!s?.access)throw oauthFailure();
+  if(!s?.access||!session())throw oauthFailure();
   if(s.access!==failed&&s.expires>Date.now()+60000)return s.access;
   if(!s.refresh){
    if(!failed&&s.expires>Date.now())return s.access;
@@ -16318,7 +16434,8 @@ const ODGraph=(()=>{
    check(r);
    if(res.status===401){
     if(!attempt){bearer=await token(r,bearer);continue}
-    forget(tokenKey)
+    const d=device(),s=readSession(tokenKey);forget(tokenKey);
+    if(s?.ref&&s.ref===d?.ref)await removeSaved(d)
    }
    if(res.status===404&&missing)throw Error(missing);
    if(!res.ok)throw failure(res.status);
@@ -16424,7 +16541,7 @@ const ODGraph=(()=>{
   }
   return {id,label,list,read,write}
  }
- return {redirect,start,callback,session,logout,open}
+ return {redirect,start,callback,session,logout,open,bind,restore,signout,trusted,exitKey,warning:()=>warning}
 })();
 
 // 用上次共同版本识别新增、修改和删除。任何无法确认的合并均交由用户决定。
@@ -16583,7 +16700,7 @@ const OneDesk=(()=>{
    if(serialized.length<300000)put(k,serialized);else localStorage.removeItem(k)
   }catch{try{localStorage.removeItem(k)}catch{}}
  }
- // IndexedDB 只保存经用户授权的文件夹句柄。用户记录在 localStorage。
+ // 此数据库只保存经用户授权的文件夹句柄。用户记录在 localStorage。
  async function handleDB(mode,id,value){
   return new Promise((resolve,reject)=>{
    const q=indexedDB.open('qhw-pages-handles',1);
@@ -16625,16 +16742,22 @@ const OneDesk=(()=>{
   return {...c,id:await hash(c.id),kind:'graph'}
  }
  let handle=null,review=null,authFlow=false;
- async function current(){
+ const remembered=()=>P?.kind==='graph'&&ODGraph.trusted(P.id,get(K+'client'),P.mode);
+ async function current(rememberNow=false){
   isActive();
   if(P.kind==='disk'){
    handle=handle||await handleDB('get',P.id);
    check(handle,'请重新选择原 OneDrive 文件夹。');
    return disk(handle,P.id)
   }
-  check(ODGraph.session(),'请登录微软账号以继续同步。未上传的记录已保存在本机。');
-  const c=await graph();
-  check(c.id===P.id,'当前微软账号或目录已变更。请断开原连接后再切换。');return c
+  if(!ODGraph.session())await ODGraph.restore(P.id,get(K+'client'),P.mode);
+  check(ODGraph.session(),'请点「登录授权」继续同步。未上传的记录已保存在本机。');
+  const c=await graph();isActive();
+  if(c.id!==P.id||ODGraph.session()?.mode!==P.mode){
+   await ODGraph.signout(P.id);
+   fail('当前微软账号或目录与原连接不符。请点「登录授权」选择原账号。')
+  }
+  await ODGraph.bind(P.id,rememberNow);isActive();return c
  }
  function validated(obj,name){
   const writer=filename.exec(name)?.[1];
@@ -16773,6 +16896,14 @@ const OneDesk=(()=>{
  function message(e){
   return e.name==='QuotaExceededError'?'浏览器存储空间不足。请先备份个人数据并清理可用空间。':e.name==='NotAllowedError'?'没有文件夹读写权限，请重新授权。':e.name==='NotFoundError'?'未找到原文件或目录，请检查 OneDrive 同步状态。':e.name==='SyntaxError'?'文件结构无法识别。请使用工作台导出的完整备份。':e.message||'未能连接，请稍后重试。'
  }
+ // 只允许刚启动且用户尚未操作的窗口跳转。编辑中、恢复前台、手动同步均不自动离开页面。
+ const launched=Date.now();
+ let initialSync=P?.kind==='graph'&&!paused&&!new URLSearchParams(location.search).has('state');
+ const stayHere=()=>{initialSync=false};
+ if(initialSync)for(const e of ['pointerdown','keydown','input','touchstart','hashchange','pagehide','visibilitychange'])
+  addEventListener(e,stayHere,{once:true,capture:true,passive:true});
+ const mayRedirect=()=>initialSync&&Date.now()-launched<20000&&!paused&&S.same()&&navigator.onLine&&
+  !document.hidden&&!modal.open&&window.top===window&&!document.querySelector('form:focus-within,[contenteditable="true"]:focus');
  async function sync(manual=false){
   if(!P||authFlow||paused||!S.same()||isDialog()&&mode!=='home')return;
   if(busy){again=true;return}
@@ -16781,9 +16912,16 @@ const OneDesk=(()=>{
    if(P.kind==='graph'&&!navigator.onLine)fail('当前离线，联网后会自动重试。');
    if(navigator.locks)await navigator.locks.request('qinghe-write-'+P.id,run);else await run();
    if(manual&&!postpone&&!conflicts.length)notify(P.kind==='disk'?'已与本机文件夹核对':'已与 OneDrive 同步')
-  }catch(e){syncError=message(e)}
+  }catch(e){
+   syncError=message(e);
+   const d=e.expired;
+   if(d&&!manual&&d.id===P.id&&d.clientId===get(K+'client')&&d.mode===P.mode&&mayRedirect()){
+    try{await ODGraph.start(d.clientId,d.mode,true,P.id,true,mayRedirect)}
+    catch(err){syncError=message(err)}
+   }
+  }
   finally{
-   busy=false;refresh();update();
+   initialSync=false;busy=false;refresh();update();
    if(isDialog()&&mode==='home'&&!$('#od-import',modal)){
     const scroll=modal.scrollTop,focus=modal.contains(document.activeElement)?document.activeElement?.dataset?.od:null;
     home();
@@ -16819,7 +16957,7 @@ const OneDesk=(()=>{
   if(!P||!S.same())return 0;
   try{const allowed=new Set(scope());return mods.filter(m=>allowed.has(m.id)&&S.row(m.key)?.dirty).length}catch{return 0}
  }
- const badge=()=>!P?'本机模式':!S.same()?'请刷新':busy?'同步中':conflicts.length?'处理冲突':paused?'已暂停':syncError?'需处理':postpone?'待接收':undelivered()?'待上传':!last?'待同步':P.kind==='disk'?'已连接文件夹':'已同步';
+ const badge=()=>!P?'本机模式':!S.same()?'请刷新':busy?'同步中':conflicts.length?'处理冲突':paused?'已暂停':syncError?'需处理':P.kind==='graph'&&!ODGraph.session()?(remembered()?'待同步':'待登录'):postpone?'待接收':undelivered()?'待上传':!last?'待同步':P.kind==='disk'?'已连接文件夹':'已同步';
  function update(){
   status=badge();
   for(const el of $$('[data-od-status]')){
@@ -16851,7 +16989,11 @@ const OneDesk=(()=>{
    if(diskMode){
     html+=section('本机文件夹','OneDrive 客户端负责云端传输。请在系统托盘中确认上传状态。',btn('permission','重新授权',false,busy?'disabled':''))
    }else{
-    html+=section('个人微软账号',ODGraph.session()?'会话有效。重新打开应用后可能需要再次登录。':'此窗口需要重新登录，才能继续读写 OneDrive。',btn('login','登录授权',false,busy?'disabled':''))
+    const signed=!!ODGraph.session(),saved=remembered(),disabled=busy?'disabled':'';
+    const line=saved?'已开启保持登录。重新打开时会自动尝试恢复，微软仍可能要求验证身份。':signed?'仅在当前窗口登录。选择「保持登录」可在此浏览器加密保存授权，仅建议在私人设备上开启。':'使用原微软账号登录，勾选「在此设备上保持登录」可在下次打开时自动恢复。';
+    html+=section('个人微软账号',line,signed&&!saved?btn('remember','保持登录',true,disabled):!signed?btn('login','登录授权',true,disabled):'');
+    if(ODGraph.warning())html+=note(esc(ODGraph.warning()),'od-warn');
+    if(signed||saved)html+='<div class="od-pair">'+(signed?btn('login','重新授权',false,disabled):'')+btn('signout','退出登录',false,disabled)+'</div>'
    }
    html+=section('同步范围','仅个人空间。示例数据、设备偏好和登录凭据不上传。',btn('scope','选择工作台',false,busy?'disabled':''));
    if(!paused)html+=section('切换到本机模式','保留这台设备上当前连接的本地缓存。',btn('disconnect','断开连接',false,busy?'disabled':''));
@@ -16873,6 +17015,8 @@ const OneDesk=(()=>{
    `<label class="field"><span>应用程序（客户端）ID</span><input id="od-client" type="text" autocomplete="off" maxlength="48" placeholder="从微软应用概述复制 36 位 ID" value="${esc(client)}" required></label>
     <label class="field"><span>同步文件夹</span><select id="od-location" ${P?'disabled':''}><option value="folder">我的文件 / 个人工作台</option><option value="app" ${app?'selected':''}>应用专用文件夹 · 权限更小</option></select></label>
     <p class="od-help" id="od-perms">${permissionText(app)}</p>
+    <div class="od-trust"><label class="od-opt"><input type="checkbox" id="od-remember" ${remembered()?'checked':''}><strong>在此设备上保持登录</strong></label>
+     ${hint('仅建议在私人设备上开启。授权加密保存在此浏览器，能解锁设备的人也能使用同步。可随时在工作台退出登录。')}</div>
     <details class="od-how" ${client?'':'open'}><summary>在哪里找到客户端 ID？</summary>
      <ol><li>在 <a href="https://entra.microsoft.com/" target="_blank" rel="noreferrer">Microsoft Entra 管理中心</a> 打开「应用注册」。首次使用选择「新注册」。需要有注册应用的权限。</li>
      <li>名称可填「个人工作台」，支持的账号类型选「仅限个人 Microsoft 帐户」或包含个人帐户的类型。</li>
@@ -16952,6 +17096,7 @@ const OneDesk=(()=>{
   isActive();
   const writer=previous||S.id();
   if(c.kind==='disk')await handleDB('put',c.id,c.handle);
+  if(c.kind==='graph')await ODGraph.bind(c.id);
   isActive();
   check((get(K+'device.'+c.id)||null)===previous,'连接配置已更改，请重新选择。');
   if(include){
@@ -16963,7 +17108,7 @@ const OneDesk=(()=>{
   }
   put(K+'device.'+c.id,writer);put(K+c.id+'.scope',JSON.stringify(ids));localStorage.removeItem(K+c.id+'.pause');
   put(S.activeKey,JSON.stringify({kind:c.kind,label:c.label,id:c.id,writer,mode:c.kind==='graph'?ODGraph.session()?.mode:null}));
-  reload('已启用同步，正在核对个人记录')
+  reload(ODGraph.warning()||'已启用同步，正在核对个人记录')
  }
  function conflictPage(i=0){
   const item=conflicts[i];if(!item)return home();
@@ -16989,6 +17134,21 @@ const OneDesk=(()=>{
    put(meta('scope'),JSON.stringify(keys));conflicts=[];home();later(200);notify('已更新同步范围');return
   }
   if(a==='login'){authPage();return}
+  if(a==='remember'){
+   check(P?.kind==='graph'&&ODGraph.session()&&!busy,'请先完成微软登录和同步。');
+   authFlow=true;
+   try{
+    await current(true);home();
+    if(remembered())notify('已开启保持登录，下次打开会自动尝试同步')
+   }finally{authFlow=false}
+   return
+  }
+  if(a==='signout'){
+   confirmBox('退出工作台的微软登录？',note('将删除此浏览器保存的同步授权，保留本机记录、目录设置和 OneDrive 文件。重新登录后可继续同步。'),async()=>{
+    check(!busy,'同步进行中，请稍候。');
+    await ODGraph.signout(P.id);syncError='';home();notify('已退出登录，个人记录已保留')
+   },'退出登录');return
+  }
   if(a==='url'){
    const field=$('#od-url',modal);field.select();
    try{await navigator.clipboard.writeText(field.value);notify('已复制回调地址')}catch{notify('已选中，请复制回调地址')}return
@@ -16996,8 +17156,11 @@ const OneDesk=(()=>{
   if(a==='auth'){
    const field=$('#od-client',modal),value=field.value.trim(),target=$('#od-location').value;
    check(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value),'请填写 36 位的应用程序（客户端）ID。');
+   const keep=$('#od-remember',modal).checked;
+   check(navigator.onLine!==false,'当前离线，联网后再登录。');
+   if(P?.kind==='graph')await ODGraph.signout(P.id);
    put(K+'client',value);put(K+'mode',target);
-   await ODGraph.start(value,target);return
+   await ODGraph.start(value,target,keep,P?.id||'');return
   }
   if(a==='folder'){
    const h=await window.showDirectoryPicker({mode:'readwrite',id:'qinghe-onedrive'});
@@ -17022,7 +17185,7 @@ const OneDesk=(()=>{
   }
   if(a==='disconnect'){
    confirmBox('断开 OneDrive 连接？',note('将返回原来的本机空间。此浏览器保留已同步的独立缓存，重新连接原目录可继续使用。断开不会删除 OneDrive 文件。')+(undelivered()?note('还有未上传的修改，建议先导出备份。','od-warn'):''),
-   ()=>{check(!busy,'同步进行中，请稍候。');ODGraph.logout();localStorage.removeItem(S.activeKey);reload('已返回本机模式')},'断开连接');return
+   async()=>{check(!busy,'同步进行中，请稍候。');await ODGraph.signout(P.kind==='graph'?P.id:null);isActive();localStorage.removeItem(S.activeKey);reload('已返回本机模式')},'断开连接');return
   }
   if(a==='sync'){await sync(true);return}
   if(a==='conflicts'||a==='next'){conflictPage(Number(el.dataset.i||0));return}
@@ -17067,7 +17230,9 @@ const OneDesk=(()=>{
  addEventListener('online',()=>later(300));
  addEventListener('hashchange',()=>{if(postpone)later(600);update()});
  addEventListener('storage',e=>{
-  if(e.key===S.activeKey&&!S.same()){
+  if(e.key===ODGraph.exitKey&&P?.kind==='graph'){
+   ODGraph.logout();syncError='';update();if(isDialog()&&mode==='home')home()
+  }else if(e.key===S.activeKey&&!S.same()){
    ODGraph.logout();update();notify('工作区已切换，请刷新页面。',true)
   }else if(P&&e.key===meta('pause')){paused=get(meta('pause'))==='1';update()}
  });
@@ -17077,10 +17242,13 @@ const OneDesk=(()=>{
   let returned=false;
   try{
    authFlow=true;
-   returned=await ODGraph.callback();
+   returned=await ODGraph.callback(P?.id||'');
    authFlow=false;
    if(returned){
-    if(P){home();await sync(true)}
+    if(P){
+     if(returned!=='silent')home();
+     if(paused){await current();home()}else await sync(returned!=='silent')
+    }
     else{home();await reviewFolder(await graph())}
     return
    }
