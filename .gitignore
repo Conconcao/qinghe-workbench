@@ -1,0 +1,28 @@
+# 仅将程序、文档和维护工具纳入版本管理
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# 个人记录、整站备份、下载包及本地登录配置
+*.json
+*.jsonl
+*.csv
+*.zip
+*.bak
+*.key
+*.pem
+*.pfx
+*.sqlite*
+*.db
+个人工作台/
+backups/
+downloads/
+.browser-profile/

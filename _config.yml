@@ -1,0 +1,9 @@
+# GitHub Pages 只需发布根目录下的工作台静态文件。
+exclude:
+  - README.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - tools
+  - docs
+  - dist
+  - .github

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用与数据恢复指南
+    url: https://github.com/Conconcao/qinghe-workbench/blob/main/docs/guide.md
+    about: 了解如何安装、备份、恢复记录或连接 OneDrive。

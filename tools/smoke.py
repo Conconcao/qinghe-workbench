@@ -1,0 +1,226 @@
+"""Exercise the actual app with an isolated Chrome profile and a loopback server.
+
+Run with Python 3.10+ and Chrome/Chromium. Set CHROME_BIN to override discovery.
+"""
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from queue import Empty, Queue
+from shutil import which
+from subprocess import DEVNULL, Popen, TimeoutExpired
+from tempfile import TemporaryDirectory
+from threading import Thread
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = {
+    "index.html": "text/html; charset=utf-8",
+    "sw.js": "text/javascript; charset=utf-8",
+    "manifest.webmanifest": "application/manifest+json",
+    **{name: "image/png" for name in (
+        "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"
+    )},
+}
+
+# Only the test iframe gets this hook. The service worker fetches the original HTML.
+HOOK = b"""<script>
+addEventListener('error', e => parent.recordAppFailure(e.message || 'script error'));
+addEventListener('unhandledrejection', e => parent.recordAppFailure(String(e.reason)));
+</script>"""
+HARNESS = b"""<!doctype html><meta charset="utf-8"><body><script>
+let frame, doc, width;
+const errors = [];
+window.recordAppFailure = error => errors.push(error);
+const all = selector => Array.from(doc.querySelectorAll(selector));
+const get = selector => doc.querySelector(selector);
+function check(ok, message) {
+  if (!ok || errors.length) {
+    throw Error(width + 'px ' + frame.contentWindow.location.hash + ' ' + (errors[0] || message));
+  }
+}
+function click(selector) {
+  const button = all(selector).find(el => !el.disabled && el.getClientRects().length);
+  check(button, 'Missing control ' + selector);
+  button.click();
+}
+async function load(reload = false) {
+  await new Promise(resolve => {
+    frame.onload = resolve;
+    if (reload) frame.contentWindow.location.reload();
+    else {
+      frame.src = './qinghe-workbench/index.html?smoke';
+      document.body.append(frame);
+    }
+  });
+  doc = frame.contentDocument;
+  check(frame.contentWindow.innerWidth === width, 'Unexpected viewport');
+}
+function layout() {
+  check(get('#warning')?.hidden && get('#view')?.innerText.trim(), 'Warning or empty view');
+  check(doc.documentElement.scrollWidth <= width + 1, 'Horizontal page overflow');
+}
+async function navigate(selector, hash) {
+  const changed = new Promise(resolve => {
+    frame.contentWindow.addEventListener('hashchange', resolve, {once:true});
+    setTimeout(resolve, 1500);
+  });
+  click(selector);
+  await changed;
+  await new Promise(resolve => requestAnimationFrame(resolve));
+  check(frame.contentWindow.location.hash === '#' + hash, 'Expected #' + hash);
+  layout();
+}
+async function scan(size) {
+  width = size;
+  frame = document.createElement('iframe');
+  frame.width = width;
+  frame.height = 860;
+  await load();
+  const sections = all('[data-section]').map(el => el.dataset.section);
+  const visited = new Set();
+  check(new Set(sections).size >= 7, 'Missing sections');
+  for (const section of sections) {
+    if (width < 941) click('#header [data-act=drawer]');
+    await navigate('[data-section=' + section + ']', section);
+    const modules = all('#view [data-module]').map(el => el.dataset.module);
+    for (const id of modules) {
+      const path = section + '/' + id;
+      await navigate('#view [data-module=' + id + ']', path);
+      check(!doc.body.classList.contains('hub'), 'Module did not open');
+      click('#header .settings');
+      click('dialog [data-od=home]');
+      const modal = get('dialog[open].od-dialog');
+      check(modal && modal.scrollWidth <= modal.clientWidth + 1, 'OneDrive panel failed');
+      click('dialog [data-act=close]');
+      await navigate(width < 941 ? '#header [data-hub]' : '#sidebar [data-hub]', section);
+      visited.add(path);
+    }
+  }
+  check(visited.size >= 26, 'Missing modules');
+  return width + 'px ' + sections.length + ' sections, ' + visited.size + ' modules';
+}
+async function run() {
+  const desktop = await scan(1366);
+  frame.remove();
+  const mobile = await scan(390);
+  click('#header [data-act=drawer]');
+  await navigate('[data-section=life]', 'life');
+  await navigate('[data-module=ledger]', 'life/ledger');
+  click('#header [data-act=books]');
+  click('[data-act=book-mine]');
+  click('#header [data-act=add]');
+  get('#amount').value = '12.34';
+  get('#note').value = 'smoke-ledger-entry';
+  click('#entryForm [value=save]');
+  const persisted = () => get('#view .memo')?.textContent.includes('smoke-ledger-entry');
+  check(persisted(), 'Ledger entry was not created');
+  await load(true);
+  layout();
+  check(persisted(), 'Ledger entry lost on reload');
+  const worker = frame.contentWindow.navigator.serviceWorker;
+  const registration = await worker.ready;
+  const channel = new MessageChannel();
+  const status = new Promise(resolve => { channel.port1.onmessage = e => resolve(e.data); });
+  registration.active.postMessage('qinghe:offline', [channel.port2]);
+  check((await status).ready, 'Offline cache unavailable');
+  return desktop + ' / ' + mobile + ' / ledger reload / offline cache';
+}
+function report(path, text) {
+  return fetch(path, {method:'POST', body:text.slice(0, 1024)});
+}
+run().then(result => report('/pass', result), e => report('/fail', String(e)));
+</script></body>"""
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def do_GET(self):
+        url = urlsplit(self.path)
+        name = url.path.removeprefix("/qinghe-workbench/")
+        if url.path == "/":
+            body, mime = HARNESS, "text/html; charset=utf-8"
+        elif name in FILES:
+            body, mime = (ROOT / name).read_bytes(), FILES[name]
+            if name == "index.html" and url.query == "smoke":
+                if b"<head>" not in body:
+                    self.server.results.put(("/fail", "Missing <head> for browser error hook"))
+                body = body.replace(b"<head>", b"<head>" + HOOK, 1)
+        else:
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        if self.path not in {"/pass", "/fail"}:
+            self.send_error(404)
+            return
+        size = int(self.headers.get("Content-Length", "0"))
+        if not 0 < size <= 4096:
+            self.send_error(400)
+            return
+        body = self.rfile.read(size)
+        self.send_response(204)
+        self.end_headers()
+        self.server.results.put((self.path, body.decode("utf-8", "replace")))
+
+
+def chrome():
+    if os.environ.get("CHROME_BIN"):
+        return os.environ["CHROME_BIN"]
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome"):
+        if found := which(name):
+            return found
+    for key in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+        if key in os.environ:
+            path = Path(os.environ[key]) / "Google/Chrome/Application/chrome.exe"
+            if path.is_file():
+                return str(path)
+    raise SystemExit("Chrome or Chromium not found. Set CHROME_BIN to its executable.")
+
+
+def main():
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, \
+            TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        server.results = Queue()
+        url = f"http://127.0.0.1:{server.server_port}/"
+        args = [
+            chrome(), "--headless=new", "--window-size=1500,960", f"--user-data-dir={profile}",
+            "--disable-background-networking", "--disable-extensions", "--disable-sync",
+            "--no-first-run", "--no-default-browser-check", "--disable-component-update",
+            "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+            "--proxy-server=http://127.0.0.1:9", "--proxy-bypass-list=127.0.0.1", url,
+        ]
+        Thread(target=server.serve_forever, daemon=True).start()
+        with Popen(args, stdout=DEVNULL) as browser:
+            try:
+                for _ in range(60):
+                    try:
+                        status, detail = server.results.get(timeout=1)
+                        detail = " ".join(detail.splitlines())
+                        if status != "/pass":
+                            raise SystemExit("FAIL " + detail)
+                        print("PASS " + detail)
+                        return
+                    except Empty:
+                        if browser.poll() is not None:
+                            raise SystemExit(f"Chrome exited early ({browser.returncode})")
+                raise SystemExit("No result after 60 s. Check browser startup and service worker.")
+            finally:
+                server.shutdown()
+                if browser.poll() is None:
+                    browser.terminate()
+                    try:
+                        browser.wait(timeout=5)
+                    except TimeoutExpired:
+                        browser.kill()
+
+
+if __name__ == "__main__":
+    main()

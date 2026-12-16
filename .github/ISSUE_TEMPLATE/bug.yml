@@ -1,0 +1,55 @@
+name: 报告问题
+description: 某个操作没有得到预期结果，或在特定设备上显示异常
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交后所有人都能看到。请先用**示例空间**尝试复现，不要上传备份、同步文件、真实记录、账号信息、授权码或带参数的链接。若数据暂时看不到，请先保留网站数据并查看[恢复说明](https://github.com/Conconcao/qinghe-workbench/blob/main/docs/guide.md#常见问题)。
+  - type: input
+    id: module
+    attributes:
+      label: 在哪里遇到问题
+      placeholder: 例如「生活效率 → 个人日程 → 今日任务」
+    validations:
+      required: true
+  - type: dropdown
+    id: entry
+    attributes:
+      label: 打开方式
+      options:
+        - 在线网址
+        - 桌面或主屏幕图标
+        - 本地 HTML 文件
+        - 自行部署的网站
+        - 不确定
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统、浏览器和版本
+      description: 如果用的是下载版，也请写明发布版本号。
+      placeholder: 例如 Windows 11 和 Chrome，或华为手机和自带浏览器
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样重现
+      description: 请写出操作步骤、预期结果和实际结果。可附已脱敏的错误提示。
+      placeholder: |
+        1. 打开示例账本
+        2. 点击……
+        预期看到……
+        实际看到……
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开内容检查
+      options:
+        - label: 我已检查文字与附件，未包含私人记录、备份或登录凭据。
+          required: true

@@ -1,0 +1,35 @@
+name: 建议新功能
+description: 描述你想完成的事，或哪个步骤可以更简单
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎先查找[已有建议](https://github.com/Conconcao/qinghe-workbench/issues?q=is%3Aissue+label%3Aenhancement)。反馈公开可见，请用虚构的例子说明需求，勿上传真实资料或登录信息。
+  - type: input
+    id: area
+    attributes:
+      label: 相关工作台
+      placeholder: 例如「读书笔记」或「新增工作台」
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你想完成什么，现在哪一步不方便
+      placeholder: 例如手机读完一本书后，我想把几条摘录一起放到本周复盘里。现在需要逐条复制。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 希望怎样操作
+      description: 可选。比如你希望在哪个位置看到什么操作，以及如何判断这件事已经完成。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开内容检查
+      options:
+        - label: 我已检查文字与附件，未包含私人记录、备份或登录凭据。
+          required: true

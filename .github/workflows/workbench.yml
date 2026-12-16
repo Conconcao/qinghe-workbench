@@ -1,0 +1,58 @@
+name: 检查与发布
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 发布版本号（与更新记录首条一致，例如 v1.0.1）
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 静态文件与浏览器检查
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 验证内容与部署包
+        run: python3 tools/release.py package
+      - name: 测试桌面和手机布局、保存与离线缓存
+        run: python3 tools/smoke.py
+
+  release:
+    name: 发布下载文件
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    concurrency: release-main
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 校验版本号并打包
+        run: |
+          test -n "$VERSION"
+          python3 tools/release.py package --version "$VERSION"
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+      - name: 从已检查的主分支提交创建版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          gh release create "$VERSION" --target "$GITHUB_SHA" \
+            --title "青禾个人工作台 $VERSION" --notes-file dist/release-notes.md \
+            dist/qinghe-workbench.zip dist/index.html dist/SHA256SUMS.txt
