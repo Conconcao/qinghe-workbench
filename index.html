@@ -263,7 +263,7 @@ dialog #notice{position:sticky;margin:-2px auto 12px;bottom:10px;transform:none;
 .search input[type=search]{padding-left:38px}
 .search>.icon{position:absolute;left:12px;color:#8d9c92}
 .resultbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:19px 0 10px}
-.table-row.details{grid-template-columns:22px 1fr 1.45fr .9fr 1fr 1fr 80px}
+.table-row.details{grid-template-columns:22px 1fr 1.45fr .9fr 1fr 1fr 102px}
 .table-row.details:not(.table-head){cursor:pointer;min-height:66px}
 .details .actions{justify-content:flex-end;gap:3px}
 .details .memo small{display:block;font-size:12px;margin-top:2px}
@@ -395,7 +395,7 @@ dialog #notice{position:sticky;margin:-2px auto 12px;bottom:10px;transform:none;
  .ringlist button{font-size:14px;gap:10px}
  .table-row{grid-template-columns:1.1fr 1.3fr 1fr 1fr 19px}
  .table-row .account{display:none}
- .table-row.details{grid-template-columns:19px 1fr 1.1fr 1fr 1fr 72px}
+ .table-row.details{grid-template-columns:19px 1fr 1.1fr 1fr 1fr 102px}
  .budget-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
  .statnum{font-size:22px}
  .days button{min-height:92px}
@@ -1271,6 +1271,8 @@ dialog #notice{position:sticky;margin:-2px auto 12px;bottom:10px;transform:none;
 .a-conflict{border:1px solid #f3d7bc;padding:12px 14px;border-radius:11px;color:#9f5126;background:#fff6eb;font-size:13px;line-height:1.7}
 .a-conflict label{display:flex;align-items:center;gap:8px;margin-top:8px}
 .a-formtitle{font-size:13px;color:var(--quiet)}
+#ai-days .a-chip{justify-content:center;min-height:36px;flex:1;white-space:nowrap}
+#ai-days .a-chip[aria-pressed=true]{color:#fff;background:#336ba6}
 .a-quick-time{font-size:13px;display:flex;gap:7px;flex-wrap:wrap}
 .a-summary{height:260px;line-height:1.7}
 .a-more{display:flex;justify-content:center;margin-top:10px}
@@ -3500,6 +3502,23 @@ button.skt-gem:hover{background:#ded5f8}
 .gd-topic{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
 .gd-topic .link{line-height:1.65}
 @media(max-width:600px){.gd-graph{padding:14px 8px}.gd-node{font-size:13px;padding:9px}.gd-pair{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.wk-panel .wk-actions{flex-wrap:wrap}
+.wk-sources{display:grid;gap:8px}
+.wk-opt{display:flex;align-items:center;gap:12px;padding:10px 13px;line-height:1.5;cursor:pointer;border:1px solid var(--line);border-radius:12px}
+.wk-opt input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:0;accent-color:var(--green)}
+.wk-opt strong{font-weight:600;font-size:15px}
+.wk-opt small{display:block;font-size:13px}
+.wk-opt:focus-within{border-color:var(--green)}
+#wk-report{min-height:clamp(215px,40vh,425px);line-height:1.8;resize:vertical}
+#wk-savedreport{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+@media(max-width:680px){
+ .wk-panel .wk-actions{display:grid;grid-template-columns:auto 1fr 1fr;width:100%;max-width:440px}
+ .wk-panel .wk-actions #wk-date{grid-column:1/-1;max-width:none;width:100%}
+ .wk-actions .btn{min-width:0}
+ .wk-actions .btn svg{display:none}
+}
+
+
 .wk-panel{padding:15px 20px}
 @media(min-width:681px){.wk-actions{flex-wrap:nowrap}.wk-actions #wk-date{width:155px}}
 .wk-actions #wk-date{max-width:155px;min-width:0;min-height:38px;font-size:14px}
@@ -3642,6 +3661,111 @@ dialog.od-dialog{width:min(548px,calc(100% - 24px));color:#203e34;--green:#1c594
 @media(max-width:470px){.hub .hub-title span{display:none}.od-dialog .modal-inner{padding:16px}.od-hero{gap:10px;flex-wrap:wrap;padding:13px}.od-seal{width:37px;height:37px;border-radius:10px}.od-seal .icon{width:22px;height:22px}.od-hero h3{font-size:15px}.od-line{align-items:flex-start;flex-direction:column;gap:10px}.od-line .btn{width:100%}.od-hero p{font-size:13px}.od-pair .btn{padding:9px 6px}.od-tag{font-size:12px;padding:3px 7px}.od-bottom .btn{flex:1}}
 @media(max-width:355px){.hub .pin-top .icon{display:none}.od-hero .od-tag{max-width:90px}.od-dialog .modal-inner{padding:13px}.od-copy{display:grid}.od-list small{max-width:105px}}
 
+/* 分类页的跨工作台入口，常用项仅在本设备保存。 */
+#work-tools{display:none}
+.hub #work-tools{display:block;margin:0 0 var(--gap)}
+.hub #header{margin-bottom:20px}
+.desk-bar,.desk-links,.desk-counts,.desk-heading,.desk-line,.desk-choice,.desk-launch,.desk-watch{display:flex;align-items:center;gap:10px}
+.desk-bar button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 17px;border-radius:14px;font-size:14px}
+.desk-bar .desk-find{flex:1;text-align:left;justify-content:flex-start;background:white;color:#62756c;border:1px solid #dce4dc}
+.desk-bar .desk-find:hover,.desk-links button:hover{border-color:#9dbbae;color:#196249}
+.desk-bar kbd{font-family:inherit;font-size:12px;margin-left:auto;border-radius:6px;background:#f6f8f5;padding:2px 7px;border:1px solid var(--line)}
+.desk-bar .desk-watch{color:#fff;background:#195a49;font-weight:600;padding:0 21px}
+.desk-bar .desk-watch:hover{background:#124635}
+.desk-links{flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.desk-links button,.desk-counts button,.desk-heading button{color:#25614d;font-size:13px;padding:6px 11px;border-radius:10px;border:1px solid #dce7df;background:white;display:flex;align-items:center;gap:6px;min-height:34px}
+.desk-links .icon,.desk-counts .icon{width:16px;height:16px}
+.desk-links>span,.desk-caption,.desk-heading,.desk-line small{font-size:13px;color:#63736d}
+.desk-links>span{margin-right:3px}
+#modal.desk-box{width:min(610px,95vw);color:#233b31}
+.desk-box .modal-inner{padding-top:16px}
+.desk-caption{line-height:1.65;margin:8px 0}
+.desk-heading{justify-content:space-between;margin:12px 0 6px}
+.desk-heading b{font-size:14px;color:#18392e}
+#desk-query{width:100%;height:45px;font-size:16px;border-radius:12px;border:1px solid #cad9d0;background:white;padding:0 13px}
+#desk-query:focus{outline:2px solid #c5e5d8;border-color:#428a71}
+#desk-results{height:min(49vh,440px);height:min(49dvh,440px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.desk-line{border-radius:12px;padding:2px 5px 2px 0;gap:0}
+.desk-line:hover,.desk-line.chosen{background:#eff6f1}
+.desk-launch{flex:1;text-align:left;padding:8px 10px;min-height:54px;gap:11px;overflow:hidden;font-size:14px}
+.desk-launch>span{display:grid;gap:1px;flex:1;min-width:0}
+.desk-launch small{display:block;font-size:12px;line-height:1.55}
+.desk-launch>.icon{color:#36745b}
+.desk-pin{height:40px;width:40px;display:grid;place-items:center;flex:none;color:#657b71}
+.desk-pin[aria-pressed=true] .icon{fill:#f9d68a;stroke:#ae7728}
+.desk-counts{gap:6px;flex-wrap:wrap;margin:15px 0}
+.desk-counts button[aria-pressed=true]{background:#195a49;color:white;border-color:#195a49}
+.desk-divider{margin:15px 0 5px;font-size:13px;font-weight:600;color:#62796d}
+.desk-divider.late{color:#b64d33}
+.desk-line time{font-size:12px;color:#51685e;white-space:nowrap}
+.desk-empty{padding:25px 8px;text-align:center;color:#586e63;line-height:1.85}
+@media(max-width:640px){
+ .hub #header{margin-bottom:14px}
+ .desk-bar{gap:8px}
+ .desk-bar kbd,.desk-links>span{display:none}
+ .desk-bar button,.desk-bar .desk-watch{font-size:13px;min-height:42px;padding:0 12px;gap:6px;border-radius:12px}
+ .desk-bar .icon{width:17px}
+ .desk-heading{gap:5px}
+ .desk-counts button,.desk-heading button{padding:6px 8px;font-size:12px}
+ .desk-box .modal-inner{padding:13px}
+ .desk-links button{min-height:36px}
+ .desk-caption{font-size:12px}
+ .desk-launch{gap:7px;padding:8px}
+}
+@media(max-width:355px){
+ .desk-bar .desk-watch .icon,.desk-launch>.icon:first-child{display:none}
+ .desk-bar .desk-find{padding:0 9px;font-size:12px}
+}
+
+
+/* 个人记账 · 分类变化和六个月收支 */
+.ldg-head{display:flex;align-items:center;gap:8px}
+.ldg-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ldg-actions .segment button{padding:0 12px;font-size:13px;flex:0 0 auto}
+.ldg-caption{font-size:13px;color:var(--quiet);line-height:1.6}
+.ldg-notice{background:var(--pale);border-radius:12px;padding:10px 14px}
+.ldg-drill{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.ldg-drill .link{padding:4px}
+.ldg-pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.ldg-panel .ldg-caption{margin:6px 0 11px}
+.ldg-tab{display:grid;grid-template-columns:14fr 29fr 29fr 28fr;align-items:center;gap:8px;min-height:48px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+.ldg-tab>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.ldg-tab>:first-child{text-align:left}
+.ldg-tab.ldg-th{border:0;font-size:12px;color:var(--quiet);min-height:30px}
+.ldg-tab .ldg-link{color:var(--green);justify-content:flex-end;text-align:right;min-height:42px;text-decoration:underline;text-decoration-color:#17614d50;text-underline-offset:4px}
+.ldg-tab .ldg-link:hover,.ldg-tab .ldg-link:focus-visible{background:var(--pale);border-radius:6px}
+.ldg-tab.ldg-trend{grid-template-columns:18fr 27fr 27fr 28fr}
+button.ldg-trend{width:100%;font-size:inherit;line-height:inherit;white-space:normal;border-radius:0;cursor:pointer}
+button.ldg-trend:hover{background:#f3f8f4}
+.ldg-trend .ldg-net{position:relative;padding:4px 0 8px}
+.ldg-net:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:4px;background:#edf1eb;border-radius:4px}
+.ldg-net i{position:absolute;bottom:1px;height:4px;border-radius:4px;z-index:1}
+.ldg-net .ldg-loss{right:50%;background:var(--warm)}
+.ldg-net .ldg-gain{left:50%;background:var(--pos)}
+.ldg-trend .ldg-name{font-size:13px;color:var(--green)}
+.ldg-trend .ldg-name small{display:block;font-size:11px;color:var(--quiet)}
+.ldg-panel{font-size:14px}
+.ldg-panel .ldg-delta{font-size:13px;color:var(--green)}
+@media(max-width:1220px){.ldg-pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+ .ldg-panel{padding:15px;font-size:13px}
+ .ldg-tab{gap:4px}
+ .ldg-trend .ldg-name{font-size:12px}
+ .ldg-panel .ldg-caption{font-size:12px}
+ .ldg-actions{gap:6px;justify-content:space-between;width:100%}
+ .ldg-actions .segment button{padding:0 8px}
+ .ldg-actions .btn{font-size:13px;padding:0 8px}
+ .table-row.details{grid-template-columns:18px minmax(0,1fr) minmax(78px,auto) 34px;gap:3px 6px}
+ .details .actions .iconbtn[data-act=duplicate]{display:inline-flex;height:46px;flex-direction:column;gap:2px;color:var(--green)}
+ .details .actions .iconbtn[data-act=duplicate]:after{content:'再记';font-size:11px}
+ .details .actions .iconbtn.mobile{display:none}
+}
+@media(max-width:379px){
+ .ldg-panel{padding:12px;font-size:12px}
+ .ldg-tab{gap:3px}
+ .ldg-trend .ldg-name{font-size:11px}
+ .ldg-actions .segment button{padding:0 5px}
+}
 </style>
 </head>
 <body>
@@ -3650,6 +3774,7 @@ dialog.od-dialog{width:min(548px,calc(100% - 24px));color:#203e34;--green:#1c594
 <main><div class="shell">
 <header id="header"></header>
 <div id="warning" role="alert" class="warning" hidden></div>
+<div id="work-tools"></div>
 <section id="view" class="stack"></section>
 </div></main>
 <input type="file" id="fileInput" accept="application/json,.json">
@@ -4016,7 +4141,7 @@ function journalArt(){
 
 
 // 工作台目录。模块归属只在这里登记，空数组就是预留的分类。
-const workbenchVersion='v1.1.0';
+const workbenchVersion='v1.2.0';
 const workspaceSections=[
  {id:'life',title:'生活效率',icon:'house',modules:['ledger','habits','agenda','subscriptions']},
  {id:'study',title:'学习成长',icon:'openBook',modules:['reading','knowledge']},
@@ -4508,6 +4633,7 @@ function growthTile(key){
 function drawHub(){
  const {id,title,modules}=activeSection;
  view.classList.toggle('life-hub',id==='life');
+ deskTools.drawBar();
  document.title=title+' · 个人工作台';
  $('#warning').hidden=true;
  $('#sidebar').innerHTML=`<div class="brand hub-logo">${logo}个人工作台<button class="iconbtn mobile" style="margin-left:auto;color:white" data-act="drawer-close" aria-label="关闭菜单">${icon('close')}</button></div>
@@ -4614,15 +4740,15 @@ function drawTop(){
  $('#header').innerHTML=`<div class="mobile mobilebar"><button class="iconbtn" aria-label="打开导航" data-act="drawer">${icon('menu')}</button><button class="mobile-hub-back" data-hub aria-label="返回工作台">${icon('back')}工作台</button><button data-act="books" class="switch">${bookName()}${icon('chev')}</button></div>
  <div class="headcopy">${page==='home'?`<h1 class="greeting">${hello}，欢迎回来${h<5||h>=18?moon:sun}</h1>
  <div class="subtitle"><span>${today.slice(0,4)}年${+today.slice(5,7)}月${+today.slice(8)}日&ensp;星期${'日一二三四五六'[new Date(today+'T12:00:00').getDay()]}</span><span class="sep"></span><span class="streak" title="从今天或昨天起，连续有账单的天数">${flame}连续记账 <b>${streakDays}</b> 天</span></div>`:
- `<h1>${menu.find(t=>t[0]===page)[1]}</h1><div class="subtitle">${descriptions[page]}</div>`}</div>
+ `<div class="ldg-head"><h1>${menu.find(t=>t[0]===page)[1]}</h1>${!hiddenMoney?`<button data-act="mask" class="iconbtn" title="隐藏金额" aria-label="隐藏金额">${icon('eye')}</button>`:''}</div><div class="subtitle">${descriptions[page]}</div>`}</div>
  <div class="toolbar"><button data-act="settings" aria-label="数据设置" title="数据设置" class="btn settings">${icon('settings')}<span>数据设置</span></button>${addButton()}</div>`;
  warning()
 }
-function go(next,m=nowMonth,category=''){
+function go(next,m=nowMonth,category='',drill={}){
  drawer(false);
  if(next==='entry'){entryForm();return}
  closeModal();page=next;month=m;day=month===nowMonth?today:month+'-01';
- resetFilters(category);hiddenMoney=false;render();window.scrollTo(0,0)
+ resetFilters(category);Object.assign(filters,drill);render();window.scrollTo(0,0)
 }
 function render(){
  if(page==='creator'){creatorApp.render();return}
@@ -4633,7 +4759,13 @@ function render(){
  if(page==='hub'){drawHub();return}
  document.title='个人记账 · 生活效率 · 个人工作台';
  updateLedgerRoute();
- drawTop();view.innerHTML=({home:homePage,details:detailsPage,budget:budgetPage,stats:statisticsPage,calendar:calendarPage})[page]();
+
+ drawTop();
+ if(hiddenMoney&&page!=='home'){
+  view.innerHTML=`<article class="card pad">${empty('金额已隐藏','显示金额后即可查看本页内容。','<button class="btn primary" data-act="mask">显示金额</button>','off')}</article>`;
+  return
+ }
+ view.innerHTML=({home:homePage,details:detailsPage,budget:budgetPage,stats:statisticsPage,calendar:calendarPage})[page]();
  if(page==='home')drawTrend();
  if(page==='details')showResults();
  fitNumbers()
@@ -4755,13 +4887,13 @@ function table(rows,detail){
   <span class="row category">${catIcon(t.category)}${t.category}</span>
   <span class="memo clip" title="${esc(t.note)}">${esc(t.note||'—')}${detail&&t.tags.length?`<small class="clip">${esc(t.tags.map(x=>'#'+x).join(' '))}</small>`:''}</span>
   <span class="account clip">${t.account}</span><span class="date">${t.date}</span><span class="money end ${t.type}">${hiddenMoney?'••••••':signed(t)}</span>
-  ${detail?`<span class="row actions"><button class="iconbtn" data-act="edit" data-id="${t.id}" title="编辑" aria-label="编辑">${icon('edit')}</button><button class="iconbtn danger" data-act="delete" data-id="${t.id}" aria-label="删除" title="删除">${icon('trash')}</button><button class="iconbtn mobile" data-act="view" data-id="${t.id}" aria-label="查看账单操作">${icon('more')}</button></span>`:icon('right','right-arrow')}
+  ${detail?`<span class="row actions"><button class="iconbtn" data-act="duplicate" data-id="${t.id}" title="再记一笔" aria-label="再记一笔">${icon('copy')}</button><button class="iconbtn" data-act="edit" data-id="${t.id}" title="编辑" aria-label="编辑">${icon('edit')}</button><button class="iconbtn danger" data-act="delete" data-id="${t.id}" aria-label="删除" title="删除">${icon('trash')}</button><button class="iconbtn mobile" data-act="view" data-id="${t.id}" aria-label="查看账单操作">${icon('more')}</button></span>`:icon('right','right-arrow')}
   </${tag}>`
  }).join('')
 }
 function detailsPage(){
  const cats=filters.type?categories[filters.type]:[...categories.out,...categories.in];
- return `${monthBar('',true)}
+ return `${monthBar('',true)}${ledgerBack()}
  <div class="card pad"><div class="filters">
  <label class="search">${icon('search')}<input type="search" id="keyword" aria-label="关键词搜索" placeholder="搜索备注、标签或金额" value="${esc(filters.q)}"></label>
  ${selectBox('type','收支类型',[['','全部收支'],['out','支出'],['in','收入']],filters.type)}
@@ -4772,7 +4904,7 @@ function detailsPage(){
 }
 function filtered(){
  const f=filters,q=f.q.trim().toLowerCase().replace(/^#/,'');
- const rows=entries(month).filter(t=>(!f.type||t.type===f.type)&&(!f.category||t.category===f.category)&&(!f.account||t.account===f.account)&&(!q||[t.note,...t.tags,t.account,t.category,t.type==='in'?'收入':'支出',t.date,(t.amount/100).toFixed(2),number(t.amount)].some(v=>v.toLowerCase().includes(q)))).reverse();
+ const rows=entries(month).filter(t=>(!f.until||t.date<=f.until)&&(!f.type||t.type===f.type)&&(!f.category||t.category===f.category)&&(!f.account||t.account===f.account)&&(!q||[t.note,...t.tags,t.account,t.category,t.type==='in'?'收入':'支出',t.date,(t.amount/100).toFixed(2),number(t.amount)].some(v=>v.toLowerCase().includes(q)))).reverse();
  if(f.sort==='added')return rows;
  return rows.sort(({date:a,amount:x},{date:b,amount:y})=>({new:b.localeCompare(a),old:a.localeCompare(b),big:y-x,small:x-y})[f.sort])
 }
@@ -4800,7 +4932,7 @@ function filterChanged(id,v){
 }
 function switchMonth(m){
  if(!validMonth(m)&&!(page==='details'&&m==='')){notify('请选择有效月份',true);render();return}
- month=m;day=m===nowMonth?today:m+'-01';selection.clear();pageNum=1;render()
+ month=m;day=m===nowMonth?today:m+'-01';delete filters.until;delete filters.origin;selection.clear();pageNum=1;render()
 }
 // 分类预算独立保存，总预算包含所有分类的消费。
 function budgetPage(){
@@ -4849,13 +4981,77 @@ function saveBudget(){
   closeModal();render();notify('预算已保存')
  }
 }
+
+// 收支变化按账单日期统计。筛选只在本地界面生效，不写入账本或备份。
+let ledgerWholeMonth=false;
+function ledgerSlice(m,partial){
+ const through=partial?Math.min(+today.slice(8),daysIn(m)):daysIn(m);
+ const until=m+'-'+String(through).padStart(2,'0');
+ const rows=entries(m).filter(t=>t.date<=until);
+ return {m,through,until:through<daysIn(m)?until:'',count:rows.length,s:stats(rows)}
+}
+function ledgerCompareMonths(){
+ const partial=month===nowMonth&&!ledgerWholeMonth;
+ const periods=[];
+ for(let i=0;i<6;i++){
+  const m=shiftMonth(month,-i);
+  if(!validMonth(m))break;
+  periods.push(ledgerSlice(m,partial))
+ }
+ return periods
+}
+function ledgerShowRows({m=month,cat='',type='out',until=''}){
+ go('details',m,cat,{until,type,origin:month})
+}
+function ledgerPeriodBar(){
+ const mode=month===nowMonth?`<div class="segment" role="group" aria-label="统计范围">${['截至今天','整月'].map((label,i)=>`<button data-act="ldg-period" data-mode="${i}" class="${ledgerWholeMonth===!!i?'active':''}" aria-pressed="${ledgerWholeMonth===!!i}">${label}</button>`).join('')}</div>`:'';
+ return monthBar(`<div class="ldg-actions">${mode}<button class="btn compact" data-act="spent">查看支出明细${icon('right')}</button></div>`)
+}
+function ledgerBack(){
+ if(!filters.origin)return '';
+ return `<div class="ldg-drill ldg-notice"><span>${filters.until?'统计至 '+filters.until:month+' 整月'}${filters.until?'<button class="link" data-act="ldg-full">查看整月</button>':''}</span><button class="link" data-act="ldg-back">${icon('back')}返回分类统计</button></div>`
+}
+function ledgerChanges(periods){
+ const [cur,prev]=periods,partial=month===nowMonth&&!ledgerWholeMonth;
+ const deltaText=v=>v>0?'+'+money(v):v<0?money(v):'持平';
+ const changes=prev?categories.out.map(cat=>{
+  const amount=cur.s.by[cat]||0,last=prev.s.by[cat]||0;
+  return {cat,amount,last,diff:amount-last}
+ }).filter(r=>r.amount||r.last).sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff)||b.amount-a.amount):[];
+ const comparable=cur.count&&prev&&prev.count;
+ const delta=comparable?cur.s.out-prev.s.out:0;
+ const cell=(p,cat,v)=>v?`<button class="ldg-link" data-act="ldg-rows" data-m="${p.m}" data-until="${p.until}" data-cat="${cat}" aria-label="${p.m} ${cat}支出 ${money(v)}，查看明细">${money(v)}</button>`:`<span class="dim">${p.count?'¥0.00':'—'}</span>`;
+ const label=p=>+p.m.slice(5)+' 月'+(partial?' '+(p.through===1?'1':'1–'+p.through)+' 日':'');
+ const header=`<div class="panel-head wrap"><h2>分类支出变化</h2>${comparable?`<span class="ldg-delta ${delta>0?'negative':''}">合计较上月 ${deltaText(delta)}</span>`:''}</div>`;
+ let body='';
+ if(prev&&changes.length){
+  body=`<p class="ldg-caption">${comparable?'按变化金额从大到小排列，点金额查看明细。':'有月份暂无账单，暂不比较增减。点金额查看明细。'}</p>
+  <div class="ldg-tab ldg-th"><span>分类</span><span>${label(prev)}</span><span>${label(cur)}</span><span>增减</span></div>`+
+  changes.map(({cat,amount,last,diff})=>`<div class="ldg-tab" data-change="${cat}"><span>${cat}</span>${cell(prev,cat,last)}${cell(cur,cat,amount)}<b class="${!comparable?'dim':diff>0?'negative':diff<0?'positive':'dim'}">${comparable?deltaText(diff):'—'}</b></div>`).join('')
+ }else body='<p class="ldg-caption">选中月份和上月有账单后，可在这里查看支出变化。</p>';
+ const peak=Math.max(1,...periods.map(p=>Math.abs(p.s.net)));
+ const rows=periods.map(p=>{
+  const n=p.s.net,tag=p.count?'button':'div';
+  return `<${tag} class="ldg-tab ldg-trend" ${p.count?`data-act="ldg-rows" data-m="${p.m}" data-until="${p.until}" data-type="" title="查看${p.m}收支明细"`:''}>
+   <span class="ldg-name">${p.m}${partial?`<small>至 ${p.through} 日</small>`:''}</span>
+   ${p.count?`<span>${money(p.s.in)}</span><span>${money(p.s.out)}</span><b class="ldg-net ${n<0?'negative':''}">${money(n)}<i class="ldg-${n<0?'loss':'gain'}" style="width:${50*Math.abs(n)/peak}%"></i></b>`:'<span class="dim" style="grid-column:2/-1">暂无账单</span>'}
+  </${tag}>`
+ }).join('');
+ return `<div class="grid ldg-pair">
+  <article class="card pad ldg-panel">${header}${body}</article>
+  <article class="card pad ldg-panel"><h2>近六个月收支</h2><p class="ldg-caption">${partial?'每月统计至 '+(+today.slice(8))+' 日，短月截至月末。':'每月统计整月账单，含已录入的未来收支。'}点任意有账单的月份查看明细。</p>
+   <div class="ldg-tab ldg-trend ldg-th"><span>月份</span><span>收入</span><span>支出</span><span>结余</span></div>${periods.some(p=>p.count)?rows:'<p class="ldg-caption">这段时间暂无账单。</p>'}
+  </article>
+ </div>`
+}
 function statisticsPage(){
- const s=stats(entries(month)),days=month===nowMonth?+today.slice(8):daysIn(month),max=s.rank[0];
- return `${monthBar(`<button class="btn compact" data-act="spent">查看支出明细${icon('right')}</button>`)}
- <div class="grid three statcards">${[['本月支出',money(s.out)],['日均支出',money(Math.round(s.out/days))],['最大支出分类',max?max[0]+' · '+money(max[1]):'—']].map(([l,v])=>`<div class="card pad"><div class="dim">${l}</div><b class="statnum">${v}</b></div>`).join('')}</div>
+ const periods=ledgerCompareMonths(),{s,through:days}=periods[0],max=s.rank[0];
+ return `${ledgerPeriodBar()}
+ <div class="grid three statcards">${[[month===nowMonth&&!ledgerWholeMonth?'截至今天支出':'整月支出',money(s.out)],['日均支出',money(Math.round(s.out/days))],['最大支出分类',max?max[0]+' · '+money(max[1]):'—']].map(([l,v])=>`<div class="card pad"><div class="dim">${l}</div><b class="statnum">${v}</b></div>`).join('')}</div>
+ ${ledgerChanges(periods)}
  ${max?`<div class="grid stats-grid"><article class="card pad ranking" style="--money-col:${Math.max(4.5,money(max[1]).length*.58)}em"><div class="panel-head" style="margin-bottom:14px"><h2>分类支出排行</h2><small>金额 / 占比</small></div>
  ${s.rank.map(([c,n],i)=>`<button class="bar-row" data-act="category" data-cat="${c}"><span class="row">${catIcon(c)}${c}</span>${progress(n/max[1],colors[i])}<b>${money(n)}</b><small>${pct(n,s.out)}</small></button>`).join('')}</article>
- <article class="card pad"><h2>支出构成</h2>${ring(s)}</article></div>`:`<article class="card pad">${empty('这个月还没有支出','记下消费后即可查看分类排行与占比。',addButton(),'pie')}</article>`}`
+ <article class="card pad"><h2>支出构成</h2>${ring(s)}</article></div>`:`<article class="card pad">${empty('所选时段还没有支出','记下消费后即可查看分类排行与占比。',addButton(),'pie')}</article>`}`
 }
 function miniAmount(v){
  const n=v/100;
@@ -4885,7 +5081,7 @@ function calendarPage(){
 const getRow=id=>book().entries.find(t=>t.id===id),getTpl=id=>book().templates.find(t=>t.id===id);
 function billView(id){
  const t=getRow(id);if(!t)return;
- openModal('账单详情',`<div class="stack"><div class="bill-hero">${catIcon(t.category)}<strong class="${t.type==='in'?'positive':''}">${signed(t)}</strong></div>
+ openModal('账单详情',`<div class="stack"><div class="bill-hero">${catIcon(t.category)}<strong class="${t.type==='in'?'positive':''}">${hiddenMoney?'••••••':signed(t)}</strong></div>
  <dl class="dl"><dt>收支类型</dt><dd>${t.type==='in'?'收入':'支出'}</dd><dt>分类</dt><dd>${t.category}</dd><dt>账户</dt><dd>${t.account}</dd><dt>日期</dt><dd>${t.date}</dd><dt>标签</dt><dd class="chips">${t.tags.map(s=>`<span class="tag">${esc(s)}</span>`).join('')||'—'}</dd><dt>备注</dt><dd>${esc(t.note||'—')}</dd></dl>
  <hr class="split-line"><div class="between"><button class="link" data-act="duplicate" data-id="${id}">${icon('copy')}再记一笔</button><button class="link" data-act="from-bill" data-id="${id}">${icon('book')}存为固定模板</button></div>
  <div class="modal-actions"><button class="btn danger" data-act="delete" data-id="${id}">${icon('trash')}删除</button><button class="btn primary" data-act="edit" data-id="${id}">${icon('edit')}编辑账单</button></div></div>`)
@@ -4929,7 +5125,7 @@ function entryForm({t=null,date=today,isTemplate=false,editing=false}={}){
  if(!isTemplate)pendingEntry=null;
  const type=t?.type||'out',tpls=book().templates;
  entryContext={type,isTemplate,id:editing?t.id:null};
- const title=isTemplate?(editing?'编辑固定模板':'新建固定模板'):(editing?'编辑账单':'记一笔');
+ const title=isTemplate?(editing?'编辑固定模板':'新建固定模板'):(editing?'编辑账单':t?.date?'再记一笔':'记一笔');
  const req='<span class="req">*</span>',nameInput=`<label class="field"><span>模板名称${req}</span><input id="templateName" type="text" maxlength="30" value="${esc((t?.name||t?.note||'').slice(0,30))}" placeholder="例如 房租、每月工资" required></label>`;
  openModal(title,`<form id="entryForm" novalidate>
  <div class="between quick">${editing||isTemplate?`<span class="key dim small">${icon('book')}${bookName()}</span>`:`<button class="link" data-act="switch-entry" type="button">${icon('book')}${bookName()}${state.active==='demo'?' · 切换账本':''} ${icon('chev')}</button>`}
@@ -4983,11 +5179,14 @@ function saveEntry(again){
  closeModal();
  if(isTemplate){render();templateList();notify('固定模板已保存');return}
  if(page==='calendar'){day=date;month=date.slice(0,7)}
- if(page==='details'&&!id&&month&&month!==date.slice(0,7)){month=date.slice(0,7);resetFilters()}
- if(page==='details'&&!id)pageNum=1;
+ if(page==='details'&&!id&&month&&(month!==date.slice(0,7)||filters.until&&date>filters.until)){month=date.slice(0,7);resetFilters()}
+ if(page==='details'&&!id){
+  if(!filtered().some(t=>t.id===row.id))resetFilters();
+  pageNum=1
+ }
  render();
  let hint=id?'账单已更新':addTemplate?'账单和模板已保存':'账单已保存';
- if(type==='out'){
+ if(type==='out'&&!hiddenMoney){
   const {spent,total,plan}=budgetInfo(date.slice(0,7));
   if(plan[category]&&spent.by[category]>plan[category])hint+=`，${category}已超支 ${money(spent.by[category]-plan[category])}`;
   else if(total&&spent.out>total)hint+='，本月预算已超支 '+money(spent.out-total)
@@ -5085,8 +5284,12 @@ const actions={
  'confirm':()=>confirmAction?.(),'close':closeModal,
  'mask':()=>{hiddenMoney=!hiddenMoney;render()},
  'history':historyView,'all':()=>go('details',''),
- 'category':({cat})=>{if(cat==='其余'){go('stats');return}go('details',page==='home'?nowMonth:month,cat)},
- 'spent':()=>{go('details',month);filterChanged('type','out')},
+ 'ldg-period':({mode})=>{ledgerWholeMonth=mode==='1';render()},
+ 'ldg-rows':ledgerShowRows,
+ 'ldg-full':()=>{delete filters.until;pageNum=1;selection.clear();render()},
+ 'ldg-back':()=>go('stats',filters.origin),
+ 'category':({cat})=>{if(cat==='其余'){go('stats');return}if(page==='stats'){ledgerShowRows({cat,until:ledgerCompareMonths()[0].until});return}go('details',page==='home'?nowMonth:month,cat)},
+ 'spent':()=>ledgerShowRows({until:ledgerCompareMonths()[0].until}),
  'add':({date})=>entryForm({date:date||today}),
  'view':({id})=>billView(id),
  'edit':({id})=>entryForm({t:getRow(id),date:getRow(id).date,editing:true}),
@@ -5175,7 +5378,8 @@ QHStore.listen(e=>{
  try{state=decode(e.newValue);rawCache=e.newValue;selection.clear();render();notify('已同步本机另一页面的修改')}catch{invalidStore=true;warning()}
 });
 function updateDate(){
- const date=dateStr();if(modal.open)return;
+ const date=dateStr();
+ if(modal.open){if(page==='hub'&&date!==today)deskTools.midnight();return}
  if(page==='creator'){creatorApp.tick(date);return}
  if(page==='study'){studyApp.tick(date);return}
  if(page==='agenda'){agendaApp.tick(date);return}
@@ -6193,7 +6397,7 @@ const hCharts=(()=>{
   if(d!==today){if(pickDay===today)pickDay=d;today=d;nowMonth=today.slice(0,7);hCharts.reset()}
   hRender()
  }
- return {open,render:hRender,tick}
+ return {menus,open,render:hRender,tick}
 })();
 
 
@@ -6497,7 +6701,9 @@ const agendaApp=(()=>{
  function aOpen(sub){
   page='agenda';document.body.classList.remove('hub','habits');document.body.classList.add('agenda');
   today=dateStr();nowMonth=today.slice(0,7);
-  aRead();resetAll();aEnsure(endWeek());aGo(sub||'home')
+  aRead();resetAll();aEnsure(endWeek());
+  const date=deskTools.takeDay();
+  aGo(sub||'home',sub==='all'&&date?{filters:{date}}:{})
  }
  function aGo(to,opts={}){
   drawer(false);closeModal();
@@ -6649,7 +6855,7 @@ const agendaApp=(()=>{
   const daily=['day','tasks'].includes(screen),isDay=screen==='day',all=screen==='all';
   const sort=[...(!all&&!isDay?[['manual','手动排序']]:[]),['time','时间正序'],['latest','时间倒序'],['priority','优先级'],['name','标题顺序']];
   const box=(key,label,values)=>selectBox('ag-'+key,label,values,f[key]);
-  return `<div class="card pad stack">${daily?`<div class="a-head">${navDay()}<div class="a-inline">${aBtn('summary','复制摘要','copy',`data-date="${picked}"`,'link')}${isDay?plusBtn('task',picked,'新增任务','link'):goBtn('day','查看时间轴','habitClock')}</div></div>`:''}
+  return `<div class="card pad stack">${daily?`<div class="a-head">${navDay()}<div class="a-inline">${aBtn('summary','复制摘要','copy',`data-date="${picked}"`,'link')}${isDay?aBtn('av-ics','导出日历','download','','link'):''}${isDay?plusBtn('task',picked,'新增任务','link'):goBtn('day','查看时间轴','habitClock')}</div></div>`:''}
    <div class="a-filter ${isDay?'':all?'advanced':'advanced a-basic'}">${aSearch('搜索标题、地点、备注')}
     ${box('category','分类',[['','全部分类'],...aCats()])}
     ${box('status','状态',[['','全部状态'],...states,['late','已逾期']])}
@@ -6659,11 +6865,11 @@ const agendaApp=(()=>{
     ${isDay?'':aBtn('reset','重置筛选','','','btn compact a-filters-reset')}
    </div></div>`
  }
- const matches=t=>(!f.q||[t.title,t.note,t.place,aCat(t).name].join(' ').toLowerCase().includes(f.q.trim().toLowerCase()))&&(!f.category||f.category===t.category)&&(!f.status||(f.status==='late'?M.overdue(t):t.status===f.status))&&(!f.kind||f.kind===t.kind)&&(!f.priority||f.priority===t.priority)&&(!f.date||f.date===t.date);
+ const matchItem=(t,f)=>(!f.q||[t.title,t.note,t.place,aCat(t).name].join(' ').toLowerCase().includes(f.q.trim().toLowerCase()))&&(!f.category||f.category===t.category)&&(!f.status||(f.status==='late'?M.overdue(t):t.status===f.status))&&(!f.kind||f.kind===t.kind)&&(!f.priority||f.priority===t.priority)&&(!f.date||f.date===t.date);
  function listItems(){
   const pr={high:0,normal:1,low:2};
   const sort={manual:(a,b)=>a.order-b.order,time:byTime,latest:(a,b)=>byTime(b,a),priority:(a,b)=>pr[a.priority]-pr[b.priority]||a.order-b.order,name:(a,b)=>a.title.localeCompare(b.title,'zh-CN')};
-  return ab().items.filter(t=>screen==='day'?t.date===picked:screen==='tasks'?t.kind==='task'&&t.date===picked:screen==='later'?!t.date:true).filter(matches).sort(sort[f.sort]||byTime)
+  return ab().items.filter(t=>screen==='day'?t.date===picked:screen==='tasks'?t.kind==='task'&&t.date===picked:screen==='later'?!t.date:true).filter(t=>matchItem(t,f)).sort(sort[f.sort]||byTime)
  }
  function listContent(){
   const items=listItems(),visible=items.slice(0,f.limit),s=M.summary(items),dayMode=screen==='day',later=screen==='later';
@@ -6747,10 +6953,11 @@ const agendaApp=(()=>{
    ${field('标题'+req,input('title','text',values.title,'maxlength="60" required placeholder="例如，讨论下周计划"'))}`}
    <div id="ai-features" class="a-strip">
     <label class="row"><input id="ai-later" type="checkbox" ${later?'checked':''}>稍后安排</label>
-    <label class="row" id="ai-time-label"><input id="ai-has" type="checkbox" ${old?.start||opts.start||quick&&!!day?'checked':''}>指定时间段</label>
+    <label class="row" id="ai-time-label"><input id="ai-has" type="checkbox" ${old?.start||opts.start?'checked':''}>指定时间段</label>
    </div>
    <div class="a-fields">
     ${field('日期'+req,input('date','date',scheduled,'min="1000-01-01" max="9999-12-31"'),quick?'wide':'')}
+    ${quick?`<div class="wide a-quick-time" id="ai-days" role="group" aria-label="快捷改期">${[['今天',today],['明天',addDays(today,1)],['下周一',addDays(M.weekStart(today),7)]].map(([text,d])=>aBtn('reschedule',text,'',`data-date="${d}"`,'a-chip')).join('')}</div>`:''}
     ${quick?'':choice('分类','category',aCats(),values.category)}
     ${field('开始时间'+req,input('start','time',M.hm(s)))}
     ${field('结束时间'+req,input('end','time',end))}
@@ -6789,12 +6996,18 @@ const agendaApp=(()=>{
     el.closest('.field').hidden=!on;el.disabled=!on;el.required=on
    }
    if(!quick)at('category').closest('.field').classList.toggle('wide',!hasDate());
-   if(quick)at('shifts').hidden=!hasTime();
+   if(quick){
+    at('shifts').hidden=!hasTime();
+    for(const b of $$('[data-aa=reschedule]',form))b.setAttribute('aria-pressed',hasDate()&&get('date')===b.dataset.date)
+   }
    collisions()
   }
   form.onclick=e=>{
    const b=e.target.closest('[data-aa]');if(!b)return;
    if(b.dataset.aa==='kind'){kind=b.dataset.kind;sync()}
+   if(b.dataset.aa==='reschedule'){
+    at('later').checked=false;at('date').value=b.dataset.date;$('.form-error',form).textContent='';sync()
+   }
    if(b.dataset.aa==='offset'){
     const n=+b.dataset.n,x=M.minutes(get('start'))+n,y=M.minutes(get('end'))+n;
     if(!Number.isFinite(x+y)||x<0||y>1439||x>=y)return formError('请保证起止时间有效，且在同一天内。',at('start'));
@@ -7383,6 +7596,69 @@ const aViews=(()=>{
      ${items.length>3?`<button class="link" data-aa="av-pick" data-date="${d}">另 ${items.length-3} 项</button>`:''}</div>`
     }).join('')}</div>`).join('')}</div>`
  }
+ // iCalendar 使用无时区的本地钟表时间。仅导出当前空间的一份快照。
+ function calendarFile(rows,withNotes){
+  const stamp=new Date().toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+  const text=value=>value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'').replace(/[\\;,]/g,'\\$&').replace(/\r\n?|\n/g,'\\n');
+  // RFC 5545 第 3.1 节， 每行最多 75 个 UTF-8 字节，续行开头的空格也占一字节。
+  function fold(line){
+   let out='',bytes=0;
+   for(const ch of line){
+    const n=ch.codePointAt(0),size=n<128?1:n<2048?2:n<65536?3:4;
+    if(bytes+size>75){out+='\r\n ';bytes=1}
+    out+=ch;bytes+=size
+   }
+   return out
+  }
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Qinghe//Personal Workbench//ZH','CALSCALE:GREGORIAN'];
+  for(const t of rows){
+   const time=v=>t.date.replace(/-/g,'')+'T'+v.replace(':','')+'00';
+   lines.push('BEGIN:VEVENT','UID:'+db.active+'-'+t.id+'@qinghe-workbench.local','DTSTAMP:'+stamp,
+    'DTSTART:'+time(t.start),'DTEND:'+time(t.end),'SUMMARY:'+text(t.title),'CATEGORIES:'+text(aCat(t).name));
+   if(t.place)lines.push('LOCATION:'+text(t.place));
+   if(withNotes&&t.note)lines.push('DESCRIPTION:'+text(t.note));
+   lines.push('END:VEVENT')
+  }
+  lines.push('END:VCALENDAR');
+  return lines.map(fold).join('\r\n')+'\r\n'
+ }
+ function exportDialog(){
+  const day=screen==='day',source=day?f:cal,date=day?picked:cal.date;
+  const ranges={day:[date],week:weekOf(date).filter(validDate),month:monthDates(date)};
+  const options=[['day','当天 · '+date],['week','所在周 · '+rangeText(ranges.week)],['month','所在月 · '+date.slice(0,7)]];
+  const filtersInUse=[source.kind&&groupName(source),source.status&&states[source.status],source.q.trim()&&'关键词「'+source.q.trim()+'」'].filter(Boolean);
+  openModal('导出日历 · '+scope(),`<form id="ag-ics-form" class="stack">
+   <label class="field"><span>日期范围</span>${selectBox('ag-ics-range','日期范围',options,day?'day':cal.week?'week':'month')}</label>
+   <label class="field"><span>分类</span>${selectBox('ag-ics-category','分类',[['','全部分类'],...aCats()],source.category)}</label>
+   ${filtersInUse.length?`<div class="a-meta">沿用当前筛选 · ${esc(filtersInUse.join(' · '))}</div>`:''}
+   <label class="row"><input type="checkbox" id="ag-ics-notes">包含备注</label>
+   <div class="a-meta">导出有起止时间的日程和待办，跳过已取消事项。文件含标题、分类和地点，按设备本地时间导入。后续修改不会自动同步。</div>
+   <b id="ag-ics-count" role="status"></b>
+   <div class="modal-actions"><button type="button" class="btn" data-act="close">取消</button><button type="submit" class="btn primary">${icon('download')}下载 .ics</button></div>
+  </form>`,'entry');
+  const form=$('#ag-ics-form'),submit=$('button[type=submit]',form);
+  function preview(){
+   const dates=ranges[$('#ag-ics-range').value],first=dates[0],last=dates[dates.length-1];
+   const query={...source,category:$('#ag-ics-category').value};
+   const list=day?ab().items.filter(t=>matchItem(t,query)):filtered(query);
+   const rows=list.filter(t=>t.start&&t.end&&t.status!=='cancelled'&&t.date>=first&&t.date<=last)
+    .sort((a,b)=>a.date.localeCompare(b.date)||byTime(a,b));
+   submit.disabled=!rows.length;
+   $('#ag-ics-count').textContent=rows.length?'可导出 '+rows.length+' 项':'暂无符合条件的定时安排';
+   return {rows,first,last}
+  }
+  form.onchange=preview;
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const {rows,first,last}=preview();if(!rows.length)return;
+   const file=new Blob([calendarFile(rows,$('#ag-ics-notes').checked)],{type:'text/calendar;charset=utf-8'});
+   const a=document.createElement('a'),url=URL.createObjectURL(file);
+   a.href=url;a.download=scope()+'-'+first+(first===last?'':'_'+last)+'.ics';
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+   closeModal();notify('已生成日历文件 · '+rows.length+' 项')
+  };
+  preview()
+ }
  function calendarBody(){
   const dates=datesForCalendar();
   const dateSet=new Set(dates);
@@ -7390,7 +7666,7 @@ const aViews=(()=>{
   const groups=bucket(items,t=>t.date),rows=groups.get(cal.date)||[];
   const active=cal.q||cal.kind||cal.category;
   return `<article class="card pad av-month ${cal.week?'av-is-week':''}">
-   <div class="between wrap"><h2>${cal.week?rangeText(dates):+cal.date.slice(5,7)+'月安排'}</h2><small>${groups.size} 天有安排 · 共 ${items.length} 项</small></div>
+   <div class="between wrap"><h2>${cal.week?rangeText(dates):+cal.date.slice(5,7)+'月安排'}</h2><div class="a-inline"><small>${groups.size} 天有安排 · 共 ${items.length} 项</small>${aBtn('av-ics','导出日历','download','','link')}</div></div>
    <div class="av-sevens av-labels">${[...week].map(n=>`<span>周${n}</span>`).join('')}</div>
    ${cal.week?weekGrid(dates,groups):monthGrid(dates,groups)}
    ${active?`<div class="between av-filter-note"><small>${items.length?'当前仅显示筛选结果':'没有匹配的安排'}</small><button class="link" data-aa="av-cal-clear">清除筛选</button></div>`:''}
@@ -7476,6 +7752,7 @@ const aViews=(()=>{
  function click(btn){
   const {aa,date:d,value:v}=btn.dataset;
   switch(aa){
+   case 'av-ics':return exportDialog();
    case 'av-cal-prev':case 'av-cal-next':step(cal,aa.endsWith('prev')?-1:1);break;
    case 'av-rev-prev':case 'av-rev-next':step(rev,aa.endsWith('prev')?-1:1);break;
    case 'av-mode-a':case 'av-mode-b':cal.week=aa.endsWith('-b');break;
@@ -7639,7 +7916,7 @@ const aViews=(()=>{
   lastMinute=minute;aRender()
  }
  setInterval(()=>{if(page==='agenda')aFocus.tick()},1000);
- return {open:aOpen,render:aRender,tick}
+ return {nav,open:aOpen,render:aRender,tick}
 })();
 
 // 学习成长。两个模块共用导航和本地文件的读写流程，分别保存各自的数据。
@@ -8394,7 +8671,7 @@ const knowledge=(()=>{
  const names={library:'卡片',review:'卡片',links:'关联',topics:'主题'};
  const defaults=()=>({week:false,q:'',category:'',tag:'',topic:'',status:'',sort:'updated',phase:'due',focus:'',kind:'',limit:24});
  let section='library',f=defaults();
- function reset(){f=defaults();section='home'}
+ function reset(){f=defaults();section='home';if(deskTools.takeDay()>today)f.phase='future'}
  function showSection(next,filter={}){
   goStudy(next);Object.assign(f,filter);drawStudy()
  }
@@ -9051,7 +9328,7 @@ const knowledge=(()=>{
    demo:()=>{const b=api.example();b.savedAt=b.savedAt||stamp();return cleanBook(b,api)}
   }
  }
- return {open:launch,render:drawStudy,tick,odSource}
+ return {menuLists,open:launch,render:drawStudy,tick,odSource}
 })();
 
 // 内容创作。入口、主题、导航、持久化、备份与跨工作台草稿。
@@ -9664,7 +9941,7 @@ const get=k=>$('#sub-'+k,modal);
    })
   }
  }
- return {blank,clean,example,reset,render,start,primary,timeChanged,input:onInput,change,click}
+ return {watch:(book,ts)=>[...join(book).values()].map(p=>describe(p,ts)),blank,clean,example,reset,render,start,primary,timeChanged,input:onInput,change,click}
 })());
 
 // 案例的结构和传播视角使用同一个主键。规律、仿写计划可以独立保留。
@@ -12459,7 +12736,7 @@ register('gifts',(()=>{
  }
  const filterDefaults=()=>({q:'',person:'',group:'',state:'',event:'',from:'',to:'',min:'',max:'',tag:'',sort:routeC()==='calendar'?'asc':routeC()==='history'?'desc':'updated',limit:18});
  let f,month,day,chosen;
- function reset(){f=filterDefaults();month=today.slice(0,7);day='';chosen=[]}
+ function reset(){f=filterDefaults();day=deskTools.takeDay();month=(day||today).slice(0,7);chosen=[]}
  function listAt(dest,filter={},date=''){
   goC(dest);Object.assign(f,filter);if(date)month=date.slice(0,7);drawC()
  }
@@ -16362,10 +16639,140 @@ register('weekly',(()=>{
  }
  const add=(k=table(),cls='btn compact')=>button('add-'+k,'新增'+(k==='tasks'&&routeC()==='plans'?'行动':k==='events'?'记录':k==='data'?'数据':labels[k]),'plus','',cls);
  const primary=()=>add(table(),'btn primary');
+ // 周报只读取选中的本地来源，存为普通经验。来源状态、同步策略和原始记录均不变。
+ const reportSources=[
+  ['weekly','每周复盘','本周事项、目标、关键数据、高光、问题及下周待办'],
+  ['agenda','个人日程','按完成时间统计已完成项，按计划日期统计待办，排除已取消项'],
+  ['habits','习惯打卡','按打卡日期统计次数和天数，含补签和未达标的打卡'],
+  ['reading','读书笔记','阅读日志、读完的书、摘录和章节笔记数量'],
+  ['meeting','会议纪要','会议场数和本周到期的行动项，仅统计数量']
+ ];
+ function digest(previous){
+  const w=week();
+  const choice=(key,name,hint,checked)=>`<label class="wk-opt"><input type="checkbox" id="wk-src-${key}" ${checked?'checked':''}><span><strong>${name}</strong><small class="gx-tip">${hint}</small></span></label>`;
+  openModal('生成周报',`<div class="stack" id="wk-sources" data-space="${db.active}" data-week="${w}">
+    <div class="l-head"><strong>${w} 至 ${addDays(w,6)}</strong>${chip(scopeC())}</div>
+    <p class="gx-tip">选择来源后点击生成预览。仅汇总当前空间在本机的记录，未同步到本机的内容不会计入。</p>
+    <div class="wk-sources">${reportSources.map(([key,name,hint])=>choice(key,name,hint,previous?previous.includes(key):key!=='meeting')).join('')}</div>
+    ${choice('titles','附上标题和关键数据','包括事项、亮点问题、指标值、习惯和书名，每类最多列 5 条，长标题会缩短。不含会议标题、备注或原文。',previous&&previous.includes('titles'))}
+    <div class="form-error" role="alert"></div>
+    <div class="modal-actions"><button class="btn" data-act="close">取消</button>${button('preview','生成预览','lReview','','btn primary')}</div>
+   </div>`,'wider')
+ }
+ function reportBook(id){
+  const source=ODData.modules.find(m=>m.id===id);
+  const raw=QHStore.read(source.key);
+  if(raw==null)return db.active==='demo'?ODData.demo(id):ODData.blank(id);
+  const stored=JSON.parse(raw);
+  assertC(stored.version===1,'存储版本不匹配');
+  return ODData.validate(id,stored.books[db.active])
+ }
+ function reportSection(id,b,w,titles){
+  const end=addDays(w,6),within=d=>d>=w&&d<=end,inWeek=x=>within(x.date);
+  const lines=[];
+  function list(label,rows,field='title'){
+   if(!titles||!rows.length)return;
+   const names=rows.slice(0,5).map(x=>{
+    const chars=Array.from(x[field].replace(/\s+/g,' ').trim());
+    return chars.slice(0,32).join('')+(chars.length>32?'…':'')+(id==='weekly'&&field==='title'&&x.value!=null?' '+x.value+x.unit:'')
+   });
+   lines.push(label+'　'+names.join('、')+(rows.length>names.length?' 等 '+rows.length+' 项':''))
+  }
+  if(id==='weekly'){
+   const s=stats(w),events=weekRows('events',w),high=events.filter(x=>x.kind==='高光'),issues=events.filter(x=>x.kind==='问题');
+   if(s.a.length)lines.push(`事项完成 ${s.done}/${s.a.length} 项`+(s.goals.length?`，目标完成率 ${labelRate(s.rate)}`:''));
+   list('已完成',s.a.filter(complete));list('待跟进',s.a.filter(x=>!complete(x)));
+   const metrics=weekRows('data',w);
+   if(metrics.length&&!titles)lines.push(`记录关键数据 ${metrics.length} 项`);
+   list('关键数据',metrics);
+   if(events.length)lines.push(`高光 ${high.length} 件，问题 ${issues.length} 个`);
+   list('高光',high);list('问题',issues);
+   if(s.next.length)lines.push(`下周待办 ${s.next.length} 项`);
+   list('下周重点',s.next)
+  }else if(id==='agenda'){
+   const done=b.items.filter(x=>x.status==='done'&&x.completedAt&&within(dateStr(new Date(x.completedAt))));
+   const open=b.items.filter(x=>x.status==='open'&&inWeek(x)).sort(order.early);
+   if(done.length||open.length)lines.push(`本周完成 ${done.length} 项，本周计划中仍待处理 ${open.length} 项`);
+   list('已完成',done);list('待处理',open)
+  }else if(id==='habits'){
+   const logs=b.logs.filter(x=>inWeek(x)&&x.count>0),names=new Set(logs.map(x=>x.habitId));
+   if(logs.length)lines.push(`打卡 ${new Set(logs.map(x=>x.date)).size} 天，共 ${logs.reduce((n,x)=>n+x.count,0)} 次，涉及 ${names.size} 个习惯`);
+   list('习惯',b.habits.filter(x=>names.has(x.id)),'name')
+  }else if(id==='reading'){
+   const logs=b.logs.filter(inWeek),ids=new Set(logs.map(x=>x.bookId)),finished=b.books.filter(x=>within(x.finished));
+   const quotes=b.quotes.filter(inWeek).length,notes=b.chapters.filter(inWeek).length;
+   if(logs.length||finished.length||quotes||notes)lines.push(`记录阅读 ${new Set(logs.map(x=>x.date)).size} 天，读完 ${finished.length} 本，摘录 ${quotes} 条，章节笔记 ${notes} 篇`);
+   list('已读完',finished);list('其他阅读',b.books.filter(x=>ids.has(x.id)&&!within(x.finished)))
+  }else if(id==='meeting'){
+   const count=b.meetings.filter(inWeek).length,due=b.actions.filter(x=>within(x.due));
+   if(count||due.length)lines.push(`记录会议 ${count} 场`+(due.length?`，本周到期的行动项已完成 ${due.filter(x=>x.status==='已完成').length}/${due.length} 项`:'，本周无到期行动项'))
+  }
+  return lines.join('\n')
+ }
+ function reportContext(node){
+  return QHStore.same()&&db.active===node.dataset.space&&week()===node.dataset.week
+ }
+ function previewReport(){
+  if(!reportContext(el('sources')))return formError('工作区或周次已变更，请关闭后刷新页面。');
+  const selected=reportSources.filter(([key])=>el('src-'+key).checked);
+  if(!selected.length)return formError('请至少选择一个来源。');
+  const w=week(),titles=el('src-titles').checked,sections=[],empty=[],failed=[],keys=selected.map(([key])=>key);
+  if(titles)keys.push('titles');
+  for(const [id,name] of selected){
+   try{
+    const lines=reportSection(id,id==='weekly'?C():reportBook(id),w,titles);
+    if(lines)sections.push('【'+name+'】\n'+lines);
+    else empty.push(name)
+   }catch{failed.push(name)}
+  }
+  if(failed.length)return formError(failed.join('、')+'读取失败，请检查对应工作台，或取消勾选该来源再试。');
+  const draft=[caption(w)+' · 周报\n'+w+' 至 '+addDays(w,6),...sections,'【本周心得】\n','【下一步】'].join('\n\n');
+  const saved=weekRows('lessons',w).filter(x=>x.tags.includes('周报')).length;
+  openModal('周报预览',`<div class="stack" id="wk-preview" data-sources="${keys.join(' ')}" data-space="${db.active}" data-week="${w}">
+   <div class="l-head"><strong>${scopeC()} · 可直接编辑</strong>${button('rescope','重新选择','left','','link')}</div>
+   ${empty.length?`<p class="gx-tip">${empty.join('、')}在所选周暂无可汇总记录。${sections.length?'':'可以直接填写周报或改选其他周。'}</p>`:''}
+   <textarea id="wk-report" aria-label="周报正文" required maxlength="5000">${esc(draft)}</textarea>
+   <div class="l-head"><small class="gx-tip">${titles?'已附标题，请在复制或保存前检查内容。':'仅汇总数量，可自行补充说明。'}</small><small class="gx-tip" id="wk-length"></small></div>
+   <p class="gx-tip">保存到「经验沉淀」，${saved?'该周已有 '+saved+' 份周报，新版本将单独保存。':'原始记录保持不变。'}${db.active==='mine'?'已保存的周报遵循「每周复盘」的同步设置。':''}</p>
+   <div class="form-error" role="alert"></div>
+   <div class="modal-actions">${button('copyreport','复制周报','copy','','btn')}${button('savereport',saved?'另存新版':'保存周报','check','','btn primary')}</div>
+  </div>`,'wider');
+  const box=el('report');
+  box.oninput=()=>{el('length').textContent=box.value.length+' / 5000'};
+  box.oninput()
+ }
+ function rescopeReport(){
+  const box=el('report');
+  if(box.value!==box.defaultValue&&!confirm('重新选择将丢弃本次修改，确认继续？'))return;
+  digest(el('preview').dataset.sources.split(' '))
+ }
+ async function copyReport(box){
+  const draft=(box.value==null?box.textContent:box.value).trim();
+  if(!draft)return formError('请先填写周报正文。',box);
+  try{await navigator.clipboard.writeText(draft);notify('周报已复制');return}catch{}
+  if(!box.isConnected)return;
+  if(box.select){box.focus();box.select()}
+  else{const r=document.createRange(),s=window.getSelection();r.selectNodeContents(box);s.removeAllRanges();s.addRange(r)}
+  try{if(document.execCommand('copy')){notify('周报已复制');return}}catch{}
+  notify('请手动复制已选中的周报正文。')
+ }
+ function saveReport(){
+  if(!reportContext(el('preview')))return formError('工作区或周次已变更，请先复制正文，刷新页面后再保存。');
+  const learn=val('report'),w=week();
+  if(!learn||learn.length>5000)return formError('请填写 1 至 5000 字的周报正文。',el('report'));
+  if(weekRows('lessons',w).some(x=>x.learn.trim()===learn))return formError('相同正文已保存在本周的「经验沉淀」中。');
+  const base=caption(w)+' · 周报',used=new Set(weekRows('lessons',w).map(x=>x.title));
+  let title=base;
+  for(let n=2;used.has(title);n++)title=base+'（第 '+n+' 版）';
+  const row={id:uid(),date:w,title,learn,action:'',stop:'',category:'其他',tags:['周报'],note:'',updated:stampC()};
+  if(commit('lessons',row,'周报已保存到经验沉淀'))goC('lessons')
+ }
+
+
  function bar(){
   const w=week();
   return `<section class="card wk-panel"><div class="l-head"><div class="l-inline wk-head">${ci('wk-prev','上一周','left')}<div><h2>${caption(w)}</h2><span class="gx-tip">${span(w)} · 周一至周日</span></div>${ci('wk-next','下一周','right')}</div>
-   <div class="l-inline wk-actions"><input type="date" id="wk-date" aria-label="选择周内任一天" min="1001-01-08" max="9998-12-24" value="${w}">${button('current','本周')}${button('archive','年度索引','lShelf')}</div></div></section>`
+   <div class="l-inline wk-actions"><input type="date" id="wk-date" aria-label="选择周内任一天" min="1001-01-08" max="9998-12-24" value="${w}">${button('current','本周')}${button('archive','年度索引','lShelf')}${button('digest','生成周报','lReview','','btn compact primary')}</div></div></section>`
  }
  const delta=(a,b,suffix='')=>b==null||a==null?'<span class="gx-tip">暂无对比</span>':chip(a===b?'持平':(a>b?'+':'')+Number((a-b).toFixed(6))+suffix,a<b?'amber':'');
  function compare(){
@@ -16445,7 +16852,7 @@ register('weekly',(()=>{
   openModal(labels[k]+'详情',`<div class="gx-detail"><div class="l-head"><h2>${esc(x.title)}</h2>${tools(k,x.id)}</div>
    <div class="l-inline">${chip(x.category)}${t?statePill(x):x.kind?chip(x.kind,'blue'):''}<span class="gx-tip">${x.date} · ${caption(w)}</span></div>
    ${t?info('优先级',x.priority+(x.goal?' · 目标':'')):''}${v?info('记录值',x.value+' '+x.unit):''}
-   ${info('原因',x.cause)}${info('经验',x.learn)}${info('停止事项',x.stop)}${info('下一步',x.action)}${info('备注',x.note)}${ct(x.tags)}
+   ${info('原因',x.cause)}${k==='lessons'&&x.tags.includes('周报')?`<div class="l-head"><h3>周报正文</h3>${button('copylesson','复制周报','copy')}</div><div id="wk-savedreport" class="gx-copy">${esc(x.learn)}</div>`:info('经验',x.learn)}${info('停止事项',x.stop)}${info('下一步',x.action)}${info('备注',x.note)}${ct(x.tags)}
    <div class="l-head">${w!==week()?button('jump','前往该周','calendar',w):''}${actionFor(k,x)}</div></div>`)
  }
  function edit(k,x=null,source=null,goal=false){
@@ -16487,6 +16894,12 @@ register('weekly',(()=>{
  function click(node){
   const {c,id}=node.dataset,[,action,k]=c.split('-'),x=k?find(k,id):null;
   switch(action){
+   case 'digest':return digest();
+   case 'preview':return previewReport();
+   case 'rescope':return rescopeReport();
+   case 'copyreport':return copyReport(el('report'));
+   case 'savereport':return saveReport();
+   case 'copylesson':return copyReport(el('savedreport'));
    case 'prev':return selectWeek(offset(-1));
    case 'next':return selectWeek(offset(1));
    case 'current':return selectWeek(monday(today));
@@ -16641,7 +17054,7 @@ register('weekly',(()=>{
    }
   }
  }
- return {keys,open:openC,render:drawC,tick:tickC,config,fromReading,odSource}
+ return {keys,open:openC,render:drawC,tick:tickC,config,fromReading,odSource,watchPlans:apis.subscriptions.watch}
 })();
 // 桌面入口只引用当前工作台地址。下载内容不带记录、查询参数或任意输入的网址。
 const pinApp=(()=>{
@@ -18003,6 +18416,206 @@ const OneDesk=(()=>{
   }
  }
  return {init:initOD,head,settings,scopeHint}
+})();
+
+
+// 导航只索引功能名。个人事项在主动打开「今日关注」后从当前连接读取，不写入任何来源。
+const deskTools=(()=>{
+ const bar=$('#work-tools'),storage=QHStore.activeKey.split('sync.')[0]+'ui.shortcuts.v1',limit=5;
+ paths.deskStar='m12 2 3.15 6.45 7.1 1.02-5.12 5.02 1.2 7.08L12 18.23l-6.33 3.34 1.2-7.08-5.12-5.02 7.1-1.02Z';
+ const menus={ledger:menu,habits:habitApp.menus,agenda:agendaApp.nav,...studyApp.menuLists};
+ const aliases={ledger:'账本 账单 收支 存钱',habits:'签到 自律',agenda:'待办 任务 提醒 日历 安排',subscriptions:'会员 续费 余额',
+  reading:'书单 阅读 摘录',knowledge:'复习 背卡',series:'追番 片单 动漫 电影',travel:'行李 旅程 旅游',meeting:'开会 会议记录',
+  weekly:'周报 周计划 周总结',journal:'手帐 日记',gifts:'礼物 生日',wechat:'微信',rednote:'小红书',media:'影音 片单'};
+ const catalog=[];
+ for(const s of workspaceSections)for(const id of s.modules){
+  const {name}=ODData.modules.find(m=>m.id===id),base=s.id+'/'+id;
+  const append=(path,title,ico,sub,keywords='')=>catalog.push({path,title,ico,sub,name,keywords:[name,title,s.title,keywords].join(' ')});
+  append(base,name,s.icon,s.title,aliases[id]);
+  for(const [key,title,ico] of menus[id]||creatorApp.config[id][5]){
+   if(key!=='home')append(base+'/'+key,title,ico,name)
+  }
+ }
+ const index=new Map(catalog.map(t=>[t.path,t]));
+ function pins(){
+  try{
+   const raw=JSON.parse(localStorage.getItem(storage));
+   return Array.isArray(raw)?[...new Set(raw)].filter(p=>index.has(p)).slice(0,limit):[]
+  }catch{return []}
+ }
+ const full=t=>t.sub+' · '+t.title;
+ const go=(t,label,cls='desk-launch',date='')=>`<button type="button" class="${cls}" data-desk="open" data-path="${t.path}" data-day="${esc(date)}" title="${esc(full(t))}">${icon(t.ico)}${label}</button>`;
+ // 不把记录标识、标题或日期写入地址栏。只在从关注列表跳转的这一刻带入筛选。
+ let jump=null;
+ function takeDay(){
+  const day=jump&&jump.path===location.hash.slice(1)?jump.day:'';
+  jump=null;
+  return day
+ }
+ function drawBar(){
+  const saved=pins(),cmd=/Mac|iPhone|iPad/.test(navigator.platform);
+  bar.innerHTML=`<div class="desk-bar">
+   <button type="button" class="desk-find" data-desk="find" aria-haspopup="dialog">${icon('search')}搜索工作台或功能<kbd>${cmd?'⌘ K':'Ctrl K'}</kbd></button>
+   <button type="button" class="desk-watch" data-desk="today" aria-haspopup="dialog">${icon('calendar')}今日关注</button></div>
+   ${saved.length?`<div class="desk-links"><span>常用</span>${saved.map(path=>{const t=index.get(path);return go(t,esc(saved.some(k=>k!==path&&index.get(k).title===t.title)?full(t):t.title),'desk-shortcut')}).join('')}</div>`:''}`
+ }
+ let found=[],cursor=0;
+ function results(reset=true){
+  const words=$('#desk-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean),saved=pins();
+  const favorites=saved.map(k=>index.get(k));
+  found=words.length?catalog.filter(t=>words.every(w=>t.keywords.toLowerCase().includes(w))).sort((a,b)=>Number(b.title.includes(words[0]))-Number(a.title.includes(words[0]))):
+   [...favorites,...catalog.filter(t=>t.name===t.title&&!saved.includes(t.path))];
+  if(reset)cursor=0;
+  const list=$('#desk-results');
+  list.innerHTML=found.map((t,i)=>{
+   const yes=saved.includes(t.path),label=(yes?'取消常用':'加入常用')+' · '+full(t);
+   return `<div class="desk-line${cursor===i?' chosen':''}">${go(t,`<span><b>${esc(t.title)}</b><small>${esc(t.sub)}</small></span>`)}
+   <button type="button" class="desk-pin" aria-label="${esc(label)}" title="${esc(label)}" aria-pressed="${yes}" data-desk="pin" data-path="${t.path}">${icon('deskStar')}</button></div>`
+  }).join('')||'<div class="desk-empty">找不到这个功能，试试「日历」或「预算」</div>';
+  $('#desk-total').textContent=words.length?found.length+' 个匹配项':'点击星标加入常用 · '+saved.length+'/'+limit;
+  if(reset)list.scrollTop=0
+ }
+ function find(){
+  openModal('快速打开',`<input id="desk-query" type="search" aria-label="搜索工作台或功能" placeholder="试试「记一笔」「复习」或「周报」" maxlength="80" autocomplete="off" autofocus>
+   <div class="desk-heading"><span id="desk-total" role="status"></span><span>常用仅保存在本机</span></div>
+   <div id="desk-results"></div>`,'desk-box');
+  const q=$('#desk-query');
+  results();q.focus();
+  q.addEventListener('input',()=>results());
+  q.addEventListener('keydown',e=>{
+   if(e.isComposing||e.keyCode===229||!found.length)return;
+   if(e.key==='Enter'){e.preventDefault();navigateWorkspace(found[cursor].path);return}
+   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+   e.preventDefault();
+   const nodes=$$('#desk-results .desk-line');
+   nodes[cursor].classList.remove('chosen');
+   cursor=(cursor+(e.key==='ArrowDown'?1:-1)+found.length)%found.length;
+   nodes[cursor].classList.add('chosen');nodes[cursor].scrollIntoView({block:'nearest'})
+  })
+ }
+ function pin(path){
+  const saved=pins(),remove=saved.includes(path);
+  if(!remove&&saved.length>=limit)return notify('最多设置 5 个常用入口，请先取消一个星标。',true);
+  try{localStorage.setItem(storage,JSON.stringify(remove?saved.filter(k=>k!==path):[...saved,path]))}
+  catch{return notify('浏览器未能保存常用入口，请检查存储空间。',true)}
+  drawBar();results();notify(remove?'已取消常用':'已加入分类页常用入口')
+ }
+ // 可见范围与点击来源后打开的空间一致。演示模式单独选择，未初始化的示例只在内存生成。
+ function source(m){
+  const raw=QHStore.read(m.key);
+  if(raw===null)return null;
+  const doc=JSON.parse(raw);
+  if(doc?.version!==1||!['mine','demo'].includes(doc.active)||!isObj(doc.books))throw Error('无法识别来源工作台');
+  return doc
+ }
+ function collect(space){
+  const rows=[],skips=[],day=dateStr(),end=addDays(day,7),now=Date.now();
+  let sources=0;
+  const add=(path,title,date,clock='',late=date<day,hint='')=>{
+   if(date&&date<=end)rows.push({path,title,date,clock,group:late?'late':date===day?'now':'next',hint})
+  };
+  const read={
+   agenda(b){
+    agendaModel.ensureRepeats(b,end);
+    for(const t of b.items)if(t.status==='open'&&t.date)
+     add('life/agenda/'+(t.date!==day?'all':t.kind==='task'?'tasks':'day'),t.title,t.date,t.start,agendaModel.overdue(t))
+   },
+   habits(b){
+    const done=new Set(b.logs.filter(t=>t.date===day&&t.done).map(t=>t.habitId));
+    for(const h of b.habits)if(!h.archived&&habitCore.scheduled(h,day)&&!done.has(h.id))add('life/habits/today',h.name,day,'',false,h.time)
+   },
+   subscriptions(b){
+    for(const p of creatorApp.watchPlans(b,now)){
+     if(p.pending||p.expired)continue;
+     if(p.low)add('life/subscriptions/metered',p.title,day,'',false,'余额不足'+(p.soon?' · '+p.time:''));
+     else if(p.soon)add('life/subscriptions/soon',p.title,p.until.slice(0,10),p.until.slice(11),false,'即将到期')
+    }
+   },
+   reading(b){for(const t of b.actions)if(t.status!=='已完成')add('study/reading/actions',t.title,t.date)},
+   knowledge(b){for(const t of b.cards)if(t.status==='active')add('study/knowledge/review',t.title,t.review)},
+   meeting(b){for(const t of b.actions)if(t.status!=='已完成')add('office/meeting/actions',t.title,t.due)},
+   gifts(b){for(const t of b.occasions)if(t.status==='筹备中')add('social/gifts/calendar',t.name,t.date)},
+   decision(b){for(const t of b.assumptions)if(t.state==='待验证')add('growth/decision/assumptions',t.title,t.date)}
+  };
+  for(const m of ODData.modules)if(read[m.id]){
+   const start=rows.length;
+   try{
+    const doc=source(m);
+    if((doc?.active||QHStore.initial)!==space)continue;
+    if(!doc&&space==='mine')continue;
+    const book=doc?ODData.validate(m.id,doc.books[space]):ODData.demo(m.id);
+    read[m.id](book);sources++
+   }catch{rows.length=start;skips.push(m.name)}
+  }
+  rows.sort((a,b)=>a.date.localeCompare(b.date)||(a.clock||'99:99').localeCompare(b.clock||'99:99'));
+  return {rows,skips,sources,day}
+ }
+ function watch(space='mine'){
+  if(page!=='hub')return;
+  if(dateStr()!==today){today=dateStr();nowMonth=today.slice(0,7);drawHub()}
+  if(!QHStore.same())return notify('连接已切换，请刷新工作台。',true);
+  const demo=space==='demo',{rows,skips,sources,day}=collect(space);
+  const groups=[['late','已逾期'],['now','今天'],['next','未来 7 天']];
+  openModal(demo?'今日关注 · 示例':'今日关注',`<div class="desk-heading"><b>${day} · ${sources} 个来源</b>
+    <button type="button" data-desk="${demo?'today':'demo'}">${demo?'返回个人空间':'查看示例'}</button></div>
+   <div class="desk-caption">仅汇总当前使用${demo?'示例':'个人空间'}的日程、习惯、订阅、读书、知识卡片、会议、送礼和决策。点击事项打开来源页面。</div>
+   ${skips.length?`<p role="alert">未读取 ${esc(skips.join('、'))}，请在来源工作台检查数据。</p>`:''}
+   <div class="desk-counts"></div><div id="desk-agenda"></div>`,'desk-box');
+  const counts=$('.desk-counts',modal),target=$('#desk-agenda');
+  target.dataset.space=space;
+  let filter='';
+  const limits={late:36,now:36,next:36};
+  function draw(){
+   counts.innerHTML=[['','全部'],...groups].map(([k,label])=>`<button type="button" data-group="${k}" aria-pressed="${filter===k}">${label} ${k?rows.filter(t=>t.group===k).length:rows.length}</button>`).join('');
+   const matches=rows.filter(t=>!filter||filter===t.group);
+   // 每组独立分页，积压事项多时也能看到今天的安排。
+   target.innerHTML=groups.map(([k,label])=>{
+    const list=matches.filter(t=>t.group===k),size=limits[k];
+    if(!list.length)return '';
+    return `<div class="desk-divider ${k}">${label} · ${list.length}</div>`+list.slice(0,size).map(t=>{
+     const dest=index.get(t.path);
+     return `<div class="desk-line">${go(dest,`<span><b>${esc(t.title)}</b><small>${esc(full(dest))}${t.hint?' · '+esc(t.hint):''}</small></span><time>${t.date===day?'今天':t.date.slice(5)} ${esc(t.clock)}</time>${icon('right')}`,'desk-launch',t.date)}</div>`
+    }).join('')+(list.length>size?`<div class="desk-heading"><button type="button" data-more="${k}">再显示 36 项</button></div>`:'')
+   }).join('')||`<div class="desk-empty">${!sources?'暂无可汇总的来源':filter?'这段时间暂无事项':'暂无需要关注的事项'}${!sources&&!demo?'<br>在来源工作台切换到个人空间并保存记录后再来查看。':''}</div>`
+  }
+  counts.onclick=e=>{const b=e.target.closest('[data-group]');if(b){filter=b.dataset.group;draw()}};
+  target.onclick=e=>{const b=e.target.closest('[data-more]');if(b){limits[b.dataset.more]+=36;draw()}};
+  draw()
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-desk]');if(!b)return;
+  const {desk,path}=b.dataset;
+  if(desk==='find')find();
+  if(desk==='today'||desk==='demo')watch(desk==='demo'?'demo':'mine');
+  if(!index.has(path))return;
+  if(desk==='pin')pin(path);
+  if(desk==='open'){
+   if(!QHStore.same())return notify('连接已切换，请刷新工作台。',true);
+   const space=b.closest('#desk-agenda')?.dataset.space;
+   if(space){
+    const m=ODData.modules.find(t=>t.id===path.split('/')[1]);
+    let active;
+    try{active=source(m)?.active||QHStore.initial}catch{}
+    if(active!==space){
+     watch(space);
+     return notify('来源空间有变化，已重新读取今日关注。',true)
+    }
+   }
+   jump=validDate(b.dataset.day)?{path,day:b.dataset.day}:null;
+   navigateWorkspace(path)
+  }
+ });
+ document.addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||e.key.toLowerCase()!=='k'||e.isComposing||e.keyCode===229||modal.open)return;
+  if(e.target.closest?.('input,textarea,select,[contenteditable]')||view.querySelector('form,textarea'))return;
+  e.preventDefault();drawer(false);find()
+ });
+ window.addEventListener('storage',e=>{if(e.key===storage&&page==='hub')drawBar()});
+ function midnight(){
+  const target=$('#desk-agenda',modal);
+  if(target)watch(target.dataset.space)
+ }
+ return {drawBar,takeDay,midnight}
 })();
 
 

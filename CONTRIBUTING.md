@@ -20,7 +20,8 @@ python -m http.server 8080 --bind 127.0.0.1
 
 | 目标 | 定位 |
 | --- | --- |
-| 分类、模块入口和地址 | `workspaceSections`、`showWorkspaceRoute` |
+| 分类、模块入口、搜索与今日关注 | `workspaceSections`、`showWorkspaceRoute`、`deskTools` |
+| 账单对比、日历导出和周报 | `ledgerCompareMonths`、`calendarFile`、`reportSources` |
 | 记账、习惯、日程 | `validBook`、`habitCore`、`agendaModel` |
 | 订阅记录、追剧清单 | `register('subscriptions'`、`register('series'` |
 | 阅读、知识卡片及其他工作台 | `studyApp`、`creatorApp` |
@@ -41,7 +42,7 @@ python tools/release.py check
 ```
 
 - `prepare` 从更新记录读取首个版本号，写入 `index.html` 的 `workbenchVersion`，再按程序内容更新 `sw.js` 的缓存标识。仅修改文档正文时缓存标识不变。请一并提交两个文件的改动。
-- `smoke.py` 使用临时浏览器配置，检查电脑和手机布局、工作台入口、数据设置、个人账单刷新恢复、订阅月末计算、余额保存、追剧跨月排期和离线缓存。不使用真实账号。
+- `smoke.py` 使用临时浏览器配置，检查电脑和手机布局、工作台入口、数据设置、账单恢复与复用、订阅月末计算、余额保存、追剧排期、常用入口、今日关注的空间隔离、日历导出选项、周报预览和离线缓存。不使用真实账号。
 - `check` 只检查文件、图标、缓存版本、文档链接和更新记录，不修改文件。发布程序之前还会检查部分凭据和私人文件路径特征，请另外人工检查新增内容和截图。
 - 涉及存储改动时，用上个版本和虚构数据测试同一网址升级，核对原记录、未同步内容、整站备份和恢复。涉及同步时另测离线编辑、双端冲突、退出和重新登录。自动浏览器测试不能代替这些场景。
 

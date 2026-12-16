@@ -168,6 +168,46 @@ async function subscriptionAndSeries() {
         'Missing January extras');
   layout();
 }
+async function shortcutsAndReviews() {
+  await navigate('#header [data-hub]', 'fun');
+  click('[data-desk=find]');
+  check(all('#desk-results [data-desk=open]').length >= 27, 'Missing quick switcher entries');
+  setField('#desk-query', '分类统计');
+  const stats = '[data-path="life/ledger/stats"]';
+  click('[data-desk=pin]' + stats);
+  click('dialog [data-act=close]');
+  await load(true);
+  await navigate('#work-tools ' + stats, 'life/ledger/stats');
+  click('[data-act=ldg-period][data-mode="1"]');
+  click('.ldg-trend[data-act=ldg-rows]');
+  check(get('#view').innerText.includes('smoke-ledger-entry'), 'Missing drilldown');
+  click('.table-row [data-act=duplicate]');
+  check(get('dialog[open] #note')?.value === 'smoke-ledger-entry', 'Duplicate entry draft');
+  click('dialog [data-act=close]');
+  await navigate('#header [data-hub]', 'life');
+  click('[data-desk=today]');
+  check(!get('#desk-agenda [data-path^="life/habits"]'), 'Mixed example and personal data');
+  click('[data-desk=demo]');
+  click('.desk-counts [data-group=now]');
+  check(get('#desk-agenda [data-path^="life/habits"]'), 'Missing sample habits');
+  click('dialog [data-act=close]');
+  click('[data-desk=find]');
+  setField('#desk-query', '日历视图');
+  await navigate('#desk-results [data-path="life/agenda/calendar"]', 'life/agenda/calendar');
+  click('[data-aa=av-ics]');
+  check(get('#ag-ics-range') && get('#ag-ics-notes')?.checked === false, 'Calendar export defaults');
+  click('dialog [data-act=close]');
+  await navigate('#header [data-hub]', 'life');
+  click('[data-desk=find]');
+  setField('#desk-query', '周报');
+  await navigate('#desk-results [data-path="growth/weekly"]','growth/weekly');
+  click('[data-c=wk-digest]');
+  check(!get('#wk-src-titles').checked && !get('#wk-src-meeting').checked, 'Digest defaults');
+  click('[data-c=wk-preview]');
+  check(get('#wk-report')?.value.includes('事项完成'), 'Weekly digest');
+  click('dialog [data-act=close]');
+  layout();
+}
 async function run() {
   const desktop = await scan(1366);
   frame.remove();
@@ -187,13 +227,14 @@ async function run() {
   layout();
   check(persisted(), 'Ledger entry lost on reload');
   await subscriptionAndSeries();
+  await shortcutsAndReviews();
   const worker = frame.contentWindow.navigator.serviceWorker;
   const registration = await worker.ready;
   const channel = new MessageChannel();
   const status = new Promise(resolve => { channel.port1.onmessage = e => resolve(e.data); });
   registration.active.postMessage('qinghe:offline', [channel.port2]);
   check((await status).ready, 'Offline cache unavailable');
-  return desktop + ' / ' + mobile + ' / ledger reload / subscriptions / weekly series / offline cache';
+  return desktop + ' / ' + mobile + ' / ledger reload / subscriptions / weekly series / shortcuts / today / ledger drilldown / calendar export / weekly digest / offline cache';
 }
 function report(path, text) {
   return fetch(path, {method:'POST', body:text.slice(0, 1024)});

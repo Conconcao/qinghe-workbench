@@ -2,6 +2,21 @@
 
 [打开工作台](https://conconcao.github.io/qinghe-workbench/) · [下载已发布版本](https://github.com/Conconcao/qinghe-workbench/releases) · [更新前备份](docs/guide.md#备份与恢复)
 
+## v1.2.0 · 2026-12-16
+
+打开[分类首页](https://conconcao.github.io/qinghe-workbench/)，搜索功能名或查看「今日关注」。电脑可按 `Ctrl + K`，Mac 用 `⌘ + K`。点星标可在这台设备上固定 5 个入口。
+
+- **今日关注** 汇总 8 个工作台的逾期事项、今天的安排和未来 7 天的提醒。点击即可回到来源处理。个人和示例分开显示。
+- **[个人记账](https://conconcao.github.io/qinghe-workbench/#life/ledger/stats)** 可按相同天数或整月比较分类支出，查看近六个月收支，从金额打开明细并复用账单。隐藏金额后切换账本页面仍保持隐藏。
+- **[个人日程](https://conconcao.github.io/qinghe-workbench/#life/agenda/calendar)** 支持快捷改期，修复未定时待办改期时被添加时段的问题。按日、周或月导出有起止时间的安排，生成一次性的 `.ics` 文件，备注默认关闭。
+- **[每周复盘](https://conconcao.github.io/qinghe-workbench/#growth/weekly)** 可选取复盘、日程、打卡、阅读和会议记录生成可编辑周报，支持复制和另存新版。默认不带具体标题或会议信息。
+
+### 更新与同步
+
+保留原网址、数据格式和同步范围。先保存编辑并导出整站备份，再分别联网刷新电脑和手机，在「添加到桌面」中确认版本为 v1.2.0。无需重新安装或清空数据。常用入口只在本机保存。保存的周报随「每周复盘」同步，分享前请检查正文。
+
+[查看操作步骤](https://github.com/Conconcao/qinghe-workbench/blob/main/docs/guide.md)
+
 ## v1.1.0 · 2026-12-16
 
 新增[订阅记录](https://conconcao.github.io/qinghe-workbench/#life/subscriptions)，更新[追剧清单](https://conconcao.github.io/qinghe-workbench/#fun/series)和[上线日历](https://conconcao.github.io/qinghe-workbench/#fun/series/calendar)。
