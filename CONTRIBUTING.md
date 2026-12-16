@@ -22,6 +22,7 @@ python -m http.server 8080 --bind 127.0.0.1
 | --- | --- |
 | 分类、模块入口和地址 | `workspaceSections`、`showWorkspaceRoute` |
 | 记账、习惯、日程 | `validBook`、`habitCore`、`agendaModel` |
+| 订阅记录、追剧清单 | `register('subscriptions'`、`register('series'` |
 | 阅读、知识卡片及其他工作台 | `studyApp`、`creatorApp` |
 | 本地数据、导入校验和冲突处理 | `QHStore`、`ODData`、`ODMerge` |
 | 微软授权和同步界面 | `ODGraph`、`OneDesk` |
@@ -39,8 +40,8 @@ python tools/smoke.py
 python tools/release.py check
 ```
 
-- `prepare` 根据 7 个程序文件的内容更新 `sw.js` 缓存版本。只改说明文档时缓存版本不变。将发生变化的 `sw.js` 与程序一起提交。
-- `smoke.py` 使用本机临时浏览器配置检查电脑和手机布局、每个工作台入口、数据设置、个人账单刷新恢复和离线缓存。不使用真实账号。
+- `prepare` 从更新记录读取首个版本号，写入 `index.html` 的 `workbenchVersion`，再按程序内容更新 `sw.js` 的缓存标识。仅修改文档正文时缓存标识不变。请一并提交两个文件的改动。
+- `smoke.py` 使用临时浏览器配置，检查电脑和手机布局、工作台入口、数据设置、个人账单刷新恢复、订阅月末计算、余额保存、追剧跨月排期和离线缓存。不使用真实账号。
 - `check` 只检查文件、图标、缓存版本、文档链接和更新记录，不修改文件。发布程序之前还会检查部分凭据和私人文件路径特征，请另外人工检查新增内容和截图。
 - 涉及存储改动时，用上个版本和虚构数据测试同一网址升级，核对原记录、未同步内容、整站备份和恢复。涉及同步时另测离线编辑、双端冲突、退出和重新登录。自动浏览器测试不能代替这些场景。
 
@@ -51,7 +52,7 @@ python tools/release.py check
 **网页和下载包分开更新。** 本项目的 GitHub Pages 从 `main` 根目录发布。合并前请先看拉取请求的检查结果。推送到 `main` 会触发 Pages 更新，下载包在手动发布后才会切换版本。
 
 1. 在 `CHANGELOG.md` 最上方添加一个版本小节，例如 `## v1.0.1 · 2026-12-20`。使用新的递增版本号和实际发布日期，说明用户能看到的变化、数据兼容性和升级动作。小节中的站外链接使用完整网址。
-2. 运行 `python tools/release.py package`。核对 `dist/` 中的单文件、七文件 ZIP、校验值和发布说明。提交源码与更新记录，勿提交 `dist/`。
+2. 依次运行 `python tools/release.py prepare` 和 `python tools/release.py package`。核对 `dist/` 中的单文件、七文件 ZIP、校验值和发布说明。提交源码与更新记录，勿提交 `dist/`。
 3. 合并到 `main` 后，确认 [Pages](https://conconcao.github.io/qinghe-workbench/) 和自动检查正常。进入 [Actions → 检查与发布](https://github.com/Conconcao/qinghe-workbench/actions/workflows/workbench.yml)，点 **Run workflow**，分支选 `main`，输入与首条更新记录一致的版本号（含 `v`）。
 4. 工作流重新检查并从同一提交打包，创建标签和 GitHub Release。打开发布页核对附件，确认首页的下载链接指向新包。用户修改数据前应保留独立备份。
 

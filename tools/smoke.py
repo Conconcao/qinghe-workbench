@@ -28,7 +28,7 @@ HOOK = b"""<script>
 addEventListener('error', e => parent.recordAppFailure(e.message || 'script error'));
 addEventListener('unhandledrejection', e => parent.recordAppFailure(String(e.reason)));
 </script>"""
-HARNESS = b"""<!doctype html><meta charset="utf-8"><body><script>
+HARNESS = """<!doctype html><meta charset="utf-8"><body><script>
 let frame, doc, width;
 const errors = [];
 window.recordAppFailure = error => errors.push(error);
@@ -97,8 +97,76 @@ async function scan(size) {
       visited.add(path);
     }
   }
-  check(visited.size >= 26, 'Missing modules');
+  check(visited.size >= 27, 'Missing modules');
   return width + 'px ' + sections.length + ' sections, ' + visited.size + ' modules';
+}
+function setField(selector, value) {
+  const field = get(selector);
+  check(field && !field.disabled, 'Missing field ' + selector);
+  field.value = value;
+  for (const type of ['input','change']) field.dispatchEvent(new Event(type, {bubbles:true}));
+}
+function personal() {
+  click('#header [data-c=switch]');
+  click('[data-c=use][data-value=mine]');
+}
+function submit(form) {
+  const dialog = get('dialog[open]');
+  check(dialog && dialog.scrollWidth <= dialog.clientWidth + 1, 'Editor overflow');
+  click(form + ' [type=submit]');
+  check(!get('dialog[open]'), 'Unable to save ' + form);
+}
+async function subscriptionAndSeries() {
+  await navigate('#header [data-hub]', 'life');
+  await navigate('[data-module=subscriptions]', 'life/subscriptions');
+  personal();
+  click('#header [data-c=sub-new]');
+  setField('#sub-title', 'Smoke monthly');
+  setField('#sub-date', '2024-01-31T16:35');
+  check(get('#sub-end').value === '2024-02-29T16:35', 'Month-end calculation');
+  setField('#sub-auto', '已取消');
+  submit('#sub-form');
+  click('#header [data-c=sub-new]');
+  setField('#sub-title', 'Smoke credit');
+  setField('#sub-kind', '按量计费');
+  setField('#sub-balance', '12.125');
+  setField('#sub-unit', 'GB');
+  submit('#sub-form');
+  await load(true);
+  layout();
+  check(get('#view').innerText.includes('12.125 GB'), 'Credit lost after reload');
+  await navigate('#header [data-hub]', 'life');
+  click('#header [data-act=drawer]');
+  await navigate('[data-section=fun]', 'fun');
+  await navigate('[data-module=series]', 'fun/series');
+  personal();
+  click('#header [data-c=tv-add]');
+  setField('#tv-title', 'Smoke series');
+  setField('#tv-kind', '动漫');
+  setField('#tv-episode', '3');
+  check(!get('#tv-total').value, 'Expected an optional total');
+  submit('#tv-form');
+  click('#header [data-act=drawer]');
+  click('#sidebar [data-to=calendar]');
+  for (const extra of [false, true]) {
+    click('[data-c=tv-weekly]');
+    if (extra) {
+      setField('#tv-part', '衍生节目');
+      setField('#tv-extra', 'Smoke extra');
+    }
+    setField('#tv-date', '2026-12-01');
+    for (const box of all('.tv-week input')) {
+      if (box.checked !== (extra ? box.value === '0' : ['5','6'].includes(box.value))) box.click();
+    }
+    submit('#tv-form');
+  }
+  check(all('.tv-airline').length === 12, 'Wrong December schedule');
+  click('[data-c=tv-next]');
+  check(all('.tv-airline').length === 15, 'Wrong January schedule');
+  setField('#tv-f-part','衍生节目');
+  check(all('.tv-airline').length === 5 && get('.tv-airline').innerText.includes('Smoke extra'),
+        'Missing January extras');
+  layout();
 }
 async function run() {
   const desktop = await scan(1366);
@@ -118,19 +186,20 @@ async function run() {
   await load(true);
   layout();
   check(persisted(), 'Ledger entry lost on reload');
+  await subscriptionAndSeries();
   const worker = frame.contentWindow.navigator.serviceWorker;
   const registration = await worker.ready;
   const channel = new MessageChannel();
   const status = new Promise(resolve => { channel.port1.onmessage = e => resolve(e.data); });
   registration.active.postMessage('qinghe:offline', [channel.port2]);
   check((await status).ready, 'Offline cache unavailable');
-  return desktop + ' / ' + mobile + ' / ledger reload / offline cache';
+  return desktop + ' / ' + mobile + ' / ledger reload / subscriptions / weekly series / offline cache';
 }
 function report(path, text) {
   return fetch(path, {method:'POST', body:text.slice(0, 1024)});
 }
 run().then(result => report('/pass', result), e => report('/fail', String(e)));
-</script></body>"""
+</script></body>""".encode("utf-8")
 
 
 class Handler(BaseHTTPRequestHandler):

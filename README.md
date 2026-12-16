@@ -1,6 +1,6 @@
 <h1 align="center"><img src="icon-192.png" alt="" width="36" align="absmiddle"> 青禾个人工作台</h1>
 
-<p align="center">记一笔开销，安排今天的日程，把读书摘录变成下一篇文章。<br>7 个分类，26 个工具。免注册，可离线，按需开启 OneDrive 同步。</p>
+<p align="center">记一笔开销，安排今天的日程，把读书摘录变成下一篇文章。<br>7 个分类，27 个工具。免注册，可离线，按需开启 OneDrive 同步。</p>
 
 <p align="center">
   <strong><a href="https://conconcao.github.io/qinghe-workbench/">打开工作台</a></strong>　·　
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://conconcao.github.io/qinghe-workbench/#life"><img src="docs/images/desktop.png" width="76%" alt="电脑端生活效率首页，可直接记账、打卡或查看日程"></a>
+  <a href="https://conconcao.github.io/qinghe-workbench/#life"><img src="docs/images/desktop.png" width="76%" alt="电脑端生活效率首页，可记账、打卡、安排日程和管理订阅"></a>
   <a href="https://conconcao.github.io/qinghe-workbench/#life/ledger"><img src="docs/images/mobile.png" width="20%" alt="手机端个人记账示例，展示当月收支、预算和支出结构"></a>
 </p>
 
@@ -27,11 +27,13 @@
 
 ## 按需打开工具
 
+[查看订阅倒计时与每周追剧排期示例](docs/guide.md#订阅和追剧) · 已连接 OneDrive 时，请在手机和电脑上分别确认同步范围。
+
 点击名称直接进入，常用工具可以单独加入浏览器书签。
 
 | 分类 | 工作台 |
 | --- | --- |
-| 生活效率 | [个人记账](https://conconcao.github.io/qinghe-workbench/#life/ledger) · [习惯打卡](https://conconcao.github.io/qinghe-workbench/#life/habits) · [个人日程](https://conconcao.github.io/qinghe-workbench/#life/agenda) |
+| 生活效率 | [个人记账](https://conconcao.github.io/qinghe-workbench/#life/ledger) · [习惯打卡](https://conconcao.github.io/qinghe-workbench/#life/habits) · [个人日程](https://conconcao.github.io/qinghe-workbench/#life/agenda) · [订阅记录](https://conconcao.github.io/qinghe-workbench/#life/subscriptions) |
 | 学习成长 | [读书笔记](https://conconcao.github.io/qinghe-workbench/#study/reading) · [知识卡片](https://conconcao.github.io/qinghe-workbench/#study/knowledge) |
 | 内容创作 | [内容选题库](https://conconcao.github.io/qinghe-workbench/#create/topics) · [创作素材库](https://conconcao.github.io/qinghe-workbench/#create/assets) · [文章结构生成](https://conconcao.github.io/qinghe-workbench/#create/article) · [爆款标题生成](https://conconcao.github.io/qinghe-workbench/#create/headline) · [内容复盘](https://conconcao.github.io/qinghe-workbench/#create/analysis) · [小红书文案生成](https://conconcao.github.io/qinghe-workbench/#create/rednote) · [公众号文案生成](https://conconcao.github.io/qinghe-workbench/#create/wechat) · [爆款内容拆解](https://conconcao.github.io/qinghe-workbench/#create/cases) |
 | 职场办公 | [会议纪要](https://conconcao.github.io/qinghe-workbench/#office/meeting) |

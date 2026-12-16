@@ -36,7 +36,7 @@ def notes(expected):
     return first[1], date.fromisoformat(first[2]), message
 
 
-def application(prepare):
+def application(prepare, tag):
     files = {}
     for name in FILES:
         path = ROOT / name
@@ -53,6 +53,16 @@ def application(prepare):
         data = files[name]
         require(data.startswith(b"\x89PNG\r\n\x1a\n") and unpack(">II", data[16:24]) == (side, side), "Bad icon: " + name)
     html = files["index.html"].decode()
+    # Show the release ID on the install and sync panels so both devices can be checked.
+    stamped, count = re.subn(r"^const workbenchVersion='[^']+';", f"const workbenchVersion='{tag}';",
+                             html, flags=re.M)
+    require(count == 1, "Expected one workbenchVersion in index.html")
+    if stamped != html:
+        require(prepare, "Version differs from CHANGELOG.md. Run python tools/release.py prepare")
+        html = stamped
+        files["index.html"] = html.encode()
+        (ROOT / "index.html").write_bytes(files["index.html"])
+        print("Updated workbenchVersion in index.html")
     require('name="application-name" content="个人工作台"' in html and
             "const workspaceSections=[" in html, "Page no longer matches the offline installation check")
     require(not re.search(r'<script\b[^>]*\bsrc\s*=', html, re.I), "Keep the HTML usable without external scripts")
@@ -124,7 +134,7 @@ def main():
     args = parser.parse_args()
     tag, day, message = notes(args.version)
     print("Latest version:", tag)
-    files = application(args.action == "prepare")
+    files = application(args.action == "prepare", tag)
     documentation(files)
     if args.action == "package":
         package(files, day, message)

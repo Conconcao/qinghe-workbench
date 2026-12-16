@@ -2,6 +2,20 @@
 
 [打开工作台](https://conconcao.github.io/qinghe-workbench/) · [下载已发布版本](https://github.com/Conconcao/qinghe-workbench/releases) · [更新前备份](docs/guide.md#备份与恢复)
 
+## v1.1.0 · 2026-12-16
+
+新增[订阅记录](https://conconcao.github.io/qinghe-workbench/#life/subscriptions)，更新[追剧清单](https://conconcao.github.io/qinghe-workbench/#fun/series)和[上线日历](https://conconcao.github.io/qinghe-workbench/#fun/series/calendar)。
+
+- 订阅支持月卡、季卡、年卡、永久和按量计费。可查看到期倒计时、续费状态、余额提醒与收支记录。连续订阅状态仅供记录，请到原服务商处办理取消。
+- 追剧可按动漫、电视剧、电影、综艺、纪录片和其他作品分类。连载作品可以不填总集数，正片和衍生节目分别记录进度。
+- 选择每周一个或多个更新日及时间，日历自动推算后续集数。可以单独安排加更、花絮或一次性上线。
+
+### 更新与同步
+
+原网址和已保存的记录继续有效。请先保存编辑，导出整站备份，再在电脑、手机上分别联网刷新。在首页「添加到桌面」确认都已显示 v1.1.0 后，再录入新数据。旧版遇到新版数据可能暂停同步，请先更新所有设备，无需清空数据。
+
+保留原有同步范围。已连接 OneDrive 的用户如需同步订阅，请在两端分别进入「OneDrive 同步 → 选择工作台」，勾选「订阅记录」并保存。[查看操作示例](https://github.com/Conconcao/qinghe-workbench/blob/main/docs/guide.md#订阅和追剧)
+
 ## v1.0.0 · 2026-12-16
 
 青禾个人工作台首次提供带版本号的下载包。已在使用网页版的用户继续从原图标打开即可，无需迁移数据或重新配置 OneDrive。

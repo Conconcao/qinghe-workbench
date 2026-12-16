@@ -1068,38 +1068,47 @@ dialog #notice{position:sticky;margin:-2px auto 12px;bottom:10px;transform:none;
 
 .hub .agenda-cover .module-cover{background:#e8f1fc}
 .hub .agenda-cover .module-mark{background:#467abc}
-@media(min-width:1181px){
- .hub #view:has(.agenda-cover){grid-template-columns:repeat(3,minmax(0,1fr))}
- .hub:has(.agenda-cover) .module-cover{padding:clamp(14px,1.65vw,30px) clamp(18px,1.65vw,33px) 25px}
- .hub:has(.agenda-cover) .cover-art{height:clamp(180px,15.2vw,274px);width:100%}
- .hub:has(.agenda-cover) .module-copy{padding-top:21px;gap:0 11px}
- .hub:has(.agenda-cover) .module-copy h2{font-size:clamp(23px,1.78vw,31px)}
- .hub:has(.agenda-cover) .module-copy p{font-size:clamp(13px,.96vw,16px);min-height:3.6em}
- .hub:has(.agenda-cover) .launch-row{gap:9px;margin-top:16px}
- .hub:has(.agenda-cover) .launch-row .btn{font-size:14px;gap:6px;padding:0 8px}
- .hub:has(.agenda-cover) .module-links{padding:14px 7px}
- .hub:has(.agenda-cover) .module-links button{gap:9px;padding:12px 11px}
- .hub:has(.agenda-cover) .module-links .iconbox{width:35px;height:35px;border-radius:12px}
- .hub:has(.agenda-cover) .module-links b{font-size:14px}
- .hub:has(.agenda-cover) .module-links small{font-size:11px}
+.hub .subscriptions-cover .module-cover{background:#f2edf9}
+.hub .subscriptions-cover .module-mark{background:#7660a9}
+.hub #view.life-hub{align-items:stretch;grid-template-columns:minmax(0,1fr)}
+.hub .life-hub .hub-module{display:flex;flex-direction:column}
+.hub .life-hub .module-cover{flex:1}
+@media(min-width:761px){
+ .hub #view.life-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.45vw,26px)}
+ .hub .life-hub .module-cover{display:flex;justify-content:center;position:relative;padding:clamp(20px,1.85vw,34px)}
+ .hub .life-hub .cover-art{position:absolute;inset:4% 0 4% auto;height:92%;width:44%}
+ .hub .life-hub .module-copy{padding:0;width:58%;column-gap:11px}
+ .hub .life-hub .module-copy h2{font-size:clamp(22px,1.74vw,30px)}
+ .hub .life-hub .module-mark{height:36px;width:36px;font-size:17px}
+ .hub .life-hub .module-copy p{font-size:clamp(13px,1vw,16px);line-height:1.75;min-height:3.5em;margin-top:12px;text-wrap:pretty}
+ .hub .life-hub .launch-row{gap:9px;margin-top:18px}
+ .hub .life-hub .launch-row .btn{height:40px;min-height:40px;padding:0 6px;gap:6px;font-size:14px}
+ .hub .life-hub .module-links{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 7px}
+ .hub .life-hub .module-links button{padding:7px 2px;justify-content:center;gap:7px}
+ .hub .life-hub .module-links button:nth-child(3):before{display:block}
+ .hub .life-hub .module-links .iconbox{width:32px;height:32px;border-radius:10px;font-size:15px}
+ .hub .life-hub .module-links b{font-size:14px;font-weight:550}
+ .hub .life-hub .module-links small{display:none}
 }
-@media(min-width:1181px) and (max-width:1330px){
- .hub:has(.agenda-cover) .module-links button{gap:7px;padding:10px 6px}
- .hub:has(.agenda-cover) .module-links small{font-size:10px}
- .hub:has(.agenda-cover) .launch-row .btn{font-size:13px;padding:0 5px}
+@media(min-width:761px) and (max-width:1260px){
+ .hub .life-hub .module-cover{padding:21px 18px}
+ .hub .life-hub .module-copy{width:63%;gap:0 9px}
+ .hub .life-hub .cover-art{width:39%;right:-1%}
+ .hub .life-hub .launch-row{gap:7px}
+ .hub .life-hub .launch-row .btn{font-size:13px;gap:4px;padding:0 4px}
+ .hub .life-hub .module-links button{flex-direction:column;text-align:center;padding:3px 0}
+ .hub .life-hub .module-links b{font-size:13px}
 }
-@media(min-width:761px) and (max-width:1180px){
- .hub #view:has(.agenda-cover){grid-template-columns:minmax(0,1fr)}
- .hub:has(.agenda-cover) .module-cover{position:relative;display:block;min-height:0;padding:21px 27px}
- .hub:has(.agenda-cover) .module-copy{padding:0;width:60%}
- .hub:has(.agenda-cover) .module-copy h2{font-size:23px}
- .hub:has(.agenda-cover) .module-copy p{margin-top:9px}
- .hub:has(.agenda-cover) .cover-art{position:absolute;inset:3% 1% 3% auto;height:94%;width:37%}
- .hub:has(.agenda-cover) .launch-row{margin-top:18px;max-width:316px}
- .hub:has(.agenda-cover) .launch-row .btn{min-height:37px;height:38px}
- .hub:has(.agenda-cover) .module-links{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px}
- .hub:has(.agenda-cover) .module-links button:nth-child(3):before{display:block}
+@media(min-width:761px) and (max-width:1090px){
+ .hub .life-hub .module-copy{width:100%}
+ .hub .life-hub .module-copy p{width:56%}
+ .hub .life-hub .cover-art{width:43%;height:64%;inset:4% 0 auto auto}
 }
+.od-scope-notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;line-height:1.65;background:#fff5dd;color:#80501d;border-radius:13px;padding:12px 16px}
+.od-scope-notice[hidden]{display:none}
+.od-scope-notice span{flex:1 1 260px}
+.od-scope-notice .link{font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
 
 /* 个人日程和待办共用一套布局 */
 .agenda{--bg:#f5f8fc;--text:#33485e;--ink:#1b3148;--mute:#78889a;--quiet:#62778b;--line:#e2e9f1;--deep:#224875;--green:#246bc1;--pale:#e9f2ff;--pos:#247b68;--warm:#be5740;--a-lilac:#7461bf;background:var(--bg);min-height:100vh}
@@ -2802,6 +2811,54 @@ button.c-main:hover b,button.c-main:hover strong{color:var(--green)}
  .rr-actions .l-inline{gap:6px}
  .c-relation .c-row>.iconbox{display:none}
 }
+/* 订阅记录 */
+.c-subscriptions{--h:#15695f;--g:#f5f8f6;--s:#173f3d;--a:#a96126;--paper:#e5f3ec}
+.sub-card{display:flex;flex-direction:column;min-width:0;gap:9px;padding:19px 20px 12px;overflow-wrap:anywhere}
+.sub-title{text-align:left;justify-content:flex-start;white-space:normal;overflow-wrap:anywhere;line-height:1.45;font-weight:660;font-size:18px;min-height:30px}
+.sub-title:hover{color:var(--green)}
+.sub-meta{margin-top:auto;font-size:14px;padding:5px 0 2px}
+.sub-card .sub-bar .progress{height:5px}
+.sub-credit{font-size:14px;background:var(--bg);padding:10px 12px;border-radius:10px}
+.sub-actions{border-top:1px solid var(--line);padding-top:7px;gap:4px}
+.sub-actions .link,.sub-row .link{min-height:38px}
+.sub-actions .link.danger,.sub-row .link.danger,.sub-danger{color:#aa422b}
+.sub-figure{font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sub-tail{text-align:right;max-width:46%;line-height:1.5}
+.sub-tail small{display:block;color:var(--quiet);font-size:12px;margin-top:5px}
+.sub-over{background:#fff2e8;border-radius:10px;padding:7px 12px;color:#9f461d;font-size:14px}
+.sub-hint{margin-bottom:14px}
+.sub-form .field input[type=datetime-local]{min-width:0;max-width:100%;padding:0 8px}
+.sub-form .form-error:empty{display:none}
+.sub-form small{align-self:center}
+.sub-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:16px}
+.sub-calendar>span{text-align:center;font-size:13px;color:var(--quiet);padding:5px 0}
+.sub-day{min-height:66px;border-radius:12px;flex-direction:column;background:var(--bg);font-size:14px;gap:2px}
+.sub-day b{font-weight:500}
+.sub-day small{font-size:12px}
+.sub-due{background:var(--pale);color:var(--green)}
+.sub-due b{font-weight:750}
+.sub-day:hover,.sub-today{box-shadow:inset 0 0 0 1.5px var(--green)}
+.sub-day[aria-pressed=true]{background:var(--green);color:white}
+.sub-row .c-main>small{overflow-wrap:anywhere;white-space:normal}
+.sub-row .sub-figure{max-width:30%}
+@media(max-width:620px){
+ .sub-form{grid-template-columns:minmax(0,1fr)}
+ .sub-card{padding:15px 16px 9px}
+ .sub-calendar{gap:4px}
+ .sub-day{min-height:51px;border-radius:8px}
+ .sub-day small{font-size:10px;white-space:normal}
+ .sub-row{flex-wrap:wrap;gap:4px 12px}
+ .sub-row .l-inline{width:100%;justify-content:flex-end;gap:20px}
+ .sub-row .sub-figure{max-width:41%}
+ .sub-row .c-main{flex:1 1 50%}
+ .c-subscriptions .c-row{gap:8px}
+}
+@media(max-width:420px){
+ .c-subscriptions .c-row .iconbox{display:none}
+ .sub-actions .link .icon{display:none}
+ .sub-form #sub-usage{grid-template-columns:minmax(0,1fr)}
+}
+
 .c-series{--h:#6757a3;--g:#f5f6fa;--s:#232e47;--a:#427d9a;--paper:#ece9fb}
 .c-media{--h:#875336;--g:#faf7f0;--s:#412f27;--a:#377568;--paper:#f5e9d6}
 .c-travel{--h:#126fac;--g:#f4f9fc;--s:#194969;--a:#bf591f;--paper:#dff2fc}
@@ -2916,6 +2973,46 @@ button.c-main:hover b,button.c-main:hover strong{color:var(--green)}
  .tv-line time{font-size:12px}
  .tv-line .iconbtn{width:32px}
  .tv-track{gap:6px}
+}
+
+.tv-live{display:inline-flex;align-items:center;gap:5px;color:#685099;font-size:12px;font-weight:600}
+.tv-live:before{content:"";width:6px;height:6px;border-radius:50%;background:#8971c0}
+.tv-track{flex-wrap:wrap;row-gap:2px}
+.tv-up{display:flex;align-items:center;text-align:left;gap:5px;color:#655298;max-width:100%;line-height:1.5;font-size:12px;margin-top:7px}
+.tv-up span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.tv-up svg{width:14px;height:14px;flex:none}
+.tv-up:hover{text-decoration:underline}
+.tv-rules{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.tv-ask,.tv-weekbox{background:#f5f4fb;padding:12px 14px;border-radius:12px;min-width:0}
+.tv-ask{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14px;color:var(--ink);font-weight:550}
+.tv-ask small{display:block;color:var(--quiet);font-size:12px;margin-top:3px;font-weight:400}
+.tv-ask input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#6757a3}
+.tv-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;border:0;padding:0;margin:0 0 14px;min-width:0}
+.tv-week legend{font-size:13px;padding:0;margin-bottom:8px;color:var(--quiet)}
+.tv-week label{position:relative;cursor:pointer}
+.tv-week label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.tv-week label span{display:grid;place-items:center;min-height:37px;font-size:14px;border-radius:9px;background:#fff;color:var(--ink);border:1px solid #e1dff0}
+.tv-week input:checked+span{color:white;background:#6757a3;border-color:#6757a3}
+.tv-week input:focus-visible+span{outline:2px solid #553e89;outline-offset:2px}
+.tv-weekbox .tv-sub{margin-top:10px;font-size:12px}
+.tv-preview{font-size:12px;color:#59458c;line-height:1.7;margin-top:5px}
+.tv-line .c-main small.tv-addon{color:#72519c}
+.tv-line .c-main small,.tv-line .c-main b{white-space:normal;overflow-wrap:anywhere}
+.tv-rules .tv-line:last-child{padding-bottom:0}
+@media(max-width:520px){
+ #tv-form .field{min-width:0}
+ #tv-form input:not([type=checkbox]),#tv-form select{min-width:0;max-width:100%;font-size:13px;padding-left:8px}
+ #tv-form .field>span{font-size:13px}
+ #tv-form .tv-weekbox{padding:11px}
+ .tv-calendar .tv-airline{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+ .tv-calendar .tv-airline .tv-tools{grid-column:3;justify-content:flex-end}
+ .tv-calendar .tv-once .c-main,.tv-calendar .tv-once time{grid-row:1/3}
+}
+@media(max-width:380px){
+ #tv-form.l-fields{grid-template-columns:minmax(0,1fr)}
+ .tv-week{gap:3px}
+ #tv-form .tv-weekbox{padding:8px}
+ .tv-line .badge{font-size:11px;padding:5px 7px}
 }
 /* 书影音收藏 */
 .mdx-c0{--mdx-ink:#91602f;--mdx-paper:#faf0db}
@@ -3725,7 +3822,7 @@ function example(){
  return b;
 }
 
-// 原有 26 个工作台仍读写自己的浏览器存储。按 OneDrive 文件夹隔离已连接设备的工作区。
+// 各工作台独立读写自己的浏览器存储。按 OneDrive 文件夹隔离已连接设备的工作区。
 const QHStore=(()=>{
  const activeKey='qhw.pages.sync.active.3';
  let profile=null;
@@ -3919,8 +4016,9 @@ function journalArt(){
 
 
 // 工作台目录。模块归属只在这里登记，空数组就是预留的分类。
+const workbenchVersion='v1.1.0';
 const workspaceSections=[
- {id:'life',title:'生活效率',icon:'house',modules:['ledger','habits','agenda']},
+ {id:'life',title:'生活效率',icon:'house',modules:['ledger','habits','agenda','subscriptions']},
  {id:'study',title:'学习成长',icon:'openBook',modules:['reading','knowledge']},
  {id:'create',title:'内容创作',icon:'feather',modules:['topics','assets','article','headline','analysis','rednote','wechat','cases']},
  {id:'office',title:'职场办公',icon:'work',modules:['meeting']},
@@ -4007,7 +4105,7 @@ function agendaCard(){
  return `<article class="card hub-module agenda-cover" aria-labelledby="ag-title">
  <div class="module-cover"><div class="module-copy">
  <span class="module-mark">${icon('habitClock')}</span><h2 id="ag-title">个人日程</h2>
- <p>用时间轴安排日程，把待办放进合适的时间。</p>
+ <p>安排每天的日程、待办和空闲时间。</p>
  <div class="launch-row"><button class="btn primary launch" data-module="agenda" aria-label="个人日程">打开日程 ${icon('arrow')}</button>
  <button class="btn quick-entry" data-unit="agenda" data-quick="add">${icon('plus')}新增事项</button></div></div>
  <div class="cover-art" aria-hidden="true">
@@ -4116,7 +4214,51 @@ function studyCard(isBook){
   <div class="cover-art" aria-hidden="true">${studyIllustration(isBook)}</div></div>
   <div class="module-links" role="group" aria-label="${name}快捷入口">${links.map(([k,t,i,s])=>`<button data-unit="${key}" data-quick="${k}"><span class="iconbox">${icon(i)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('')}</div></article>`
 }
-const moduleCards={ledger:ledgerCard,habits:habitCard,agenda:agendaCard,reading:()=>studyCard(true),knowledge:()=>studyCard(false)};
+// 生活效率和订阅详情共用同一份菜单。
+function subscriptionCard(){
+ const [name,mark,,desc,quick,menu]=creatorApp.config.subscriptions;
+ const captions=['管理所有订阅','查看近期到期','充值与扣减','按日期查看'];
+ return `<article class="card hub-module subscriptions-cover" aria-labelledby="sub-title">
+ <div class="module-cover"><div class="module-copy">
+  <span class="module-mark">${icon(mark)}</span><h2 id="sub-title">${name}</h2>
+  <p>${desc}</p>
+  <div class="launch-row"><button class="btn primary launch" data-module="subscriptions" aria-label="打开订阅记录">打开订阅 ${icon('arrow')}</button>
+  <button class="btn quick-entry" data-unit="subscriptions" data-quick="new">${icon('plus')}${quick}</button></div></div>
+  <div class="cover-art" aria-hidden="true">
+   <svg viewBox="0 0 620 390" fill="none">
+    <circle cx="315" cy="190" r="169" fill="#e5dbf4"/>
+    <circle cx="315" cy="190" r="150" stroke="white" stroke-width="2" stroke-dasharray="4 6"/>
+    <ellipse cx="317" cy="330" rx="238" ry="22" fill="#b6a5d4" opacity=".32"/>
+    <g transform="rotate(13 370 170)">
+     <rect x="218" y="57" width="300" height="197" rx="23" fill="#b97647"/>
+     <rect x="218" y="49" width="300" height="197" rx="23" fill="#f4b768"/>
+     <path d="M218 89h300v34H218Z" fill="#ffe4b5"/>
+     <path d="M472 160h19m-38 19h38" stroke="#fff7df" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-11 274 203)">
+     <rect x="92" y="93" width="351" height="225" rx="26" fill="#544080"/>
+     <rect x="89" y="84" width="351" height="225" rx="26" fill="#8568ba"/>
+     <path d="M115 84h156c-21 91-85 135-182 141V110q0-26 26-26Z" fill="#997eca"/>
+     <path d="M440 177v106q0 26-26 26H292c32-64 69-104 148-132Z" fill="#7156a3"/>
+     <rect x="101" y="96" width="327" height="201" rx="18" stroke="#dac5f6" stroke-width="2"/>
+     <rect x="130" y="130" width="64" height="48" rx="10" fill="#ffdb8e"/>
+     <path d="M130 146h20v16h-20m64-16h-20v16h20m-44-16v-16m24 16v-16m-24 32v16m24-16v16" stroke="#db9956" stroke-width="3"/>
+     <path d="M141 224h40m22 0h40m22 0h40m22 0h40" stroke="#fff9ef" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 13"/>
+     <path d="M136 260h85m24 0h36" stroke="#d5c4ef" stroke-width="10" stroke-linecap="round"/>
+     <path d="m361 119 10 21 24 4-18 16 5 24-21-11-21 11 4-24-17-16 24-4Z" fill="#ffe299"/>
+    </g>
+    <g transform="translate(459 259)">
+     <circle cy="5" r="79" fill="#2c7871"/><circle r="79" fill="#50a49a"/><circle r="68" stroke="#a1dacc" stroke-width="3"/>
+     <path d="M-42-5a42 42 0 0 1 75-20m9 30a42 42 0 0 1-75 20M36-45v24H12M-36 45V21h24" stroke="#fffae9" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+    </g>
+    <g fill="#e7a44c"><path d="M114 39l6 19 19 6-19 6-6 19-6-19-19-6 19-6Zm422 11 4 14 15 4-15 5-4 14-5-14-14-5 14-4ZM70 242l4 13 14 4-14 4-4 14-4-14-14-4 14-4Z"/><circle cx="183" cy="76" r="5"/><circle cx="559" cy="183" r="6"/></g>
+   </svg>
+  </div>
+ </div>
+ <div class="module-links" role="group" aria-label="订阅记录快捷入口">${menu.slice(0,4).map(([k,t,i],idx)=>`<button data-unit="subscriptions" data-quick="${k}"><span class="iconbox">${icon(i)}</span><span><b>${t}</b><small>${captions[idx]}</small></span></button>`).join('')}</div></article>`
+}
+
+const moduleCards={subscriptions:subscriptionCard,ledger:ledgerCard,habits:habitCard,agenda:agendaCard,reading:()=>studyCard(true),knowledge:()=>studyCard(false)};
 // 每个入口都是可离线缩放的矢量插画，卡片和下方快捷操作分别跳转。
 function creativeTile(key){
  const [name,,,desc,quick,menu]=creatorApp.config[key];
@@ -4365,6 +4507,7 @@ function growthTile(key){
 }
 function drawHub(){
  const {id,title,modules}=activeSection;
+ view.classList.toggle('life-hub',id==='life');
  document.title=title+' · 个人工作台';
  $('#warning').hidden=true;
  $('#sidebar').innerHTML=`<div class="brand hub-logo">${logo}个人工作台<button class="iconbtn mobile" style="margin-left:auto;color:white" data-act="drawer-close" aria-label="关闭菜单">${icon('close')}</button></div>
@@ -4375,7 +4518,7 @@ function drawHub(){
  <div class="hub-title"><h1>${title}</h1>${modules.length?`<span>${modules.length} 个模块</span>`:''}</div>
  <div class="hub-date">${h<5||h>=18?moon:sun}<time datetime="${today}">${today.slice(0,4)}年${+today.slice(5,7)}月${+today.slice(8)}日&ensp;星期${'日一二三四五六'[new Date(today+'T12:00:00').getDay()]}</time></div>
  <div class="od-actions">${OneDesk.head()}<button type="button" data-act="pin-app" class="btn pin-top" aria-haspopup="dialog">${icon('pinScreen')}添加到桌面</button></div>`;
- view.innerHTML=modules.length?modules.map(k=>id==='growth'?growthTile(k):id==='fun'?funTile(k):id==='create'?creativeTile(k):creatorApp.keys.includes(k)?extraTile(k):moduleCards[k]()).join(''):
+ view.innerHTML=modules.length?modules.map(k=>id==='growth'?growthTile(k):id==='fun'?funTile(k):id==='create'?creativeTile(k):moduleCards[k]?moduleCards[k]():extraTile(k)).join(''):
  `<div class="hub-empty empty"><span class="iconbox">${icon(activeSection.icon)}</span><h2>暂无模块</h2><p>「${title}」下还没有添加模块。</p></div>`
 }
 // 分类和模块使用同一 HTML 地址的片段，返回、前进与刷新均可恢复位置。
@@ -8924,7 +9067,9 @@ const creatorApp=(()=>{
    [['notes','新建笔记','lPen'],['topics','主题地图','lMap'],['links','双向关联','lLink'],['sources','来源资料','lShelf'],['grow','待培育笔记','sprout']]],
   weekly:['每周复盘','lReview','这一周过得怎么样？','回看本周成果与经验，定下下周重点。','新增事项',
    [['data','本周数据','lGraph'],['tasks','完成清单','tickSquare'],['events','亮点问题','lStar'],['lessons','经验沉淀','lIdea'],['plans','下周计划','aFlag']]],
-  series:['追剧清单','fScreen','今晚看点什么？','接着上次的进度，看看下一集何时上线。','添加剧集',
+  subscriptions:['订阅记录','subCard','看看近期的订阅吧','查看到期倒计时，管理续费和按量余额。','新增订阅',
+   [['all','全部订阅','lCards'],['soon','到期提醒','lClock'],['metered','按量余额','wallet'],['calendar','到期日历','calendar'],['history','收支记录','history']]],
+  series:['追剧清单','fScreen','今晚看点什么？','分开记录正片和衍生节目，按周查看更新。','添加剧集',
    [['wishlist','想看清单','lBookmark'],['watching','正在观看','aPlay'],['logs','观看记录','history'],['ratings','评分短评','lStar'],['calendar','上线日历','calendar']]],
   media:['书影音收藏','fArchive','今天想读、看，还是听？','为读过、看过、听过的作品写下短评。','新增收藏',
    [['library','收藏库','lShelf'],['ongoing','进行中','lClock'],['completed','完成记录','tickRing'],['notes','评分笔记','lPen'],['annual','年度回顾','lGraph']]],
@@ -8966,6 +9111,7 @@ const creatorApp=(()=>{
   sLock:'M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7 10V7a5 5 0 1 1 10 0v3m-5 5v2'
  });
  Object.assign(paths,{
+  subCard:'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h3m3 0h1',
   fScreen:'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM10 9l5 3-5 3z',
   fArchive:'M3 5h4v15H3zM10 4v16m3-14 4-1 4 14-4 1zM3 9h4m7 1 4-1',
   fPlane:'M4 20l3-1 3 2 1-1-1-4 4-4 3 8 2-2-1-10 3-3q2-4-2-2l-3 3-10-1-2 2 8 3-4 4-4-1-1 1 2 3z'
@@ -8976,7 +9122,12 @@ const creatorApp=(()=>{
  });
  const keys=Object.keys(config),apis=Object.create(null);
  const sectionOf=key=>workspaceSections.find(s=>s.modules.includes(key));
- const peersLabel=()=>activeSection.id==='growth'?'切换成长工具':activeSection.id==='create'?'切换创作工具':activeSection.id==='fun'?'切换娱乐工具':'切换社交工具';
+ const lifePeers={
+  ledger:['个人记账','wallet',null,'记录收支与预算。'],
+  habits:['习惯打卡','check',null,'打卡和查看习惯趋势。'],
+  agenda:['个人日程','habitClock',null,'查看日程、待办和日历。']
+ };
+ const peersLabel=()=>activeSection.id==='life'?'切换生活工具':activeSection.id==='growth'?'切换成长工具':activeSection.id==='create'?'切换创作工具':activeSection.id==='fun'?'切换娱乐工具':'切换社交工具';
  const register=(key,api)=>{apis[key]=api};
  let mod='topics',screen='home',db=null,raw=null,problem='',broken=false,pending=null,hourDrawn=-1,spaceRead=false;
  const moduleC=()=>mod,routeC=()=>screen,apiC=()=>apis[mod],C=()=>db.books[db.active],cloneC=()=>JSON.parse(JSON.stringify(C()));
@@ -9096,7 +9247,7 @@ const creatorApp=(()=>{
  }
  function settingsC(){
   const opt=(id,ic,title,hint)=>`<button data-c="${id}" class="setting-row ${id==='clear'?'danger':''}"><span class="iconbox">${icon(ic)}</span><span class="fill">${title}<small>${hint}</small></span>${icon('right')}</button>`;
-  openModal('数据设置',`<div class="info-line"><strong>${nameC()} · ${scopeC()}</strong><br>最后保存时间　${clock(C().savedAt)}<br>数据仅保存在此浏览器。移动文件、更换浏览器或清理站点数据前请先备份。</div>
+  openModal('数据设置',`<div class="info-line"><strong>${nameC()} · ${scopeC()}</strong><br>最后保存时间　${clock(C().savedAt)}<br>本机保留当前空间。移动文件、更换浏览器或清理站点数据前请先备份。</div>
    ${opt('switch','switch','切换空间','个人记录和示例独立保存')}
    ${mod==='relation'&&!broken?opt('locked','sLock','私密导出 · 加密 JSON','为当前空间的备份设置密码，可在此导入恢复'):''}
    ${OneDesk.settings()}${pinApp.settingsRow}
@@ -9129,6 +9280,392 @@ const creatorApp=(()=>{
   if(!keys.includes(key))return;
   pending={key,space:db.active,from:nameC(),seed};navigateWorkspace(sectionOf(key).id+'/'+key+'/transfer')
  }
+
+// 订阅首次购买与后续流水分开保存。当前余额和最终到期日从流水推导，编辑或撤回后自动重算。
+register('subscriptions',(()=>{
+ const periods={月卡:1,季卡:3,年卡:12},kinds=[...Object.keys(periods),'永久','按量计费'];
+ const options=['未开启','已开启','已取消'],events=['续费','充值','扣减'];
+ const blank=()=>({plans:[],entries:[]});
+ const fixed=p=>Object.prototype.hasOwnProperty.call(periods,p.kind),meter=p=>p.kind==='按量计费';
+ const fmt=d=>d.replace('T',' '),scale=10000,day=86400000;
+ const now=()=>{const d=new Date();return dateStr(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+ const moment=d=>typeof d==='string'&&d.length===16&&validDate(d.slice(0,10))&&/^T(?:[01]\d|2[0-3]):[0-5]\d$/.test(d.slice(10));
+ const epoch=d=>new Date(d).getTime();
+ // 同一分钟内多笔充值与扣减按录入顺序计算，编辑金额或备注时顺序不变。
+ const byDate=(a,b)=>b.date.localeCompare(a.date)||(b.created||b.updated).localeCompare(a.created||a.updated);
+ const qty=(n,u='')=>String(n/scale)+u;
+ function extend(date,kind,anchor=date){
+  if(!moment(date)||!fixed({kind}))return '';
+  const month=shiftMonth(date.slice(0,7),periods[kind]);
+  if(!validMonth(month))return '';
+  // 月末购买的月卡在二月截短，后续续费仍保留原来的扣费日。
+  const d=+date.slice(8,10),a=+anchor.slice(8,10);
+  const preferred=d===daysIn(date.slice(0,7))&&a>d?a:d;
+  return month+'-'+pad(Math.min(daysIn(month),preferred))+date.slice(10)
+ }
+ function join(b){
+  const plans=new Map(b.plans.map(p=>[p.id,{...p,until:p.end,balance:p.initial,price:p.cost,items:[]}]));
+  for(const t of b.entries){
+   const p=plans.get(t.planId);
+   assertC(!!p,'收支记录找不到对应订阅');
+   p.items.push(t);
+   if(t.event==='续费'&&t.end>p.until){p.until=t.end;p.price=t.cost}
+   p.balance+=t.delta
+  }
+  for(const p of plans.values())p.items.sort(byDate);
+  return plans
+ }
+ function clean(src){
+  const out=blank(),refs=new Map(),cost=n=>intC(n,0,99999999999);
+  for(const t of src.plans){
+   assertC(strC(t.title,100,true)&&kinds.includes(t.kind)&&strC(t.category,32)&&strC(t.note,1200)&&isoC(t.updated),'请检查订阅名称、购买类型与备注');
+   assertC(moment(t.date)&&cost(t.cost),'请核对购买时间和支付金额');
+   assertC(t.end===''?!fixed(t):t.kind!=='永久'&&moment(t.end)&&t.end>t.date,'到期时间应晚于购买时间');
+   assertC(t.kind==='永久'?t.auto==='不适用':options.includes(t.auto),'连续订阅状态无效');
+   assertC(meter(t)?strC(t.unit,12,true)&&intC(t.initial)&&(t.low===null||intC(t.low)):t.unit===''&&t.initial===0&&t.low===null,'请核对余额、单位和低余额提醒');
+   refs.set(t.id,t);
+   const {id,title,kind,category,date,end,cost:paid,auto,unit,initial,low,note,updated}=t;
+   out.plans.push({id,title,kind,category,date,end,cost:paid,auto,unit,initial,low,note,updated})
+  }
+  for(const t of src.entries){
+   const p=refs.get(t.planId);
+   assertC(!!p&&events.includes(t.event)&&strC(t.note,500)&&isoC(t.updated)&&isoC(t.created??t.updated),'收支记录格式有误');
+   assertC(moment(t.date)&&t.date>=p.date&&cost(t.cost),'流水时间不能早于购买时间，金额需为有效数字');
+   if(t.event==='续费'){
+    assertC(fixed(p)&&moment(t.end)&&t.end>t.date&&t.end>p.end&&t.delta===0,'续费到期日应晚于原始到期日和续费时间')
+   }else{
+    assertC(meter(p)&&t.end===''&&(t.event==='充值'?intC(t.delta,1):intC(-t.delta,1)&&t.cost===0),'请核对充值或用量记录')
+   }
+   const {id,planId,event,date,end,cost:paid,delta,note,updated}=t;
+   out.entries.push({id,planId,event,date,end,cost:paid,delta,note,created:t.created??updated,updated})
+  }
+  for(const p of join(out).values()){
+   assertC(intC(p.balance),'调整后余额不足或超过上限，请核对初始余额、充值和扣减记录');
+   let end=p.end,balance=p.initial;
+   for(const row of [...p.items].reverse()){
+    if(row.event==='续费'){
+     assertC(row.end>end,'多次续费需按时间依次延长到期时间，请核对各次记录');end=row.end
+    }else{
+     balance+=row.delta;assertC(intC(balance),'请核对这次调整，部分扣减时余额不足')
+    }
+   }
+  }
+  return out
+ }
+ function example(){
+  const out=blank(),updated=stampC();
+  const add=(title,kind,category,start,end,cost,auto,more={})=>{
+   const p={id:uid(),title,kind,category,date:addDays(today,start)+'T10:00',end:end===null?'':addDays(today,end)+'T10:00',cost,auto,unit:'',initial:0,low:null,note:'',updated,...more};
+   out.plans.push(p);return p.id
+  };
+  add('听风音乐','月卡','影音娱乐',-28,2,1500,'已开启',{note:'每月可下载离线歌单'});
+  add('岛屿影厅','季卡','影音娱乐',-86,6,5800,'已取消');
+  add('青山云盘','年卡','效率工具',-20,345,12800,'未开启');
+  add('留白编辑器','永久','效率工具',-5,null,3600,'不适用');
+  const id=add('语音转写','按量计费','工作学习',-18,null,2900,'未开启',{unit:'分钟',initial:120*scale,low:20*scale});
+  out.entries.push({id:uid(),planId:id,event:'扣减',date:now(),end:'',cost:0,delta:-104.5*scale,note:'访谈与例会转写',created:updated,updated});
+  add('云端图集','按量计费','创作设计',-14,46,5000,'未开启',{unit:'元',initial:38.5*scale,low:10*scale});
+  return out
+ }
+ let filters,month,selected,limit,minute;
+ function reset(){
+  filters={q:'',kind:'',status:'',auto:'',sort:'到期时间 ↑',event:'',period:''};
+  month=today.slice(0,7);selected='';limit=18;
+  if(routeC()==='history')filters.sort='最近发生'
+ }
+ const timeChanged=()=>minute!==Math.floor(Date.now()/60000);
+ function describe(p,ts){
+  const left=p.until?epoch(p.until)-ts:Infinity;
+  const expired=left<=0,pending=epoch(p.date)>ts,soon=left>0&&left<=7*day;
+  const low=meter(p)&&p.balance<=(p.low||0);
+  const state=expired?'已到期':pending?'未开始':'使用中';
+  let time=p.kind==='永久'?'永久有效':'不限期';
+  if(expired)time='已到期'+(left<=-day?' '+Math.floor(-left/day)+' 天':'');
+  else if(p.until){
+   const mins=Math.ceil(left/60000),days=Math.floor(mins/1440),hours=Math.floor(mins%1440/60);
+   time='剩 '+(days?days+' 天'+(hours?' '+hours+' 小时':''):hours?hours+' 小时 '+mins%60+' 分':mins+' 分钟')
+  }
+  return {...p,left,expired,pending,soon,low,state,time}
+ }
+ const statusText=p=>p.auto==='已开启'?'连续订阅中':p.auto==='已取消'?'已取消连续订阅':p.auto==='未开启'?'未开启续费':'';
+ const entries=plans=>plans.flatMap(p=>[{id:p.id,planId:p.id,event:'购买',date:p.date,cost:p.cost,delta:p.initial,end:p.end,updated:p.updated,note:p.note},...p.items].map(t=>({...t,plan:p}))).sort(byDate);
+const label=(title,action='')=>`<div class="l-head"><h2>${title}</h2>${action}</div>`;
+ const operate=(act,p,text,ic='',cls='link')=>cb('sub-'+act,text,ic,'data-id="'+esc(p.id)+'"',cls);
+ const add=(type='',cls='btn primary')=>cb('sub-new',type?'新增按量订阅':'新增订阅','plus',type?'data-meter="1"':'',cls);
+ const primary=()=>routeC()==='metered'?cb('sub-new','新增订阅','plus','data-meter="1"','btn primary'):add();
+ const actions=(p,full=false)=>`<div class="l-head sub-actions"><div class="l-inline">${fixed(p)?operate('renew',p,'记录续费','calendar'):meter(p)?operate('topup',p,'充值','plus')+operate('use',p,'扣减'):full?'':operate('detail',p,'查看详情')}</div><div class="l-inline">${operate('edit',p,'编辑','edit')+operate('remove',p,'删除','trash','link danger')}</div></div>`;
+ const flag=p=>`<span class="badge ${p.expired?'over':p.soon?'warn':''}">${p.time}</span>`;
+ const funds=p=>`<b class="sub-figure ${p.low?'sub-danger':''}">${esc(qty(p.balance,' '+p.unit))}</b>`;
+ const noteAuto='连续订阅状态仅供记录。开通或取消请前往服务商，本工作台不会扣款或代为续费。';
+ function compact(p,amount=false){
+  return `<div class="c-row"><span class="iconbox">${icon(meter(p)?'wallet':'calendar')}</span>
+    ${operate('detail',p,`<b>${esc(p.title)}</b><small>${p.kind} · ${amount?(p.low?'余额不足提醒':'当前余额'):fmt(p.until)||p.time}</small>`,'','c-main')}
+    <div class="sub-tail">${amount?funds(p):flag(p)+(p.auto==='已开启'?'<small>连续订阅中</small>':'')}</div></div>`
+ }
+ function card(p){
+  const title=operate('detail',p,esc(p.title),'','sub-title');
+  const stamp=p.until?'到期 '+fmt(p.until):'购买 '+fmt(p.date);
+  const price=p.price?money(p.price):'';
+  const auto=statusText(p);
+  return `<article class="card sub-card">
+    <div class="l-head"><div class="l-inline"><span class="l-tag">${p.kind}</span>${p.category?'<small class="l-muted">'+esc(p.category)+'</small>':''}</div>${flag(p)}</div>
+    ${title}
+    <div class="l-muted">${p.pending?'未开始 · ':''}${stamp}</div>
+    ${p.until?`<div class="sub-bar">${progress(Math.min(1,p.left/(epoch(p.until)-epoch(p.date))),p.expired?'#c36a4b':p.soon?'#d99242':'var(--green)')}</div>`:''}
+    ${meter(p)?`<div class="l-head sub-credit"><span>余额　${funds(p)}</span>${p.low?'<span class="badge warn">余额偏低</span>':''}</div>`:''}
+    <div class="l-head sub-meta"><span class="l-muted">${auto||'一次性购买'}</span><b>${price}</b></div>
+    ${actions(p)}</article>`
+ }
+ const chronological=(a,b)=>a.left-b.left||a.title.localeCompare(b.title);
+ const order=(a,b)=>a.expired!==b.expired?a.expired?1:-1:a.expired?chronological(b,a):chronological(a,b);
+ function home(plans){
+  const byExpiry=plans.filter(p=>p.until&&!p.expired).sort(chronological);
+  const expired=plans.filter(p=>p.expired).sort(order);
+  const metered=plans.filter(meter).sort((a,b)=>Number(b.low)-Number(a.low)||order(a,b));
+  const autopay=plans.filter(p=>p.auto==='已开启');
+  const paid=sum(entries(plans).filter(t=>t.date.startsWith(today.slice(0,7))&&t.date<=now()).map(t=>t.cost));
+  const metrics=cMetrics([['全部订阅',plans.length,'项','lCards','all'],['7 天内到期',plans.filter(p=>p.soon).length,'项','lClock','soon','sub-go'],['连续订阅中',autopay.length,'项','calendar','auto','sub-go'],['低余额提醒',metered.filter(p=>p.low).length,'项','wallet','low','sub-go'],['本月已支付',money(paid),'','history','history','sub-go']]);
+  if(!plans.length)return metrics+cEmpty('记录第一项订阅','月卡、季卡和年卡会自动计算到期时间。按量计费可跟踪余额。',add(),'wallet');
+  const upcoming=byExpiry.slice(0,5).map(p=>compact(p)).join('');
+  return metrics+`<div class="c-split">
+    <div class="stack"><section class="card pad">${label('接下来到期',cn('calendar','到期日历'+icon('right')))}
+      ${upcoming||'<p class="l-muted">暂无待到期订阅。</p>'}
+      ${expired.length?`<div class="sub-over c-gap l-head"><span>已到期 ${expired.length} 项</span>${cb('sub-go','核对记录'+icon('right'),'','data-to="expired"','link')}</div>`:''}
+      <div class="l-muted c-gap">如已在服务商处续费，点开订阅选择「记录续费」更新到期时间。</div>
+    </section></div>
+    <div class="stack"><section class="card pad">${label('快捷入口')}<div class="c-quick c-gap">${cn('all','全部订阅','lCards','btn')+cn('soon','到期提醒','lClock','btn')+cn('history','收支记录','history','btn')}</div></section>
+      <section class="card pad">${label('按量余额',cn('metered','查看全部'+icon('right')))}
+      ${metered.slice(0,4).map(p=>compact(p,true)).join('')||'<div class="l-muted c-gap">还没有按量计费的服务。'+add(true,'link')+'</div>'}</section>
+    </div></div>`
+ }
+ function row(t){
+  const p=t.plan,isFirst=t.event==='购买',change=t.delta?(t.delta>0?'+':'')+qty(t.delta,' '+p.unit):'';
+  const sub=[fmt(t.date),t.end?'至 '+fmt(t.end):'',change,t.note].filter(Boolean).join(' · ');
+  return `<div class="c-row sub-row">${operate('detail',p,`<b>${esc(p.title)} · ${t.event}</b><small>${esc(sub)}</small>`,'','c-main')}
+   <b class="sub-figure">${t.event==='扣减'?esc(change):money(t.cost)}</b>
+   <div class="l-inline">${isFirst?operate('edit',p,'编辑订阅'):operate('entry',t,'编辑')+operate('drop',t,'删除','','link danger')}</div></div>`
+ }
+ const filter=(id,title,values,emptyOption='')=>selectBox('sub-filter-'+id,title,[...(emptyOption?[['',emptyOption]]:[]),...values],filters[id]);
+ function browse(plans){
+  const history=routeC()==='history',usage=routeC()==='metered',soon=routeC()==='soon';
+  const dropdowns=history?
+   filter('event','记录类型',['购买',...events],'全部记录')+filter('period','按月筛选',[...new Set(entries(plans).map(t=>t.date.slice(0,7)).concat(filters.period||[]))].sort().reverse(),'全部月份')+filter('sort','排序',['最近发生','最早发生','支付金额 ↓']):
+   (usage?'':filter('kind','购买类型',kinds,'全部类型'))+filter('status','到期和余额状态',soon?['7 天内到期','30 天内到期','已到期']:['使用中','未开始','7 天内到期','已到期','余额偏低'],'全部状态')+filter('auto','连续订阅',options.map(v=>[v,v+'连续订阅']),'全部续费状态')+filter('sort','排序',['到期时间 ↑','最近购买','最近更新','支付金额 ↓','名称 A-Z']);
+  return `<section class="card pad">
+    ${soon?'<div class="l-muted sub-hint">列出 30 天内将到期和已到期的服务。提醒仅在工作台内显示，续费后请补记实际到期时间。</div>':''}
+    <div class="l-filters">${cs('sub-search',history?'搜索订阅或流水备注':'搜索订阅名称、分类或备注',filters.q)+dropdowns+cb('sub-clear','重置','','','link')}</div>
+    </section><div class="stack" id="sub-results">${results(plans)}</div>`
+ }
+ function results(plans){
+  const q=filters,search=q.q.trim().toLowerCase(),history=routeC()==='history',usage=routeC()==='metered';
+  const matches=(p,note='')=>[p.title,p.category,p.note,p.kind,note].join(' ').toLowerCase().includes(search);
+  const more=n=>n>limit?cb('sub-more','继续显示（剩余 '+(n-limit)+' 条）','','','btn'):'';
+  const no=()=>cEmpty(plans.length?'没有符合条件的记录':'还没有订阅',plans.length?'可重置筛选或新增一项订阅。':'新增订阅后会在这里显示。',add(usage),'lCards');
+  if(history){
+   const list=entries(plans).filter(t=>matches(t.plan,t.note)&&(!q.period||t.date.startsWith(q.period))&&(!q.event||q.event===t.event));
+   if(!list.length)return no();
+   if(q.sort==='最早发生')list.reverse();
+   if(q.sort==='支付金额 ↓')list.sort((a,b)=>b.cost-a.cost);
+   return `<section class="card pad">${label('支付合计 '+money(sum(list.filter(t=>t.date<=now()).map(t=>t.cost))),'<small class="l-muted">当前筛选 · '+list.length+' 条</small>')}
+    <div class="l-muted c-gap">购买、续费和充值计入支付金额。用量扣减只更新余额，不重复计费。这里的记录与个人记账分开。</div>
+    ${list.slice(0,limit).map(row).join('')}</section>${more(list.length)}`
+  }
+  const list=plans.filter(p=>matches(p)&&(!usage||meter(p))&&(routeC()!=='soon'||p.left<=30*day)
+      &&(!q.kind||p.kind===q.kind)&&(!q.auto||p.auto===q.auto)
+      &&(!q.status||q.status===p.state||q.status==='7 天内到期'&&p.soon||q.status==='30 天内到期'&&!p.expired&&p.left<=30*day||q.status==='余额偏低'&&p.low));
+  if(!list.length)return no();
+  list.sort(q.sort==='最近购买'?byDate:q.sort==='最近更新'?(a,b)=>b.updated.localeCompare(a.updated):q.sort==='支付金额 ↓'?(a,b)=>b.price-a.price:q.sort==='名称 A-Z'?(a,b)=>a.title.localeCompare(b.title,'zh-CN'):order);
+  return `<div class="l-head"><small class="l-muted">${list.length} 项订阅 · 点击名称查看明细</small>${usage?'<small class="l-muted">按实际使用情况记录充值与扣减</small>':''}</div>
+   <div class="l-grid">${list.slice(0,limit).map(card).join('')}</div>${more(list.length)}`
+ }
+ function calendar(plans){
+  const due=plans.filter(p=>p.until.slice(0,7)===month).sort(chronological),grouped=new Map();
+  for(const p of due){const k=p.until.slice(0,10);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(p)}
+  const day0=(new Date(month+'-01T12:00:00').getDay()+6)%7;
+  const days=Array.from({length:daysIn(month)},(_,i)=>{
+   const d=month+'-'+pad(i+1),count=grouped.get(d)?.length||0;
+   return cb('sub-day',`<b>${i+1}</b>${count?'<small>'+count+' 项</small>':''}`,'',`data-date="${d}" aria-label="${d} 到期 ${count} 项" aria-pressed="${selected===d}"`,'sub-day'+(d===today?' sub-today':'')+(count?' sub-due':''))
+  });
+  const filtered=selected?grouped.get(selected)||[]:due;
+  return `<section class="card pad">
+    <div class="l-head"><div class="l-inline">${ci('sub-prev','上个月','left')}<h2>${month.slice(0,4)} 年 ${+month.slice(5)} 月</h2>${ci('sub-next','下个月','right')}</div>${cb('sub-today','本月','','','link')}</div>
+    <div class="sub-calendar">${Array.from('一二三四五六日',w=>'<span>'+w+'</span>').join('')+'<i></i>'.repeat(day0)+days.join('')}</div></section>
+    <section class="card pad">${label((selected||'本月')+' 到期 · '+filtered.length+' 项',selected?cb('sub-month','显示整月','','','link'):'')}
+      ${filtered.map(p=>compact(p)).join('')||'<p class="l-muted">没有到期的订阅。</p>'}</section>`
+ }
+ function list(){
+  const ts=Date.now();
+  return [...join(C()).values()].map(p=>describe(p,ts))
+ }
+ function render(route){
+  minute=Math.floor(Date.now()/60000);
+  const plans=list();
+  return route==='home'?home(plans):route==='calendar'?calendar(plans):browse(plans)
+ }
+const get=k=>$('#sub-'+k,modal);
+ const value=k=>get(k).value.trim();
+ const input=(k,v='',attrs='')=>`<input id="sub-${k}" value="${esc(v)}" ${attrs}>`;
+ const decimal=(k,v='',required=false)=>input(k,v,`type="number" min="0" step="0.0001" inputmode="decimal" placeholder="最多 4 位小数" ${required?'required':''}`);
+ const dt=(k,v='',required=true)=>input(k,v,`type="datetime-local" min="1000-01-01T00:00" max="9999-12-31T23:59" ${required?'required':''}`);
+ const priceField=(v,label='支付金额（元）')=>cf(label,input('cost',v?String(v/100):'','type="number" step="0.01" inputmode="decimal" min="0" max="999999999.99" placeholder="选填"'));
+ const noteField=(v,max=1200)=>cf('备注',`<textarea rows="2" maxlength="${max}" id="sub-note" placeholder="可记录购买渠道、取消入口等">${esc(v)}</textarea>`,false,true);
+ const amount=k=>{const n=Number(value(k)),scaled=Math.round(n*scale);return value(k)&&intC(scaled)&&Math.abs(n-scaled/scale)<1e-8?scaled:null};
+ const commit=(message,b)=>{try{clean(b)}catch(e){return formError(e.message)}return saveC(message,b)};
+ function start(seed={}){
+  const old=seed.id&&list().find(p=>p.id===seed.id);
+  const p=old||{kind:seed.kind||'月卡',date:now(),auto:'未开启',unit:'元',initial:0,low:null};
+  const renewals=old&&p.items.some(r=>r.event==='续费');
+  const prior=old&&p.items.length;
+  openModal(old?'编辑订阅':'新增订阅',`<form class="l-fields sub-form" id="sub-form">
+   ${cf('订阅名称',input('title',p.title,'required maxlength="100" placeholder="例如 音乐会员、云盘"'),true,true)}
+   ${cf('购买类型',selectBox('sub-kind','购买类型',kinds,p.kind,'',true),true)}
+   ${priceField(p.cost,prior?'首次支付金额（元）':'支付金额（元）')}
+   ${cf('购买时间',dt('date',p.date),true)}
+   ${cf((renewals?'首次到期时间':'到期时间')+'<span class="req" id="sub-mark">*</span>',dt('end',p.end,false))}
+   <div id="sub-expiry" class="l-muted wide"></div>
+   <div id="sub-usage" class="l-fields wide">
+    ${cf(prior?'初始余额':'余额',decimal('balance',old&&meter(p)?qty(p.initial):'',true),true)}
+    ${cf('余额单位',input('unit',p.unit||'元','required maxlength="12" list="sub-units" placeholder="元、次、GB 等"')+'<datalist id="sub-units"><option>元</option><option>次</option><option>分钟</option><option>GB</option><option>积分</option><option>美元</option></datalist>',true)}
+    ${cf('低余额提醒（选填）',decimal('low',p.low===null?'':qty(p.low)))}
+    <small class="l-muted">余额低于或等于设定值时提醒。不填则仅在用完时提醒。${prior?'初始余额加减流水后得到当前余额。':''}</small>
+   </div>
+   ${cf('连续订阅状态',selectBox('sub-auto','连续订阅状态',options,p.auto,'',true),true)}
+   ${cf('分类',input('category',p.category,'maxlength="32" list="sub-categories" placeholder="影音娱乐、效率工具等"')+'<datalist id="sub-categories">'+[...new Set(['影音娱乐','效率工具','工作学习','创作设计','生活服务',...C().plans.map(v=>v.category).filter(Boolean)])].map(x=>'<option>'+esc(x)+'</option>').join('')+'</datalist>')}
+   <div class="l-muted wide" id="sub-help">${noteAuto}</div>
+   ${noteField(p.note)}${cFoot('保存订阅')}</form>`,'wider');
+  const sync=(reason='')=>{
+   const kind=value('kind'),isMeter=meter({kind}),lasting=kind==='永久',isFixed=fixed({kind});
+   const end=get('end');
+   end.closest('label').hidden=end.disabled=lasting;
+   get('auto').closest('label').hidden=get('auto').disabled=get('help').hidden=lasting;
+   end.required=isFixed;get('mark').hidden=!isFixed;
+   get('usage').hidden=!isMeter;
+   for(const k of ['unit','balance','low'])get(k).disabled=!isMeter;
+   if(reason==='kind')end.value=kind===p.kind&&old?p.end:'';
+   if(isFixed&&(reason==='date'||!end.value))end.value=extend(value('date'),kind);
+   const hint=get('expiry');
+   hint.textContent=renewals?'当前到期时间为 '+fmt(p.until)+'，如需调整续费时间，请编辑对应的续费记录。':isFixed?'已按购买时间推算，月末天数不足时取当月最后一天。可按实际到期时间修改。':isMeter?'按量计费未设置到期时间时，余额长期有效。':'永久订阅无需到期时间。';
+  };
+  get('kind').onchange=()=>sync('kind');
+  get('date').onchange=()=>sync('date');
+  sync();
+  get('form').onsubmit=e=>{
+   e.preventDefault();
+   const title=value('title'),kind=value('kind'),cost=parseMoney(value('cost')||'0'),usage=meter({kind});
+   if(!title)return formError('请填写订阅名称',get('title'));
+   if(cost===null)return formError('支付金额最多保留两位小数',get('cost'));
+   if(usage&&!value('unit'))return formError('请填写余额单位',get('unit'));
+   if(prior&&meter(p)!==usage||renewals&&kind==='永久')return formError('此订阅已有流水，请先处理关联记录或新建订阅。',get('kind'));
+   const t={id:p.id||uid(),title,kind,date:value('date'),end:kind==='永久'?'':value('end'),cost,
+    auto:kind==='永久'?'不适用':value('auto'),initial:usage?amount('balance'):0,unit:usage?value('unit'):'',
+    low:usage&&value('low')?amount('low'):null,note:value('note'),category:value('category'),updated:stampC()};
+   if(usage&&(t.initial===null||value('low')&&t.low===null))return formError('余额和提醒值最多保留四位小数，请核对数值范围',get('balance'));
+   if(t.end&&t.end<=t.date)return formError('到期时间应晚于购买时间',get('end'));
+   const b=cloneC();
+   if(old)b.plans[b.plans.findIndex(v=>v.id===p.id)]=t;else b.plans.unshift(t);
+   commit('已'+(old?'更新':'新增')+'订阅「'+title+'」',b)
+  }
+ }
+ function transact(p,event,old){
+  const renew=event==='续费',charge=event==='充值',date=old?.date||now();
+  const proposed=()=>{const date=value('date');return date<=p.until?extend(p.until,p.kind,p.date):extend(date,p.kind)};
+  const summary=renew?'当前到期时间 '+fmt(p.until):'当前余额 '+qty(p.balance,' '+p.unit);
+  openModal((old?'编辑':'记录')+event,`<form class="l-fields sub-form" id="sub-form">
+   <div class="wide c-box"><b>${esc(p.title)}</b><div class="l-muted">${esc(summary)}</div></div>
+   ${cf(event+'时间',dt('date',date),true)}
+   ${renew?cf('新到期时间',dt('end',old?.end),true):cf(event+'数量（'+esc(p.unit)+'）',decimal('delta',old?qty(Math.abs(old.delta)):'',true),true)}
+   ${renew||charge?priceField(old?.cost??(renew?p.price:0)):''}
+   <div class="l-muted wide">${renew?'请按实际续费结果确认新到期时间。这里只会保存记录。':charge?'填写实际增加的余额，支付金额可选填。':'按实际用量扣减，不会重复计入支付金额。'}</div>
+   ${noteField(old?.note,500)}${cFoot('保存'+event)}</form>`,'wider');
+  if(renew&&!old){get('end').value=proposed();get('date').onchange=()=>{get('end').value=proposed()}}
+  get('form').onsubmit=e=>{
+   e.preventDefault();
+   const date=value('date'),end=renew?value('end'):'',cost=renew||charge?parseMoney(value('cost')||'0'):0,units=renew?0:amount('delta');
+   if(date<p.date)return formError('记录时间不得早于购买时间',get('date'));
+   if(date>now())return formError('请填写已发生的时间',get('date'));
+   if(renew&&(end<=date||!old&&end<=p.until))return formError('新到期时间需晚于续费时间和当前到期时间',get('end'));
+   if(!renew&&!units)return formError('请填写大于零的数量，最多保留四位小数',get('delta'));
+   if(cost===null)return formError('金额最多保留两位小数',get('cost'));
+   const b=cloneC(),updated=stampC(),t={id:old?.id||uid(),planId:p.id,event,date,end,cost,delta:renew?0:charge?units:-units,note:value('note'),created:old?.created??updated,updated};
+   if(old)b.entries[b.entries.findIndex(t=>t.id===old.id)]=t;else b.entries.unshift(t);
+   b.plans.find(x=>x.id===p.id).updated=updated;
+   commit('已'+(old?'编辑':'记录')+'「'+p.title+'」'+event,b)
+  }
+ }
+ function detail(p){
+  const detailRow=(k,v)=>`<div class="l-head"><span class="l-muted">${k}</span><b>${esc(v)}</b></div>`;
+  openModal('订阅详情',`<div class="stack">
+    ${label(esc(p.title),flag(p))}
+    <div class="l-inline"><span class="l-tag">${p.kind}</span>${p.category?'<span class="l-tag">'+esc(p.category)+'</span>':''}<span class="l-tag">${p.state}</span></div>
+    ${detailRow('购买时间',fmt(p.date))}
+    ${p.until?detailRow('到期时间',fmt(p.until)):''}
+    ${detailRow('累计支付',money(p.cost+sum(p.items.map(t=>t.cost))))}
+    ${meter(p)?detailRow('当前余额',qty(p.balance,' '+p.unit))+detailRow('低余额提醒',qty(p.low||0,' '+p.unit)):''}
+    ${p.kind==='永久'?'':`<div class="c-box"><div class="l-head"><b>${statusText(p)}</b>${operate('toggle',p,p.auto==='已开启'?'标记已取消':'标记已开启')}</div><div class="l-muted">${noteAuto}</div></div>`}
+    ${p.note?'<div class="l-text">'+esc(p.note)+'</div>':''}
+    ${actions(p,true)}
+    ${p.items.length?'<section>'+label('收支记录')+entries([p]).map(row).join('')+'</section>':''}
+   </div>`,'wider')
+ }
+ function remove(p){
+  ask('删除订阅？','「'+p.title+'」和关联的 '+p.items.length+' 条收支记录会一同删除。此操作无法撤销，也不会取消服务商的自动续费。','确认删除',()=>{
+   const b=cloneC();b.plans=b.plans.filter(t=>t.id!==p.id);b.entries=b.entries.filter(t=>t.planId!==p.id);
+   saveC('已删除订阅「'+p.title+'」',b)
+  })
+ }
+ function toggle(p){
+  const state=p.auto==='已开启'?'已取消':'已开启';
+  ask('标记为'+state+'连续订阅？','「'+p.title+'」的本地状态将更新。'+noteAuto,'确认记录',()=>{
+   const b=cloneC(),t=b.plans.find(x=>x.id===p.id);
+   t.auto=state;t.updated=stampC();saveC('已标记「'+p.title+'」'+state+'连续订阅',b)
+  },false)
+ }
+ function refresh(){limit=18;$('#sub-results').innerHTML=results(list())}
+ function onInput(el){
+  if(el.id==='sub-search'){filters.q=el.value;refresh()}
+ }
+ function change(el){
+  if(el.id.startsWith('sub-filter-')){filters[el.id.slice(11)]=el.value;refresh()}
+ }
+ function click(el){
+  const {c,id,to,date}=el.dataset;
+  switch(c){
+   case 'sub-new':return start({kind:el.dataset.meter?'按量计费':'月卡'});
+   case 'sub-more':limit+=18;$('#sub-results').innerHTML=results(list());return;
+   case 'sub-clear':reset();return drawC();
+   case 'sub-go':
+    goC(to==='low'?'metered':to==='auto'?'all':to==='history'?'history':'soon');
+    if(to==='auto')filters.auto='已开启';
+    else if(to==='history')filters.period=today.slice(0,7);
+    else filters.status=to==='low'?'余额偏低':to==='soon'?'7 天内到期':'已到期';
+    return drawC();
+   case 'sub-prev':case 'sub-next':
+    if(c==='sub-prev'&&month==='1000-01'||c==='sub-next'&&month==='9999-12')return;
+    month=shiftMonth(month,c==='sub-prev'?-1:1);selected='';return drawC();
+   case 'sub-month':selected='';return drawC();
+   case 'sub-day':selected=selected===date?'':date;return drawC();
+   case 'sub-today':selected='';month=today.slice(0,7);return drawC()
+  }
+  const entry=C().entries.find(t=>t.id===id),p=list().find(v=>v.id===(entry?.planId||id));
+  if(!p)return;
+  switch(c){
+   case 'sub-detail':return detail(p);
+   case 'sub-edit':return start(p);
+   case 'sub-remove':return remove(p);
+   case 'sub-toggle':return toggle(p);
+   case 'sub-renew':return transact(p,'续费');
+   case 'sub-topup':return transact(p,'充值');
+   case 'sub-use':return transact(p,'扣减');
+   case 'sub-entry':return transact(p,entry.event,entry);
+   case 'sub-drop':return ask('删除这条'+entry.event+'记录？','删除后「'+p.title+'」的'+(meter(p)?'余额':'到期日')+'和支付合计会重新计算。','确认删除',()=>{
+    const b=cloneC();b.entries=b.entries.filter(t=>t.id!==id);
+    b.plans.find(t=>t.id===p.id).updated=stampC();
+    commit('已删除一条'+entry.event+'记录',b)
+   })
+  }
+ }
+ return {blank,clean,example,reset,render,start,primary,timeChanged,input:onInput,change,click}
+})());
 
 // 案例的结构和传播视角使用同一个主键。规律、仿写计划可以独立保留。
 register('cases',(()=>{
@@ -12951,24 +13488,76 @@ register('series',(()=>{
  const blank=()=>({shows:[],logs:[],reviews:[],releases:[]});
  const states=['想看','在看','已看完'],levels=['普通','优先','稍后'],reviewed=r=>r.rating!==null||!!r.comment;
  const textOK=(s,n,req=false)=>strC(s,n,req),ratingOK=n=>n===null||(typeof n==='number'&&n>=0&&n<=10&&Number.isInteger(n*10));
+ const kinds=['电视剧','动漫','电影','综艺','纪录片','其他'];
+ const kindOf=s=>s.kind||(/动漫|动画|番剧|国漫|日漫/.test(s.type)?'动漫':/电影|综艺|纪录片/.exec(s.type)?.[0]||'电视剧');
+ const maxEpisode=(s,extra)=>extra?99999:s.total??99999;
+ const extraData=extra=>{
+  if(extra===undefined)return {};
+  assertC(textOK(extra,60,true)&&extra.trim()===extra,'请填写衍生节目名称，最多 60 字。');
+  return {extra}
+ };
+ // 以当地日历上的星期来排期。用 UTC 计算两个日期相隔几天，避免夏令时影响。
+ const dayNumber=d=>Date.parse(d+'T00:00:00Z')/86400000;
+ const weekday=d=>new Date(d+'T00:00:00Z').getUTCDay();
+ const week=[1,2,3,4,5,6,0],dayLabels='日一二三四五六';
+ function plan(r,s){
+  const days=r.weekdays||[weekday(r.date)],offsets=days.map(d=>(d-weekday(r.date)+7)%7).sort((a,b)=>a-b);
+  const indexAt=d=>{
+   const n=dayNumber(d)-dayNumber(r.date);
+   if(n<=0)return 0;
+   return Math.floor(n/7)*days.length+offsets.filter(o=>o<n%7).length
+  };
+  const end=r.weekdays?r.until||'9999-12-31':r.date;
+  const size=Math.min(maxEpisode(s,r.extra)-r.episode+1,indexAt(end)+Number(days.includes(weekday(end))));
+  const at=i=>{
+   if(i<0||i>=size)return null;
+   const date=addDays(r.date,7*Math.floor(i/days.length)+offsets[i%days.length]);
+   return {...r,date,episode:r.episode+i}
+  };
+  const between=(first,last)=>{
+   const rows=[];
+   for(let i=indexAt(first);i<size;i++){
+    const row=at(i);if(row.date>last)break;
+    rows.push(row)
+   }
+   return rows
+  };
+  const nearby=(now,n=3)=>{
+   let i=Math.min(size,indexAt(now.slice(0,10)));
+   if(i<size&&whenAir(at(i))<=now)i++;
+   const rows=[];
+   for(let j=Math.max(0,i-1);j<Math.min(size,i+n);j++)rows.push(at(j));
+   return rows
+  };
+  return {at,between,nearby,size}
+ }
  function clean(b){
-  const shows=b.shows.map(({id,title,type,platform,total,tags,note,updated})=>{
-   assertC(textOK(title,120,true)&&textOK(type,40,true)&&textOK(platform,80)&&intC(total,1,99999)&&textOK(note,2000)&&isoC(updated),'剧集信息不完整，请检查剧名、类型和集数。');
+  const shows=b.shows.map(({id,title,kind,type,platform,total,tags,note,updated})=>{
+   assertC(textOK(title,120,true)&&textOK(type,40)&&(kind===undefined?!!type.trim():kinds.includes(kind))&&textOK(platform,80)&&(total===null||intC(total,1,99999))&&textOK(note,2000)&&isoC(updated),'剧集信息不完整，请检查剧名、类型和集数。');
    assertC(Array.isArray(tags)&&tags.every(t=>textOK(t,50,true))&&tags.join(' ').length<=250&&new Set(tags).size===tags.length,'每个标签最多 50 字，合计最多 250 字。');
-   return {id,title,type,platform,total,tags,note,updated}
+   return {id,title,type,platform,total,tags,note,updated,...(kind?{kind}:{})}
   });
   const lookup=new Map(shows.map(s=>[s.id,s])),rated=new Set();
-  const logs=b.logs.map(({id,show,date,episode,note,updated})=>{
-   assertC(lookup.has(show)&&intC(episode,0,lookup.get(show).total)&&validDate(date)&&date<=today&&textOK(note,2000)&&isoC(updated),'观看记录无效，请检查剧集、日期和已看集数。');
-   return {id,show,date,episode,note,updated}
+  const logs=b.logs.map(({id,show,date,episode,note,updated,extra})=>{
+   assertC(lookup.has(show)&&intC(episode,extra?1:0,maxEpisode(lookup.get(show),extra))&&validDate(date)&&date<=today&&textOK(note,2000)&&isoC(updated),'观看记录无效，请检查剧集、日期和已看集数。');
+   return {id,show,date,episode,note,updated,...extraData(extra)}
   });
   const reviews=b.reviews.map(({id,show,date,rating,comment,updated})=>{
    assertC(lookup.has(show)&&!rated.has(show)&&ratingOK(rating)&&textOK(comment,1200)&&reviewed({rating,comment})&&validDate(date)&&date<=today&&isoC(updated),'评分短评格式无效，或同一部剧有多条评分。');
    rated.add(show);return {id,show,date,rating,comment,updated}
   });
-  const releases=b.releases.map(({id,show,date,time,episode,priority,note,updated})=>{
-   assertC(lookup.has(show)&&intC(episode,1,lookup.get(show).total)&&validDate(date)&&typeof time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(time)&&levels.includes(priority)&&textOK(note,2000)&&isoC(updated),'上线安排无效，请检查集数和更新时间。');
-   return {id,show,date,time,episode,priority,note,updated}
+  const releases=b.releases.map(({id,show,date,time,episode,priority,note,updated,extra,weekdays,until})=>{
+   assertC(lookup.has(show)&&intC(episode,1,maxEpisode(lookup.get(show),extra))&&validDate(date)&&typeof time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(time)&&levels.includes(priority)&&textOK(note,2000)&&isoC(updated),'上线安排无效，请检查集数和更新时间。');
+   const r={id,show,date,time,episode,priority,note,updated,...extraData(extra)};
+   if(weekdays===undefined){
+    assertC(until===undefined,'单次安排不需要截止日期。');
+    return r
+   }
+   assertC(Array.isArray(weekdays)&&weekdays.length>=1&&weekdays.length<=7&&new Set(weekdays).size===weekdays.length&&weekdays.every(d=>intC(d,0,6)),'每周排期的星期无效。');
+   assertC(until===''||validDate(until)&&until>=date,'请检查每周排期的结束日期。');
+   const rule={...r,weekdays,until};
+   assertC(plan(rule,lookup.get(show)).size>0,'所选日期内没有排期。');
+   return rule
   });
   return {shows,logs,reviews,releases}
  }
@@ -12987,27 +13576,47 @@ register('series',(()=>{
   demo('城市来信','都市','优酷',30,'都市',[],[[4,'19:30',1]]);
   demo('远方的岛屿','纪录片','央视频',6,'自然 探索',[],[[9,'21:00',1]]);
   demo('第六个夏天','青春','爱奇艺',10,'成长 友情',[[0,10],[-1,9]],[],9.0,'结尾的留白很动人。');
+  const show=uid(),updated=when(-1);
+  b.shows.push({id:show,title:'周末放映室',kind:'综艺',type:'访谈',platform:'芒果 TV',total:null,tags:['周更'],note:'',updated});
+  b.logs.push({id:uid(),show,date:date(-1),episode:2,note:'',updated});
+  b.releases.push({id:uid(),show,date:today,time:'20:00',episode:3,priority:'普通',weekdays:[5,6],until:'',note:'',updated},
+   {id:uid(),show,date:today,time:'12:00',episode:1,priority:'普通',extra:'幕后加更',weekdays:[0],until:'',note:'',updated});
   return b
  }
  const byDate=(a,b)=>b.date.localeCompare(a.date),find=(name,id,b=C())=>b[name].find(t=>t.id===id);
  function catalog(){
   const b=C(),last=new Map(),reviews=new Map(b.reviews.map(t=>[t.show,t]));
-  for(const l of b.logs)if(!last.has(l.show)||l.date>last.get(l.show).date)last.set(l.show,l);
+  for(const l of b.logs)if(!l.extra&&(!last.has(l.show)||l.date>last.get(l.show).date))last.set(l.show,l);
   return b.shows.map(s=>{
    const l=last.get(s.id),episode=l?.episode||0,status=states[!episode?0:episode===s.total?2:1],review=reviews.get(s.id);
-   return {...s,status,episode,last:l?.date||'',review,rating:review?.rating??null,comment:review?.comment||''}
+   return {...s,kind:kindOf(s),status,episode,last:l?.date||'',review,rating:review?.rating??null,comment:review?.comment||''}
   })
  }
  const showOf=id=>catalog().find(t=>t.id===id),whenAir=r=>r.date+'T'+r.time,airCmp=(a,b)=>whenAir(a).localeCompare(whenAir(b)),hasAired=r=>whenAir(r)<=wallTime();
- const fr=(s)=>s.episode/s.total,meter=s=>progress(fr(s),'#8272bd'),episodeText=s=>s.episode+' / '+s.total+' 集',ratingText=s=>s.rating===null?'未评分':s.rating.toFixed(1)+' 分';
+ const fr=s=>s.total?s.episode/s.total:0,meter=s=>s.total?progress(fr(s),'#8272bd'):'<span class="tv-live">连载中</span>';
+ const episodeText=s=>s.total?s.episode+' / '+s.total+' 集':s.episode?'已看 '+s.episode+' 集 · 总集数待定':'总集数待定';
+ const ratingText=s=>s.rating===null?'未评分':s.rating.toFixed(1)+' 分';
+ const partText=r=>r.extra?'衍生 · '+r.extra:'正片';
+ const airText=r=>partText(r)+' · 第 '+r.episode+' 集';
+ const logText=l=>l.extra?airText(l):l.episode?'正片 · 看到第 '+l.episode+' 集':'重置为想看';
+ const weekText=r=>'每周'+week.filter(d=>r.weekdays.includes(d)).map(d=>dayLabels[d]).join('、')+' '+r.time;
+ const nearby=()=>{
+  const shows=new Map(C().shows.map(s=>[s.id,s])),now=wallTime();
+  return C().releases.flatMap(r=>plan(r,shows.get(r.show)).nearby(now)).sort(airCmp)
+ };
+ const nextAir=s=>{
+  const now=wallTime();
+  return C().releases.filter(r=>r.show===s.id).flatMap(r=>plan(r,s).nearby(now,1)).filter(r=>whenAir(r)>now).sort(airCmp)[0]
+ };
+ const displayShow=s=>[s.kind,s.type!==s.kind?s.type:'',s.platform,s.status].filter(Boolean).join(' · ');
  const attr=id=>'data-id="'+esc(id)+'"',act=(name,label,id='',ic='',cls='btn compact')=>cb('tv-'+name,label,ic,attr(id),cls),tools=(which,id)=>`<div class="l-inline tv-tools">${ci('tv-edit-'+which,'编辑','edit',id)}${ci('tv-del-'+which,'删除','trash',id)}</div>`;
  const addShow=()=>act('add','添加剧集','','plus','btn primary');
  const primary=page=>!C().shows.length?addShow():page==='logs'?act('new-log','记录观看','','plus','btn primary'):page==='calendar'?act('new-air','添加上线','','plus','btn primary'):page==='ratings'?act('new-rate','写短评','','plus','btn primary'):addShow();
  let f={},nextRelease='';
  const wallTime=()=>clock(new Date()).slice(0,16).replace(' ','T');
  const timeChanged=()=>!!nextRelease&&nextRelease<=wallTime();
- function reset(){f={search:'',state:routeC()==='wishlist'?'想看':routeC()==='watching'?'在看':'',type:'',show:'',from:'',to:'',score:'',month:today.slice(0,7),day:'',air:'',order:routeC()==='calendar'?'时间从早':routeC()==='logs'?'时间从晚':routeC()==='ratings'?'评分从高':'最近修改'}}
- const next=s=>s.episode===s.total?act('new-rate',s.review?'修改短评':'写短评',s.id):act('inc',s.episode?'+1 集':'开始观看',s.id,'','btn compact primary');
+ function reset(){f={search:'',state:routeC()==='wishlist'?'想看':routeC()==='watching'?'在看':'',kind:'',type:'',part:'',show:'',from:'',to:'',score:'',month:today.slice(0,7),day:'',air:'',order:routeC()==='calendar'?'时间从早':routeC()==='logs'?'时间从晚':routeC()==='ratings'?'评分从高':'最近修改'}}
+ const next=s=>s.episode>=maxEpisode(s)?act('new-rate',s.review?'修改短评':'写短评',s.id):act('inc',s.episode?'+1 集':s.total===1?'标为看完':'开始观看',s.id,'','btn compact primary');
  const titleBtn=s=>act('show',esc(s.title),s.id,'','tv-title');
  const coverArt=[
   '<circle cx="43" cy="19" r="11" fill="#fff1d5"/><path d="M0 44H64v36H0" fill="#779cad"/><path d="m0 21 18 11 16 19H0" fill="#334b70"/><path d="M0 59q24-9 47 2l17-4v23H0" fill="#273758"/><path d="M12 39V20h6v19M11 19v-5h8v5" fill="#f8f3db"/><path d="m9 14 6-4 6 4zm2 6h8v3h-8zm1 9h6v3h-6z" fill="#c06458"/><path d="M36 48h13m-10 4h6m-2 4h9" stroke="#fff1d5"/>',
@@ -13017,30 +13626,40 @@ register('series',(()=>{
   '<path d="M0 60 14 48 35 58 48 45 64 58v22H0" fill="#232f54"/><circle cx="36" cy="29" r="15" fill="#d4adcf"/><path d="M22 29q-24 21 14 6t15-13" fill="none" stroke="#fee9ab" stroke-width="2"/><path d="M11 12h1m7 7h1m34 19h1m-6-28h1M9 41h1m15 8h1" stroke="white" stroke-width="2"/>'
  ];
  function poster(s){
-  const n=[...s.title].reduce((n,c)=>n+c.codePointAt(0),s.total)%5;
+  const n=[...s.title].reduce((n,c)=>n+c.codePointAt(0),s.total||0)%5;
   return `<button class="tv-poster tv-p${n}" type="button" aria-label="查看${esc(s.title)}" data-c="tv-show" ${attr(s.id)}><svg viewBox="0 0 64 80" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${coverArt[n]}<path d="M8 68h10m-10 4h20" stroke="#fff" stroke-width="1.8"/></svg></button>`
  }
  function showRow(s,summary=false,rating=false){
+  const upcoming=nextAir(s);
   return `<article class="tv-row">
    <div class="tv-about">${poster(s)}<div class="tv-meta">
     <div class="l-head">${titleBtn(s)}<span class="tv-score">★ ${ratingText(s)}</span></div>
-    <div class="tv-sub">${esc([s.type,s.platform||'平台未填',s.status].join(' · '))}</div>
+    <div class="tv-sub">${esc(displayShow(s))}</div>
     <div class="tv-track">${meter(s)}<span>${episodeText(s)}</span></div>
+    ${upcoming?`<button type="button" class="tv-up" data-c="tv-air" ${attr(upcoming.id)} data-date="${upcoming.date}">${icon('calendar')}<span>${upcoming.date===today?'今天':upcoming.date.slice(5)} ${upcoming.time} · ${esc(airText(upcoming))}</span></button>`:''}
    </div></div>
    ${summary?'':ct(s.tags)+((rating||s.comment)?`<div class="tv-note">${esc(s.comment||'还没有短评')}</div>`:'')}
-   <div class="l-head tv-footer">${summary?next(s):`<span class="tv-sub">${esc(rating?s.review?.date||'暂无评价':'更新于 '+clock(s.updated).slice(0,16))}</span><div class="l-inline">${rating?act('new-rate',s.review?'编辑评价':'写短评',s.id)+(s.review?ci('tv-del-rate','删除评分短评','trash',s.review.id):''):next(s)+tools('show',s.id)}</div>`}</div>
+   <div class="l-head tv-footer">${summary?next(s):`<span class="tv-sub">${esc(rating?s.review?.date||'暂无评价':'更新于 '+clock(s.updated).slice(0,16))}</span><div class="l-inline">${rating?act('new-rate',s.review?'编辑评价':'写短评',s.id)+(s.review?ci('tv-del-rate','删除评分短评','trash',s.review.id):''):act('new-air','排期',s.id)+next(s)+tools('show',s.id)}</div>`}</div>
   </article>`
  }
  function airRow(r,s,summary=false){
-  return `<div class="c-row tv-line">
+  return `<div class="c-row tv-line tv-airline${!summary&&!r.weekdays?' tv-once':''}">
    <time>${r.date.slice(5)}<small>${r.time}</small></time>
-   <button class="c-main" data-c="tv-air" ${attr(r.id)}><b>${esc(s.title)}</b><small>第 ${r.episode} 集 · ${esc(s.platform||s.type)} · ${r.priority}</small></button>
-   <span class="badge">${hasAired(r)?'已上线':'待更新'}</span>${summary?'':tools('air',r.id)}
+   <button class="c-main" data-c="tv-air" ${attr(r.id)} data-date="${r.date}"><b>${esc(s.title)}</b><small class="${r.extra?'tv-addon':''}">${esc(airText(r))}</small><small>${r.weekdays?'周更 · ':''}${esc(s.platform||s.kind)}${r.priority==='普通'?'':' · '+r.priority}</small></button>
+   <span class="badge">${hasAired(r)?'已上线':'待更新'}</span>${summary||r.weekdays?'':tools('air',r.id)}
   </div>`
+ }
+ function ruleRow(r,s){
+  const next=plan(r,s).nearby(wallTime(),1).find(a=>!hasAired(a));
+  return `<div class="c-row tv-line">
+   <button class="c-main" data-c="tv-edit-air" ${attr(r.id)}><b>${esc(s.title)} · ${esc(partText(r))}</b>
+    <small>${weekText(r)} · ${r.date.slice(5)} 起${r.until?'，至 '+r.until:''}</small>
+    <small>${next?'下次 '+next.date+' · 第 '+next.episode+' 集':'排期已结束'}</small></button>
+    ${tools('air',r.id)}</div>`
  }
  function home(){
   const list=catalog().sort((a,b)=>b.updated.localeCompare(a.updated)),want=list.filter(s=>!s.episode),watch=list.filter(s=>s.status==='在看'),finished=list.filter(s=>s.status==='已看完'&&s.last.startsWith(today.slice(0,7))),rated=list.filter(s=>s.rating!==null);
-  const air=[...C().releases].sort(airCmp),recent=air.filter(hasAired).pop(),soon=air.filter(r=>!hasAired(r)),get=r=>list.find(s=>s.id===r.show),avg=rated.length?(rated.reduce((sum,s)=>sum+s.rating,0)/rated.length).toFixed(1):'—';
+  const air=nearby(),recent=air.filter(hasAired).pop(),soon=air.filter(r=>!hasAired(r)),get=r=>list.find(s=>s.id===r.show),avg=rated.length?(rated.reduce((sum,s)=>sum+s.rating,0)/rated.length).toFixed(1):'—';
   return cMetrics([['想看数量',want.length,'部','lBookmark','wishlist'],['在看数量',watch.length,'部','lCards','watching'],['本月看完',finished.length,'部','tickSquare','wishlist','tv-month-done'],['平均评分',avg,rated.length?'分':'','lStar','ratings'],['最近更新',recent?get(recent).title:'—','','calendar','calendar',recent?'tv-latest':'nav']])+
   (!list.length?cEmpty('还没有剧集','添加一部想看的剧，或从当前看到的集数开始记录。',addShow(),'lCards'):
    `<div class="c-split">
@@ -13048,7 +13667,7 @@ register('series',(()=>{
      <div class="tv-continue">${watch.length?watch.slice(0,4).map(s=>showRow(s,true)).join(''):empty('暂时没有在看的剧','从想看清单选一部开始吧。',cn('wishlist','去挑一部'),'lBookmark')}</div>
     </section>
     <div class="stack"><section class="card pad"><div class="l-head"><h2>近期上线</h2>${cn('calendar','上线日历'+icon('right'))}</div>
-     ${(recent?[recent]:[]).concat(soon.slice(0,3)).map(r=>airRow(r,get(r),true)).join('')||empty('暂无上线安排','手动记下下一集的更新时间。',act('new-air','添加上线','','plus'),'calendar')}
+     ${(recent?[recent]:[]).concat(soon.slice(0,3)).map(r=>airRow(r,get(r),true)).join('')||empty('暂无上线安排','设置每周更新，或添加单次上线。',act('new-air','添加上线','','plus'),'calendar')}
     </section>
     <section class="card pad"><div class="l-head"><h2>我的剧库</h2>${act('all','全部 '+list.length+' 部','','','link')}</div>
      <div class="c-quick c-gap">${act('new-log','记录观看','','history')}${act('new-rate','评分短评','','lStar')}${act('new-air','添加上线','','calendar')}</div></section></div>
@@ -13057,21 +13676,23 @@ register('series',(()=>{
 
  function filters(route){
   const choose=(key,label,opts)=>selectBox('tv-f-'+key,label,opts,f[key]),all=(key,label,opts)=>choose(key,label,[['','全部'+label],...opts]),cal=route==='calendar',logs=route==='logs',ratings=route==='ratings';
-  const types=[...new Set(C().shows.map(s=>s.type))],dateField=(key,label)=>`<label class="tv-date">${label}<input type="date" id="tv-f-${key}" aria-label="${label}日期" value="${f[key]}"></label>`;
+  const types=[...new Set(C().shows.map(s=>s.type).filter(Boolean))],dateField=(key,label)=>`<label class="tv-date">${label}<input type="date" id="tv-f-${key}" aria-label="${label}日期" value="${f[key]}"></label>`;
   return `<section class="card pad"><div class="l-filters">
    ${cs('tv-f-search',logs?'搜索剧名、观看感受':cal?'搜索剧名、平台、备注':'搜索剧名、平台、标签、短评',f.search)}
+   ${all('kind','分类',kinds)}
    ${all('state','状态',states)}
-   ${cal||logs?all('show','剧集',C().shows.map(s=>[s.id,s.title])):all('type','类型',types)}
+   ${cal||logs?all('part','内容',['正片','衍生节目']):''}
+   ${cal||logs?all('show','剧集',C().shows.map(s=>[s.id,s.title])):all('type','题材',types)}
    ${ratings?all('score','评价',['已评价','未评价','已评分']):cal?all('air','上线安排',['待更新','已上线']):''}
    ${choose('order','排序',cal||logs?['时间从早','时间从晚','剧名排序',...(cal?['优先级']:['集数从高'])]:['最近修改','剧名排序','进度从高','评分从高','评分从低','最近观看'])}
    ${act('reset','重置','','','link')}
   </div>${logs?`<div class="l-inline c-gap">${dateField('from','从')}${dateField('to','至')}</div>`:''}</section>`
  }
- function calendar(rows,map){
+ function calendar(rows,map,rules){
   const first=f.month+'-01',off=(new Date(first+'T12:00:00').getDay()+6)%7,count=daysIn(f.month),cells=Array.from({length:Math.ceil((off+count)/7)*7},(_,i)=>{
    const n=i-off+1;if(n<1||n>count)return '<div></div>';
    const date=f.month+'-'+pad(n),matches=rows.filter(r=>r.date===date),selected=f.day===date,upcoming=matches.some(r=>!hasAired(r));
-   return `<button type="button" class="tv-day ${date===today?'tv-today':''} ${upcoming?'tv-soon':''}" aria-label="${date}，${matches.length} 条安排" aria-pressed="${selected}" data-c="tv-day" ${attr(date)}><b>${n}</b>${matches.length?`<span class="clip">${esc(map.get(matches[0].show).title)}</span><small>${matches.length} 集</small>`:''}</button>`
+   return `<button type="button" class="tv-day ${date===today?'tv-today':''} ${upcoming?'tv-soon':''}" aria-label="${date}，${matches.length} 条安排" aria-pressed="${selected}" data-c="tv-day" ${attr(date)}><b>${n}</b>${matches.length?`<span class="clip">${esc(map.get(matches[0].show).title)}</span><small>${matches.length} 条</small>`:''}</button>`
   });
   const heading=f.month.slice(0,4)+' 年 '+Number(f.month.slice(-2))+' 月',shown=rows.filter(r=>!f.day||r.date===f.day);
   return `<div class="c-split tv-calendar">
@@ -13080,7 +13701,10 @@ register('series',(()=>{
      ${act('today','今天','','','btn compact')}
     </div>
     <div class="tv-month">${[...'一二三四五六日'].map(d=>'<span>'+d+'</span>').join('')}${cells.join('')}</div>
-    <div class="tv-sub">按手动录入的时间标记，紫色表示待更新。选择日期查看或添加安排。</div>
+    <div class="tv-sub">按本机时间显示，紫色表示待更新。选择日期查看或添加安排。</div>
+    <div class="tv-rules"><div class="l-head"><h3>每周排期 · ${rules.length}</h3>${act('weekly','每周更新','','plus')}</div>
+     ${rules.map(r=>ruleRow(r,map.get(r.show))).join('')||'<p class="tv-sub">选择每周更新的星期和时间，正片、加更或花絮可分别安排。日历会自动填入。</p>'}
+    </div>
     </section>
     <section class="card pad"><div class="l-head"><h2>${f.day?f.day.slice(5)+' 上线':'全月安排'} · ${shown.length}</h2><div class="l-inline">${f.day?act('month','查看全月','','','link'):''}${act('new-air','添加','','plus')}</div></div>
      ${shown.map(r=>airRow(r,map.get(r.show))).join('')||empty('暂无匹配的安排','可添加上线时间，或尝试其他日期和筛选条件。','','calendar')}
@@ -13089,7 +13713,7 @@ register('series',(()=>{
  }
  function results(){
   const route=routeC(),q=f.search.trim().toLowerCase(),all=catalog(),map=new Map(all.map(s=>[s.id,s])),matches=(s,note='')=>
-   (!f.state||s.status===f.state)&&(!f.type||s.type===f.type)&&(!f.show||s.id===f.show)&&[s.title,s.type,s.platform,s.note,...s.tags,s.comment,note].join(' ').toLowerCase().includes(q);
+   (!f.kind||s.kind===f.kind)&&(!f.state||s.status===f.state)&&(!f.type||s.type===f.type)&&(!f.show||s.id===f.show)&&[s.title,s.kind,s.type,s.platform,s.note,...s.tags,s.comment,note].join(' ').toLowerCase().includes(q);
   const sort=(a,b)=>{
    switch(f.order){
     case '时间从晚':return airCmp(b,a);
@@ -13103,30 +13727,36 @@ register('series',(()=>{
     default:return b.updated.localeCompare(a.updated)
    }
   };
-  if(route==='calendar')return calendar(C().releases.filter(r=>r.date.startsWith(f.month)&&matches(map.get(r.show),r.note)&&(!f.air||f.air===(hasAired(r)?'已上线':'待更新'))).sort(sort),map);
+  const matchPart=r=>(!f.part||f.part===(r.extra?'衍生节目':'正片'))&&matches(map.get(r.show),[r.note,r.extra].join(' '));
+  if(route==='calendar'){
+   const releases=C().releases.filter(matchPart),first=f.month+'-01',last=f.month+'-'+daysIn(f.month);
+   const rows=releases.flatMap(r=>plan(r,map.get(r.show)).between(first,last))
+    .filter(r=>!f.air||f.air===(hasAired(r)?'已上线':'待更新')).sort(sort);
+   return calendar(rows,map,releases.filter(r=>r.weekdays))
+  }
   if(route==='logs'){
    if(f.from&&f.to&&f.from>f.to)return cEmpty('日期范围有误','开始日期不能晚于结束日期。');
-   const list=C().logs.filter(l=>matches(map.get(l.show),l.note)&&(!f.from||l.date>=f.from)&&(!f.to||l.date<=f.to)).sort(sort);
+   const list=C().logs.filter(l=>matchPart(l)&&(!f.from||l.date>=f.from)&&(!f.to||l.date<=f.to)).sort(sort);
    return `<section class="card pad"><div class="l-head"><h2>观看记录 · ${list.length}</h2>${cn('watching','继续观看'+icon('right'))}</div>
-    <p class="tv-sub">以最近一天最后添加的记录为当前进度。补记更早的日期会保留现有进度。</p>
-    ${list.map(l=>`<div class="c-row tv-line"><button class="c-main" data-c="tv-log" ${attr(l.id)}><b>${esc(map.get(l.show).title)}</b><small>${l.date} · ${l.episode?'看到第 '+l.episode+' 集':'重置为想看'}${l.note?' · '+esc(l.note):''}</small></button>${act('show','剧集详情',l.show,'','link')}${tools('log',l.id)}</div>`).join('')||empty('暂无观看记录','记下你看到的集数，或调整查询范围。',primary(route),'history')}
+    <p class="tv-sub">正片以最近一天最后添加的正片记录为准。衍生节目单独记录，不会改变正片进度。</p>
+    ${list.map(l=>`<div class="c-row tv-line"><button class="c-main" data-c="tv-log" ${attr(l.id)}><b>${esc(map.get(l.show).title)}</b><small>${l.date} · ${esc(logText(l))}${l.note?' · '+esc(l.note):''}</small></button>${act('show','剧集详情',l.show,'','link')}${tools('log',l.id)}</div>`).join('')||empty('暂无观看记录','记下你看到的集数，或调整查询范围。',primary(route),'history')}
    </section>`
   }
   const ratings=route==='ratings',list=all.filter(s=>matches(s)&&(!f.score||(f.score==='已评价'?s.review:f.score==='未评价'?!s.review:s.rating!==null))&&(!f.done||s.last.startsWith(today.slice(0,7)))).sort(sort);
-  return `<div class="l-head"><h2>${ratings?'评分短评':f.done?'本月看完':f.state||'全部剧集'} · ${list.length} 部</h2><div class="l-inline">${f.state||f.type||q||f.score?act('all','显示全部','','','link'):''}${ratings?addShow():cn('ratings','评分短评'+icon('right'))}</div></div>
+  return `<div class="l-head"><h2>${ratings?'评分短评':f.done?'本月看完':f.state||'全部剧集'} · ${list.length} 部</h2><div class="l-inline">${f.state||f.type||f.kind||q||f.score?act('all','显示全部','','','link'):''}${ratings?addShow():cn('ratings','评分短评'+icon('right'))}</div></div>
     ${list.length?`<div class="l-grid tv-grid">${list.map(s=>showRow(s,false,ratings)).join('')}</div>`:cEmpty('暂无匹配剧集','试试其他条件，或添加一部新剧。',addShow(),'lCards')}`
  }
  function render(route){
   nextRelease='';
-  if(route==='home'||route==='calendar'){
+  if(route!=='logs'){
    const now=wallTime();
-   for(const r of C().releases){
+   for(const r of nearby()){
     const at=whenAir(r);
     if(at>now&&(!nextRelease||at<nextRelease))nextRelease=at
    }
   }
   if(route==='home')return home();
-  if(!C().shows.length)return cEmpty('先添加一部剧','记录剧名和总集数后，就能同步追剧进度、评分和上线日历。',addShow(),'lCards');
+  if(!C().shows.length)return cEmpty('先添加一部剧','选好分类、填入名称即可。连载作品可暂时留空总集数。',addShow(),'lCards');
   return filters(route)+'<div id="tv-results" class="stack">'+results()+'</div>'
  }
  function repaint(){const box=$('#tv-results');if(box)box.innerHTML=results()}
@@ -13142,8 +13772,8 @@ register('series',(()=>{
   $('#tv-form').onsubmit=e=>{e.preventDefault();submit()}
  }
  const put=(list,row)=>{const index=list.findIndex(t=>t.id===row.id);if(index<0)list.unshift(row);else list[index]=row};
- function log(b,show,episode,date=today,note='',id=uid()){
-  put(b.logs,{id,show,episode,date,note,updated:stampC()});
+ function log(b,show,episode,date=today,note='',id=uid(),extra=''){
+  put(b.logs,{id,show,episode,date,note,updated:stampC(),...(extra?{extra}:{})});
   find('shows',show,b).updated=stampC()
  }
  function setReview(b,show,rating,comment,date=today){
@@ -13153,29 +13783,35 @@ register('series',(()=>{
  }
  const score=()=>val('rating')===''?null:Number(val('rating'));
  function editShow(id){
-  const old=id?showOf(id):null,s=old||{title:'',total:12,episode:routeC()==='watching'?1:0,type:'',platform:'',tags:[],status:routeC()==='watching'?'在看':'想看'};
+  const old=id?showOf(id):null,s=old||{title:'',kind:f.kind||kinds[0],total:f.kind==='电影'?1:null,episode:routeC()==='watching'?1:0,type:'',platform:'',tags:[],status:routeC()==='watching'?(f.kind==='电影'?'已看完':'在看'):'想看'};
   editor(old?'编辑剧集':'添加剧集',
-   field('title','剧名',s.title,'text','maxlength="120" placeholder="输入剧名或番名"',true)+rateField(s)+
-   field('type','类型',s.type,'text','maxlength="40" list="tv-types" placeholder="如悬疑、动画"',true)+
-   `<datalist id="tv-types">${[...new Set(['剧情','动画','悬疑','科幻','纪录片','喜剧','都市','治愈',...C().shows.map(t=>t.type)])].map(t=>'<option value="'+esc(t)+'"></option>').join('')}</datalist>`+
+   field('title','作品名称',s.title,'text','maxlength="120" placeholder="输入剧名、片名或节目名"',true)+drop('kind','分类',kinds,s.kind)+
+   field('type','题材',s.type,'text','maxlength="40" list="tv-types" placeholder="如悬疑、科幻"')+
+   `<datalist id="tv-types">${[...new Set(['剧情','悬疑','科幻','喜剧','都市','治愈',...C().shows.map(t=>t.type).filter(Boolean)])].map(t=>'<option value="'+esc(t)+'"></option>').join('')}</datalist>`+
    field('platform','观看平台',s.platform,'text','maxlength="80" placeholder="如哔哩哔哩"')+
-   field('total','总集数',s.total,'number','min="1" max="99999" step="1"',true)+
-   field('episode','当前进度（已看集数）',s.episode,'number','min="0" max="99999" step="1"',true)+
-   drop('status','观看状态',states,s.status)+field('tags','标签',s.tags.join(' '),'text','maxlength="250" placeholder="空格或逗号分隔"')+
-   '<div class="tv-sub wide">0 集对应想看，看满总集数对应已看完。调整进度会新增一条今天的观看记录。</div>'+
+   field('total','正片总集数',s.total??'','number','min="1" max="99999" step="1" placeholder="连载可留空"')+
+   field('episode','已看正片集数',s.episode,'number','min="0" max="99999" step="1"',true)+
+   drop('status','观看状态',states,s.status)+rateField(s)+
+   '<div class="tv-sub wide">0 集为想看。连载可暂不填总集数，完结后再补，或选择「已看完」将当前进度设为总集数。衍生节目另记。</div>'+
+   '<label class="tv-ask wide"><input id="tv-schedule" type="checkbox"><span>保存后设置上线日历<small>可选每周更新或单次上线</small></span></label>'+
+   field('tags','标签',s.tags.join(' '),'text','maxlength="250" placeholder="空格或逗号分隔"',false,true)+
    area('comment','短评',s.comment,false)+area('note','备注',s.note,false),()=>{
-    const title=val('title'),type=val('type'),platform=val('platform'),total=+val('total'),episode=+val('episode'),tags=tagsC(val('tags')),note=val('note'),rating=score(),comment=val('comment');
-    if(!title)return fail('title','请填写剧名。');if(!type)return fail('type','请填写类型。');
+    const title=val('title'),kind=val('kind'),type=val('type'),platform=val('platform'),total=val('total')?+val('total'):null,episode=+val('episode'),tags=tagsC(val('tags')),note=val('note'),rating=score(),comment=val('comment');
+    if(!title)return fail('title','请填写作品名称。');
     if(tags.some(t=>t.length>50))return fail('tags','每个标签最多 50 字。');
-    if(!intC(total,1,99999)||!intC(episode,0,total))return fail('episode','已看集数不能超出总集数。');
+    if(total!==null&&!intC(total,1,99999)||!intC(episode,0,total??99999))return fail('episode','已看集数不能超出总集数。');
     if(val('status')!==states[episode===0?0:episode===total?2:1])return fail('status','请核对状态和集数。在看须至少看过一集且尚未看完。');
     if(!ratingOK(rating))return fail('rating','评分须在 0 至 10 分之间，最多一位小数。');
-    if(old&&[...C().logs,...C().releases].some(l=>l.show===id&&l.episode>total))return fail('total','已有记录超出新总集数，请先调整观看记录或上线安排。');
+    if(old&&total&&[...C().logs,...C().releases].some(l=>l.show===id&&!l.extra&&l.episode>total))return fail('total','已有记录超出新总集数，请先调整观看记录或上线安排。');
     const show=id||uid(),b=cloneC();
-    put(b.shows,{id:show,title,type,platform,total,tags,note,updated:stampC()});
-    if(episode!==s.episode)log(b,show,episode);
+    put(b.shows,{id:show,title,kind,type,platform,total,tags,note,updated:stampC()});
+    if(episode!==(old?.episode||0))log(b,show,episode);
     if(reviewed({rating,comment})&&(rating!==s.rating||comment!==s.comment))setReview(b,show,rating,comment);
-    const done=()=>saveC((old?'已更新':'已添加')+'《'+title+'》',b);
+    const arrange=$('#tv-schedule',modal).checked;
+    const done=()=>{
+     const saved=saveC((old?'已更新':'已添加')+'《'+title+'》',b);
+     if(saved&&arrange)editItem('air','',show,kind!=='电影')
+    };
     if(s.review&&!reviewed({rating,comment})){
      b.reviews=b.reviews.filter(r=>r.show!==show);
      return ask('删除评分短评？','保存这些修改后，《'+title+'》的评价也会删除。','确认保存并删除',done)
@@ -13184,62 +13820,134 @@ register('series',(()=>{
    })
  }
  function adjustStatus(key){
-  const status=$('#tv-status'),ep=$('#tv-episode'),total=+val('total');
-  if(!status||!total)return;
+  const status=$('#tv-status'),ep=$('#tv-episode'),field=$('#tv-total');
+  if(!status||!field)return;
+  if(key==='kind'&&val('kind')==='电影'&&!field.value&&+ep.value<=1)field.value=1;
+  const total=+field.value;
   if(key==='status'){
    if(status.value===states[0])ep.value=0;
-   if(status.value===states[1]&&(!+ep.value||+ep.value>=total))ep.value=1;
-   if(status.value===states[2])ep.value=total
-  }else status.value=states[!+ep.value?0:+ep.value>=total?2:1]
+   if(status.value===states[1]){
+    if(total===1){status.value=+ep.value?states[2]:states[0];return fail('status','单集作品可选想看或已看完。连载作品可先留空总集数。')}
+    if(!+ep.value||total&&+ep.value>=total)ep.value=1
+   }
+   if(status.value===states[2]){
+    if(!total)field.value=+ep.value||1;
+    ep.value=field.value
+   }
+  }else status.value=states[!+ep.value?0:total&&+ep.value>=total?2:1]
  }
 
  const groups={log:'logs',air:'releases',rate:'reviews',show:'shows'},names={log:'观看记录',air:'上线安排',rate:'评分短评',show:'剧集'};
- function editItem(kind,id,showId){
+ const weeklyFields=(row,date,enabled)=>`<div id="tv-weekbox" class="wide tv-weekbox" ${enabled?'':'hidden'}>
+  <fieldset class="tv-week"><legend>每周更新日 · 可多选</legend>
+   ${week.map(day=>`<label><input type="checkbox" name="tv-weekday" aria-label="周${dayLabels[day]}" value="${day}" ${(row?.weekdays||[weekday(date)]).includes(day)?'checked':''}><span>${dayLabels[day]}</span></label>`).join('')}
+  </fieldset>
+  ${field('until','截止日期（含当天，可留空）',row?.until||'','date','min="'+date+'" max="9999-12-31"')}
+  <div class="tv-sub">从起始日（含当天）起，每个选中日依次更新一集。正片到达总集数即停止，衍生节目可独立设置截止日期。</div>
+  <div class="tv-preview" id="tv-preview" aria-live="polite"></div>
+ </div>`;
+ const weekValues=()=>$$('.tv-week input:checked',modal).map(el=>+el.value);
+ const extraName=()=>val('part')==='衍生节目'?val('extra'):'';
+ function schedulePreview(){
+  const box=$('#tv-preview',modal);if(!box||val('repeat')!=='每周')return;
+  const s=showOf(val('target')),date=val('date'),weekdays=weekValues(),episode=+val('episode'),extra=val('part')==='衍生节目',until=val('until');
+  if(!s||!validDate(date)||!weekdays.length||!intC(episode,1,maxEpisode(s,extra))||until&&(!validDate(until)||until<date)){
+   box.textContent='请检查起始集数、日期和更新日。';return
+  }
+  const p=plan({date,weekdays,episode,extra,until},s);
+  box.textContent=p.size?'预览　'+[0,1,2].map(p.at).filter(Boolean).map(r=>r.date.slice(5)+' 第'+r.episode+'集').join('　'):'这段日期内没有所选的更新日。'
+ }
+ function editItem(kind,id,showId,weekly=false,seed=null){
   if(!C().shows.length)return editShow();
   const row=id&&find(groups[kind],id),s=showOf(row?.show||showId||f.show)||catalog()[0],rate=kind==='rate',air=kind==='air',review=s.review;
-  const dropShow=drop('target','剧名',C().shows.map(t=>[t.id,t.title+' · '+(t.platform||t.type)+' · '+t.total+' 集']),s.id,true);
+  const dropShow=drop('target','作品',catalog().map(t=>[t.id,[t.title,t.kind,t.platform].filter(Boolean).join(' · ')]),s.id,true);
   const date=row?.date||(air?f.day||(f.month===today.slice(0,7)?today:f.month+'-01'):rate?review?.date:today);
-  editor((row||rate&&review?'编辑':'新增')+names[kind],dropShow+dateField(rate?'评价日期':air?'上线日期':'观看日期',date,!air)+
-   (rate?rateField(s)+area('comment','短评',s.comment)+'<div class="tv-sub wide">每部剧保留一条评价，选择剧名后可修改原评分和短评。</div>':
+  const repeat=!!row?.weekdays||weekly,extra=row?.extra||seed?.extra||'',part=extra||!row&&!seed&&f.part==='衍生节目'?'衍生节目':'正片';
+  const first=part==='正片'?Math.min(maxEpisode(s),s.episode+1):1,max=maxEpisode(s,part==='衍生节目');
+  editor((row||rate&&review?'编辑':'新增')+(row?.weekdays?'每周排期':names[kind]),dropShow+
+   (rate?dateField('评价日期',date)+rateField(s)+area('comment','短评',s.comment)+'<div class="tv-sub wide">每部剧保留一条评价，选择剧名后可修改原评分和短评。</div>':
+   drop('part','内容',['正片','衍生节目'],part,!air)+
+   (air?drop('repeat','更新频率',['单次','每周'],repeat?'每周':'单次'):'')+
+   `<div class="wide" id="tv-extra-box" ${part==='正片'?'hidden':''}>
+    ${field('extra','衍生节目名称',extra,'text','maxlength="60" list="tv-extras" placeholder="如加更版、幕后花絮"',true)}
+    <datalist id="tv-extras"></datalist><div class="tv-sub">独立编号，不计入正片观看进度。</div></div>`+
+   dateField(air?(repeat?'起始日期':'上线日期'):'观看日期',date,!air)+
    (air?field('time','上线时间',row?.time||'20:00','time','',true):'')+
-   field('episode',air?'上线集数':'看到第几集',row?.episode??Math.min(s.total,s.episode+1),'number','min="'+(row&&!air?0:1)+'" step="1" max="'+s.total+'"',true)+
+   field('episode',air?(repeat?'首个更新集数':'上线集数'):'看到第几集',row?.episode??seed?.episode??first,'number','min="'+(row&&!air&&part==='正片'?0:1)+'" step="1" max="'+max+'"',true)+
    (air?drop('priority','优先级',levels,row?.priority||'普通'):'')+
-   '<div class="tv-sub wide" id="tv-current">'+showHint(s)+'</div>'+
+   '<div class="tv-sub wide" id="tv-current"></div>'+
+   (air?weeklyFields(row,date,repeat):'')+
+   (row?.weekdays?'<div class="tv-sub wide">修改后，整条每周排期将重新计算。已保存的观看记录不变。</div>':'')+
    area('note',air?'备注':'观看感受',row?.note)),()=>{
     const show=val('target'),selected=showOf(show),date=val('date'),b=cloneC(),updated=stampC();
-    if(!selected)return fail('target','请选择剧集。');
+    if(!selected)return fail('target','请选择作品。');
     if(!validDate(date)||!air&&date>today)return fail('date','请输入有效日期。');
     if(rate){
      const rating=score(),comment=val('comment');
      if(!ratingOK(rating)||!reviewed({rating,comment}))return fail('rating','请填写评分或短评，评分可保留一位小数。');
      setReview(b,show,rating,comment,date)
     }else{
-     const note=val('note'),episode=+val('episode');
-     if(!intC(episode,row&&!air?0:1,selected.total))return fail('episode','请核对集数，总计 '+selected.total+' 集。');
+     const note=val('note'),episode=+val('episode'),extra=extraName(),weekly=air&&val('repeat')==='每周';
+     if(val('part')==='衍生节目'&&!extra)return fail('extra','请填写衍生节目名称。');
+     if(!intC(episode,row&&!air&&!extra?0:1,maxEpisode(selected,extra)))return fail('episode','请核对集数。');
      if(row&&row.show!==show)find('shows',row.show,b).updated=updated;
      if(air){
-      const time=val('time'),priority=val('priority');
-      if(b.releases.some(r=>r.id!==id&&r.show===show&&r.episode===episode&&r.date===date&&r.time===time))return fail('time','这条上线安排已存在。');
-      put(b.releases,{id:id||uid(),show,date,time,episode,priority,note,updated});
+      const time=val('time'),priority=val('priority'),weekdays=weekValues(),until=val('until');
+      if(weekly&&!weekdays.length)return fail('repeat','请至少选择一个更新日。');
+      if(weekly&&until&&(!validDate(until)||until<date))return fail('until','截止日期不能早于起始日期。');
+      const r={id:id||uid(),show,date,time,episode,priority,note,updated,...(extra?{extra}:{}),...(weekly?{weekdays,until}:{})};
+      const p=plan(r,selected);
+      if(!p.size)return fail('date','所选日期内没有安排，请检查更新日。');
+      const first=p.at(0).date,last=p.at(p.size-1).date;
+      const conflict=b.releases.some(old=>{
+       if(old.id===id||old.show!==show||old.time!==time||(old.extra||'')!==extra)return false;
+       const q=plan(old,selected),from=first>old.date?first:old.date;
+       // 两条以周为周期的规则，若存在重复，一定能在交集的首周找到。
+       const end=dayNumber(last)-dayNumber(from)>6?addDays(from,6):last;
+       const previous=q.between(from,end);
+       return p.between(from,end).some(x=>previous.some(y=>x.date===y.date&&(weekly||old.weekdays||x.episode===y.episode)))
+      });
+      if(conflict)return fail('time','该节目在同一时刻已有上线安排，请调整时间或编辑已有排期。');
+      put(b.releases,r);
       find('shows',show,b).updated=updated;
-      f.month=date.slice(0,7);if(f.day)f.day=date
-     }else log(b,show,episode,date,note,id||uid())
+      if(routeC()==='calendar'){f.month=first.slice(0,7);if(f.day)f.day=first}
+     }else log(b,show,episode,date,note,id||uid(),extra)
     }
     if(f.show&&show!==f.show)f.show='';
-    saveC('已保存《'+selected.title+'》的'+names[kind],b)
-   })
+    if(f.part&&f.part!==val('part'))f.part='';
+    saveC('已保存《'+selected.title+'》的'+(air&&val('repeat')==='每周'?'每周排期':names[kind]),b)
+   });
+  if(!rate){
+   if(row?.weekdays)$('#tv-weekbox').dataset.custom='1';
+   $('#tv-form').dataset.canReset=row&&!air?'1':'';
+   refreshItem('init')
+  }
  }
- function showHint(s){return '当前进度　'+episodeText(s)+' · '+s.status}
- function changeTarget(){
-  const s=showOf(val('target'));
-  if(!s)return;
+ function refreshItem(key){
+  const s=showOf(val('target'));if(!s)return;
   if($('#tv-rating',modal)){
    $('#tv-date').value=s.review?.date||today;
    $('#tv-rating').value=s.rating??'';
-   $('#tv-comment').value=s.comment
-  }else{
-   $('#tv-current').textContent=showHint(s);
-   $('#tv-episode').max=s.total;$('#tv-episode').value=Math.min(s.episode+1,s.total)
+   $('#tv-comment').value=s.comment;return
+  }
+  const extra=val('part')==='衍生节目',max=maxEpisode(s,extra),weekly=val('repeat')==='每周';
+  const ep=$('#tv-episode'),part=$('#tv-extra'),box=$('#tv-weekbox');
+  $('#tv-extra-box').hidden=part.disabled=!extra;
+  if(key==='target')part.value='';
+  $('#tv-extras').innerHTML=[...new Set([...C().releases,...C().logs].filter(r=>r.show===s.id&&r.extra).map(r=>r.extra))].map(name=>' <option value="'+esc(name)+'"></option>').join('');
+  const last=extra&&C().logs.filter(l=>l.show===s.id&&l.extra===extraName()).sort(byDate)[0];
+  $('#tv-current').textContent='正片　'+episodeText(s)+' · '+s.status+(last?'　该衍生节目已看至第 '+last.episode+' 集':'');
+  ep.max=max;ep.min=!extra&&$('#tv-form').dataset.canReset?0:1;
+  if(key==='target'||key==='part'||key==='extra'&&last)ep.value=Math.min(max,(extra?last?.episode||0:s.episode)+1);
+  if(box){
+   const date=val('date');
+   box.hidden=$('#tv-until').disabled=!weekly;$('#tv-until').min=date;
+   if(key==='date'&&validDate(date)&&!box.dataset.custom)$$('.tv-week input').forEach(el=>el.checked=+el.value===weekday(date));
+   if(key==='repeat'){
+    $('#tv-date').closest('label').firstElementChild.firstChild.textContent=weekly?'起始日期':'上线日期';
+    ep.closest('label').firstElementChild.firstChild.textContent=weekly?'首个更新集数':'上线集数'
+   }
+   schedulePreview()
   }
  }
  function remove(kind,id){
@@ -13247,8 +13955,9 @@ register('series',(()=>{
   const s=showOf(kind==='show'?id:row.show);
   let desc='将删除《'+s.title+'》的'+names[kind]+'。';
   if(kind==='show')desc='将删除《'+s.title+'》及其全部观看记录、评分短评和上线安排。';
-  if(kind==='log')desc+='进度会根据保留的最近一条记录重新计算。';
-  ask('删除'+names[kind]+'？',desc,'确认删除',()=>{
+  if(kind==='air'&&row.weekdays)desc='将移除《'+s.title+'》'+partText(row)+'的整条每周排期（'+weekText(row)+'），包括所有关联的日历安排。已保存的观看记录不变。';
+  if(kind==='log'&&!row.extra)desc+='进度会根据保留的最近一条记录重新计算。';
+  ask(row.weekdays?'删除整条每周排期？':'删除'+names[kind]+'？',desc,'确认删除',()=>{
    const b=cloneC();
    b[group]=b[group].filter(t=>t.id!==id);
    if(kind==='show'){
@@ -13264,28 +13973,32 @@ register('series',(()=>{
   const releases=C().releases.filter(r=>r.show===id).sort(airCmp),logs=C().logs.filter(l=>l.show===id).sort(byDate);
   openModal(s.title,`<div class="stack"><div class="tv-about">${poster(s)}<div class="tv-meta">
    <div class="l-head"><b>${s.status}</b><strong class="tv-score">★ ${ratingText(s)}</strong></div>
-   <div class="tv-sub">${esc(s.type)} · ${esc(s.platform||'平台未填')}</div>
+   <div class="tv-sub">${esc(displayShow(s))}</div>
    <div class="tv-track">${meter(s)}<span>${episodeText(s)}</span></div></div></div>
    ${ct(s.tags)}
    ${s.note?'<div class="tv-note">备注　'+esc(s.note)+'</div>':''}
    <div class="l-head"><h3>评分短评</h3><span class="l-inline">${act('new-rate',s.review?'编辑':'添加',id)}${s.review?ci('tv-del-rate','删除评分短评','trash',s.review.id):''}</span></div>
    ${s.review?`<div class="tv-note">${s.review.date}　${esc(s.comment||ratingText(s))}</div>`:'<span class="tv-sub">尚无评价</span>'}
-   <div><div class="l-head"><h3>观看记录 · ${logs.length}</h3><div class="l-inline">${s.episode<s.total?next(s):''}${act('new-log','记录',id,'plus')}</div></div>
-   ${logs.slice(0,3).map(l=>`<div class="c-row"><button class="c-main" data-c="tv-log" ${attr(l.id)}>${l.date}　${l.episode?'看到第 '+l.episode+' 集':'重置为想看'}</button>${tools('log',l.id)}</div>`).join('')}
+   <div><div class="l-head"><h3>观看记录 · ${logs.length}</h3><div class="l-inline">${s.episode<maxEpisode(s)?next(s):''}${act('new-log','记录',id,'plus')}</div></div>
+   ${logs.slice(0,3).map(l=>`<div class="c-row"><button class="c-main" data-c="tv-log" ${attr(l.id)}>${l.date}　${esc(logText(l))}</button>${tools('log',l.id)}</div>`).join('')}
    ${logs.length>3?act('more-logs','全部观看记录',id,'right','link'):''}</div>
    <div><div class="l-head"><h3>上线安排 · ${releases.length}</h3>${act('new-air','添加',id,'plus')}</div>
-   ${releases.map(r=>airRow(r,s)).join('')}</div>
+   ${releases.map(r=>r.weekdays?ruleRow(r,s):airRow(r,s)).join('')}</div>
    <div class="tv-sub">最后修改　${clock(s.updated)}</div>
    <div class="l-head">${act('transfer','加入书影音',id,'lBookmark')}<div class="l-inline">${act('edit-show','编辑剧集',id,'edit')}${ci('tv-del-show','删除剧集','trash',id)}</div></div>
   </div>`,'entry')
  }
- function itemDetails(kind,id){
-  const r=find(groups[kind],id),s=showOf(r.show),air=kind==='air';
-  openModal(names[kind],`<div class="stack"><div class="l-head">${titleBtn(s)}${tools(kind,id)}</div>
-    <div class="tv-note">${r.date} ${air?r.time+' · '+r.priority+' · '+(hasAired(r)?'已上线':'待更新'):''}　${!r.episode?'重置为想看':(air?'上线':'看到')+'第 '+r.episode+' 集'}</div>
+ function itemDetails(kind,id,date){
+  const row=find(groups[kind],id);if(!row)return;
+  const s=showOf(row.show),air=kind==='air',r=row.weekdays&&date?plan(row,s).between(date,date)[0]:row;
+  if(!r)return;
+  const seen=air&&C().logs.some(l=>l.show===s.id&&l.extra===r.extra&&l.episode===r.episode);
+  openModal(names[kind],`<div class="stack"><div class="l-head">${titleBtn(s)}${r.weekdays?'':tools(kind,id)}</div>
+    <div class="tv-note">${r.date} ${air?r.time+' · '+r.priority+' · '+(hasAired(r)?'已上线':'待更新'):''}　${esc(air?airText(r):logText(r))}</div>
+    ${r.weekdays?`<div class="tv-sub">${weekText(r)} · 从 ${row.date} 起${row.until?'，至 '+row.until:''}，首更第 ${row.episode} 集</div><div class="l-inline">${act('edit-air','编辑每周排期',id,'edit')}${act('del-air','删除整条排期',id,'trash')}</div>`:''}
     <div class="l-text">${esc(r.note||(air?'没有备注':'没有填写观看感受'))}</div>
     <div class="tv-sub">最后修改　${clock(r.updated)}</div>
-    ${act('show','查看剧集',s.id,'right')}</div>`)
+    <div class="l-head">${act('show','查看剧集',s.id,'right')}${air&&hasAired(r)?seen?'<span class="badge">已记录观看</span>':cb('tv-seen','记录观看','history',attr(id)+' data-date="'+r.date+'"','btn primary'):''}</div></div>`)
  }
  function click(btn){
   const {c,id}=btn.dataset;
@@ -13296,19 +14009,25 @@ register('series',(()=>{
   if(action.startsWith('new-'))return editItem(action.slice(4),'',id);
   switch(action){
    case 'inc':{
-    const s=showOf(id);if(!s||s.episode>=s.total)return;
+    const s=showOf(id);if(!s||s.episode>=maxEpisode(s))return;
     const b=cloneC();log(b,id,s.episode+1);
     return saveC('《'+s.title+'》'+(s.episode+1===s.total?'已看完':'已看到第 '+(s.episode+1)+' 集'),b)
    }
    case 'show':return details(id);
-   case 'air':case 'log':return itemDetails(action,id);
+   case 'air':case 'log':return itemDetails(action,id,btn.dataset.date);
+   case 'weekly':return editItem('air','','',true);
+   case 'seen':{
+    const row=find('releases',id),date=btn.dataset.date;
+    if(row)return editItem('log','',row.show,false,plan(row,showOf(row.show)).between(date,date)[0]);
+    return
+   }
    case 'add':return editShow();
    case 'transfer':{
     const s=showOf(id);
-    return transferC('media',{title:s.title,type:'剧集',source:s.platform,progress:s.episode===s.total?100:Math.min(99,Math.max(s.episode?1:0,Math.round(100*fr(s)))),rating:s.rating??'',comment:s.comment,tags:s.tags.slice(),finished:s.status==='已看完'?s.last:''})
+    return transferC('media',{title:s.title,type:s.kind==='电影'?'电影':'剧集',source:s.platform,progress:s.episode===s.total?100:Math.min(99,Math.max(s.episode?1:0,Math.round(100*fr(s)))),rating:s.rating??'',comment:s.comment,tags:s.tags.slice(),finished:s.status==='已看完'?s.last:''})
    }
    case 'latest':{
-    const r=C().releases.filter(hasAired).sort(airCmp).pop();goC('calendar');if(r){f.month=r.date.slice(0,7);f.day=r.date}break
+    const r=nearby().filter(hasAired).sort(airCmp).pop();goC('calendar');if(r){f.month=r.date.slice(0,7);f.day=r.date}break
    }
    case 'more-logs':goC('logs');f.show=id;break;
    case 'reset':reset();break;
@@ -13328,10 +14047,13 @@ register('series',(()=>{
  }
  function input(t){
   if(t.id==='tv-f-search'){f.search=t.value;repaint()}
-  if(t.id==='tv-episode'||t.id==='tv-total')adjustStatus(t.id.slice(3))
+  if(t.id==='tv-episode'||t.id==='tv-total'){adjustStatus(t.id.slice(3));schedulePreview()}
  }
  function change(t){
-  if(t.id==='tv-target')return changeTarget();
+  if(['tv-target','tv-part','tv-repeat','tv-date','tv-extra'].includes(t.id)&&$('#tv-target',modal))return refreshItem(t.id.slice(3));
+  if(t.id==='tv-until')return schedulePreview();
+  if(t.matches('.tv-week input')){$('#tv-weekbox').dataset.custom='1';return schedulePreview()}
+  if(t.id==='tv-kind')return adjustStatus('kind');
   if(t.id==='tv-status')return adjustStatus('status');
   if(t.id.startsWith('tv-f-')){
    const name=t.id.slice(5);
@@ -15854,7 +16576,8 @@ register('weekly',(()=>{
     <div class="toolbar"><button class="btn settings" data-c="settings" aria-label="数据设置" title="数据设置">${icon('settings')}<span>数据设置</span></button>${apiC().primary?.(screen)||''}</div>`;
   warnC(problem);
   const body=apiC().render(screen);
-  view.innerHTML=(mod==='relation'?privacyLine():'' )+body+(home?historyC():'')
+  const syncHint=mod==='subscriptions'&&db.active==='mine'?OneDesk.scopeHint(mod):'';
+  view.innerHTML=(mod==='relation'?privacyLine():'' )+syncHint+body+(home?historyC():'')
  }
  document.addEventListener('click',e=>{
   if(page!=='creator')return;
@@ -15864,7 +16587,10 @@ register('weekly',(()=>{
    case 'nav':if(to==='new'){drawer(false);return apiC().start({})}return goC(to);
    case 'peers':
     drawer(false);
-    return openModal(peersLabel(),activeSection.modules.map(key=>`<button class="setting-row" data-module="${key}"><span class="iconbox">${icon(config[key][1])}</span><span class="fill">${config[key][0]}<small>${config[key][3]}</small></span>${icon(key===mod?'check':'right')}</button>`).join(''));
+    return openModal(peersLabel(),activeSection.modules.map(key=>{
+     const [label,mark,,desc]=config[key]||lifePeers[key];
+     return `<button class="setting-row" data-module="${key}"><span class="iconbox">${icon(mark)}</span><span class="fill">${label}<small>${desc}</small></span>${icon(key===mod?'check':'right')}</button>`
+    }).join(''));
    case 'settings':return settingsC();
    case 'switch':return spacesC();
    case 'use':return useC(value);
@@ -16061,7 +16787,7 @@ const pinApp=(()=>{
   destination=page!=='hub'&&sections.has(path)?path:'';
   device=os;
   openModal('添加到桌面',`<div class="pin-content">
-    <div class="pin-brand"><div class="pin-icon">${logo}</div><div><b id="pin-name"></b><small>${web?'网页版 · '+esc(root.host):'本地文件 · 个人工作台'}</small></div></div>
+    <div class="pin-brand"><div class="pin-icon">${logo}</div><div><b id="pin-name"></b><small>${workbenchVersion} · ${web?'网页版 · '+esc(root.host):'本地文件 · 个人工作台'}</small></div></div>
     <div id="pin-switch" role="group" aria-label="选择设备">${option('pc','电脑','','pin-tab')}${option('android','Android','','pin-tab')}${option('ios','iPhone / iPad','','pin-tab')}</div>
     <div id="pin-install" aria-live="polite"></div><div id="pin-offline" hidden aria-live="polite"></div><div id="pin-panel"></div></div>`,'pin-dialog');
   redraw()
@@ -16651,6 +17377,8 @@ const ODMerge=(id,base,local,remote)=>{
   const checked=b=>ODData.validate(id,JSON.parse(JSON.stringify(b)));
   if(same(local,remote))return checked(local);
   if(!base||!local||!remote)return null;
+  // 升级前保存的共同版本也要补齐缺省字段，避免把结构升级误判为双端编辑。
+  if(id==='series')base=checked(base);
   if(same(local,base))return checked(remote);
   if(same(remote,base))return checked(local);
   const merged={};
@@ -17006,7 +17734,7 @@ const OneDesk=(()=>{
   }
   html+=`<div class="od-group"><h3>个人数据迁移</h3>${hint('从旧版导出一次，在安装版导入。仅包含已有记录的个人空间，不含示例。')}<div class="od-pair">${btn('export','导出整站备份') }${btn('import','导入整站备份',false,busy?'disabled':'')}</div>${P?btn('bring','从此浏览器带入原本机记录',false,busy?'disabled':''):''}</div>`;
   if(P)html+=hint('个人空间在保存、打开、回到前台和恢复联网时同步。暂停或断开不会删除已经上传的文件。');
-  panel('OneDrive 同步',html,'home');update()
+  panel('OneDrive 同步',html+hint('个人工作台 · '+workbenchVersion),'home');update()
  }
  const permissionText=app=>app?'微软仅授权访问工作台的应用专用文件夹。与手动创建的「个人工作台」目录分开存放。':'微软会请求个人 OneDrive 文件读写权限。工作台仅处理根目录「个人工作台」中的同步文件。';
  function authPage(){
@@ -17040,6 +17768,14 @@ const OneDesk=(()=>{
  }
  function choose(){return $$('input[name="od-pick"]:checked',modal).map(n=>n.value)}
  const scope=()=>readJSON(meta('scope'))||mods.map(m=>m.id);
+ // 不扩大已有的云同步授权范围。旧设备由用户按需加入新工具。
+ function scopeHint(id){
+  if(!P)return '';
+  return `<div class="od-scope-notice" data-od-scope="${id}" ${scope().includes(id)?'hidden':''}><span>本设备尚未同步订阅记录。需要跨设备使用时，请先在两端更新工作台，再分别勾选「订阅记录」。</span><button type="button" class="link" data-od="scope">选择同步范围</button></div>`
+ }
+ function refreshScopeHint(){
+  for(const el of $$('[data-od-scope]'))el.hidden=scope().includes(el.dataset.odScope)
+ }
  function preview(items){
   check(isObj(items)&&Object.keys(items).length,'没有可导入的个人记录。');
   inputData={};
@@ -17131,7 +17867,7 @@ const OneDesk=(()=>{
   if(a==='scope'){scopePage();return}
   if(a==='setScope'){
    const keys=choose();check(keys.length,'请至少选择一个工作台，或返回并暂停同步。');
-   put(meta('scope'),JSON.stringify(keys));conflicts=[];home();later(200);notify('已更新同步范围');return
+   put(meta('scope'),JSON.stringify(keys));refreshScopeHint();conflicts=[];home();later(200);notify('已更新同步范围');return
   }
   if(a==='login'){authPage();return}
   if(a==='remember'){
@@ -17234,7 +17970,8 @@ const OneDesk=(()=>{
    ODGraph.logout();syncError='';update();if(isDialog()&&mode==='home')home()
   }else if(e.key===S.activeKey&&!S.same()){
    ODGraph.logout();update();notify('工作区已切换，请刷新页面。',true)
-  }else if(P&&e.key===meta('pause')){paused=get(meta('pause'))==='1';update()}
+  }else if(P&&e.key===meta('scope')){refreshScopeHint();update()}
+  else if(P&&e.key===meta('pause')){paused=get(meta('pause'))==='1';update()}
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)later(450)});
  async function initOD(){
@@ -17265,7 +18002,7 @@ const OneDesk=(()=>{
    }
   }
  }
- return {init:initOD,head,settings}
+ return {init:initOD,head,settings,scopeHint}
 })();
 
 
