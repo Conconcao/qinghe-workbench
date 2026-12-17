@@ -1,4 +1,4 @@
-# GitHub Pages 只需发布根目录下的工作台静态文件。
+# 发布工作台静态文件和独立的 push-check/ 兼容性检测页。
 exclude:
   - README.md
   - CHANGELOG.md

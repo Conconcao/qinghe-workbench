@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f8f3">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; worker-src 'self'; child-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>通知兼容性检测 · 青禾个人工作台</title>
+<link rel="icon" href="../icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8f3;color:#183d33;font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:670px;margin:auto;padding:28px 18px 46px}
+header,header a,.heading,.actions,.row{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{margin-bottom:23px}
+header a{text-decoration:none;color:#155541;font-weight:700;font-size:17px}
+header img{width:34px;height:34px;border-radius:10px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,5vw,29px);line-height:1.35}
+h2{font-size:17px}
+p{font-size:14px;color:#4e665e;margin:9px 0}
+small{color:#586d65;font-size:13px}
+.box{background:white;border:1px solid #e0e6df;border-radius:18px;margin-top:14px;padding:19px 21px}
+.hero{background:#e8f2ea;border-color:#d9e8dc}
+.hero p{margin-bottom:0}
+.hero .heading{justify-content:space-between;align-items:flex-start}
+.bell{width:43px;flex:none;stroke:#22634e;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#statusTitle{display:block;margin-top:9px;font-size:16px}
+#statusDetail{margin-top:2px}
+.row{padding:10px 0;border-top:1px solid #d1e2d6;line-height:1.45}
+.row b{font-size:13px;text-align:right;font-weight:600;max-width:58%}
+#checks{margin-top:14px}
+#checks .row:last-child{padding-bottom:0}
+.num{display:grid;place-items:center;flex:none;width:28px;height:28px;color:#1c634d;background:#e8f3ec;border-radius:9px;font-weight:bold;font-size:14px}
+button,textarea{font:inherit}
+button{background:#195e49;color:white;font-weight:600;border:1px solid transparent;border-radius:12px;padding:10px 15px;min-height:45px;cursor:pointer;width:100%}
+button:hover{background:#104d3b}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #d69327;outline-offset:2px}
+button:disabled{cursor:default;background:#edf1ed;color:#596e65;border-color:#e7ebe6}
+.alt{background:white;color:#185e49;border-color:#b9d2c7}
+.alt:hover,.alt[aria-pressed=true]{background:#e7f4ed;border-color:#287e62}
+.actions{margin-top:10px}
+.actions button{padding:8px 5px}
+.note{padding:10px 12px;background:#f5f7f3;border-radius:10px;font-size:13px;margin:10px 0 0}
+.note:empty{display:none}
+[data-state=warn]{color:#945315}
+.note[data-state=warn]{background:#fff5e4}
+[data-state=ok]{color:#136144}
+textarea{display:block;width:100%;padding:12px;border:1px solid #d9e4db;color:#2a493e;border-radius:10px;background:#f9faf8;line-height:1.6;font-size:14px;resize:vertical;margin:12px 0;min-height:235px;overflow-wrap:anywhere}
+footer{margin:16px 2px;color:#546a60;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:410px){main{padding:18px 12px 36px}header{margin-bottom:14px}.box{padding:16px}.bell{width:35px}header a{font-size:16px}}
+</style>
+<script defer src="./check.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../"><img src="../icon-192.png" alt="">青禾个人工作台</a><small>设备检测</small></header>
+<section class="box hero">
+ <div class="heading"><h1>通知兼容性检测</h1><svg aria-hidden="true" class="bell" viewBox="0 0 32 32"><path d="M8 14a8 8 0 1 1 16 0c0 6 3 6 3 9H5c0-3 3-3 3-9ZM16 3v3m-3 21a4 4 0 0 0 6 0M3 13a13 13 0 0 1 3-7m20 0a13 13 0 0 1 3 7"/></svg></div>
+ <div role="status"><strong id="statusTitle">正在检查当前浏览器…</strong><p id="statusDetail">请用平时打开工作台的浏览器访问，避免在微信等应用内检测。</p></div>
+ <div id="checks">
+  <div class="row"><span>安全连接</span><b id="secure">待检查</b></div>
+  <div class="row"><span>后台组件</span><b id="worker">待检查</b></div>
+  <div class="row"><span>通知权限</span><b id="permission">待检查</b></div>
+  <div class="row"><span>推送接口</span><b id="push">待检查</b></div>
+ </div>
+</section>
+<p>页面不读取个人记录或 OneDrive，检测结果仅在本页显示。本次不测试关掉工作台后的远程送达。</p>
+<noscript><p class="note">浏览器未启用 JavaScript，无法执行检测。</p></noscript>
+<section class="box">
+ <div class="heading"><span class="num">1</span><h2>手机能显示通知吗？</h2></div>
+ <p>点下方按钮，按提示允许通知，再下拉查看系统通知栏。授权适用于 <strong id="host">当前站点</strong> 下的同源页面，可在浏览器的网站设置中撤销。</p>
+ <button type="button" id="localTest" disabled>发送本机测试通知</button>
+ <p role="status" class="note" id="localResult"></p>
+ <div class="actions" id="confirm" hidden>
+  <button type="button" class="alt" id="seen" aria-pressed="false">看到了</button>
+  <button type="button" class="alt" id="missed" aria-pressed="false">没看到</button>
+ </div>
+</section>
+<section class="box">
+ <div class="heading"><span class="num">2</span><h2>能连接推送服务吗？</h2></div>
+ <p>允许通知后可测试。点击后会联系浏览器的推送服务，临时注册并立即尝试取消。订阅地址和密钥不会写进报告。请留在本页等候清理结果。</p>
+ <button type="button" id="channelTest" disabled>测试推送注册</button>
+ <p role="status" class="note" id="channelResult"></p>
+ <button type="button" class="alt" id="cleanup" hidden>重试清理临时订阅</button>
+</section>
+<section class="box">
+ <div class="heading"><span class="num">3</span><h2>查看结果</h2></div>
+ <p id="instructions">可以只把以下文字发回对话。无需提供截图、登录信息或设备编号。</p>
+ <textarea id="report" readonly aria-label="检测结果" rows="10"></textarea>
+ <button type="button" class="alt" id="copyReport">复制检测结果</button>
+ <p role="status" id="copied" class="note"></p>
+</section>
+<footer>如需复测，可在更改权限或切换网络后重新打开此页。系统的省电设置、后台限制以及推送服务的可用性仍会影响送达。</footer>
+</main>
+</body>
+</html>
