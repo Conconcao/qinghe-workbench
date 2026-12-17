@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://conconcao.github.io/qinghe-workbench/#life"><img src="docs/images/desktop.png" width="76%" alt="电脑端生活效率首页，可记账、打卡、安排日程和管理订阅"></a>
-  <a href="https://conconcao.github.io/qinghe-workbench/#life/ledger"><img src="docs/images/mobile.png" width="20%" alt="手机端个人记账示例，展示当月收支、预算和支出结构"></a>
+  <a href="https://conconcao.github.io/qinghe-workbench/#life/ledger"><img src="docs/images/mobile.png" width="20%" alt="手机端个人记账示例，展示今日收支、结余、笔数和账单明细"></a>
 </p>
 
 ## 第一次用

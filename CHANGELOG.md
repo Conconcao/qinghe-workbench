@@ -2,6 +2,13 @@
 
 [打开工作台](https://conconcao.github.io/qinghe-workbench/) · [下载已发布版本](https://github.com/Conconcao/qinghe-workbench/releases) · [更新前备份](docs/guide.md#备份与恢复)
 
+## v1.3.0 · 2026-12-17
+
+- [个人记账首页](https://conconcao.github.io/qinghe-workbench/#life/ledger)聚焦今日账单。查看当天收入、支出、结余、笔数、支出构成和最大单笔支出，按收支类型或分类筛选。
+- 新增[月度账单](https://conconcao.github.io/qinghe-workbench/#life/ledger/monthly)，放在「月度预算」前。可以逐月查看全部流水、收支趋势、与上月的比较和预算使用情况。打开明细、预算和分类统计时保留所选月份。
+
+原网址、账本数据格式和同步范围保持不变。保存编辑后，在电脑和手机上分别联网刷新原页面即可更新。无需重新安装或清空数据。
+
 ## v1.2.0 · 2026-12-16
 
 打开[分类首页](https://conconcao.github.io/qinghe-workbench/)，搜索功能名或查看「今日关注」。电脑可按 `Ctrl + K`，Mac 用 `⌘ + K`。点星标可在这台设备上固定 5 个入口。

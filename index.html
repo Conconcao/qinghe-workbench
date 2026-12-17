@@ -3766,6 +3766,86 @@ button.ldg-trend:hover{background:#f3f8f4}
  .ldg-trend .ldg-name{font-size:11px}
  .ldg-actions .segment button{padding:0 5px}
 }
+/* 个人记账 · 日账与月账 */
+.hub #view.life-hub .module-links.ledger-links{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hub .life-hub .ledger-links button:nth-child(5) .iconbox{color:#875fa0;background:#f0ebf8}
+.hub .life-hub .ledger-links button:nth-child(4) .iconbox{color:#537997;background:#e9f2fa}
+.hub .life-hub .ledger-links button:nth-child(3) .iconbox{color:#ad6d46;background:#fcf0e8}
+@media(min-width:1261px) and (max-width:1550px){
+ .hub #view.life-hub .module-links.ledger-links button{gap:4px;padding:9px 1px}
+ .hub #view.life-hub .module-links.ledger-links .iconbox{width:28px;height:28px}
+ .hub #view.life-hub .module-links.ledger-links b{font-size:13px}
+}
+@media(max-width:370px){
+ .hub #view.life-hub .module-links.ledger-links b{font-size:11px}
+}
+.day-summary{grid-template-columns:minmax(0,1.56fr) minmax(320px,1fr);align-items:start}
+.day-kpis .day-unit{font-weight:500;font-size:15px}
+.day-kpis .kpi-foot .link{font-size:inherit;min-height:21px}
+.day-ledger .panel-head{margin-bottom:9px}
+.day-ledger .segment{gap:3px;padding:3px}
+.day-ledger .segment button{min-width:56px;height:30px;font-size:13px}
+.day-chip{margin:8px 0}
+.day-chip button{min-height:32px;gap:6px}
+.day-chip .icon{width:14px}
+.today-bill{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;border-bottom:1px solid #edf0ed;padding:15px 0;text-align:left}
+.today-bill:hover,.day-mix .ringlist button:hover{background:#f7faf6}
+.today-bill>.icon,.day-peak>.icon{width:16px;color:#96a49f}
+.day-copy{display:grid;gap:3px;min-width:0}
+.day-copy strong{font-size:15px;font-weight:550;color:var(--ink)}
+.day-copy small{font-size:13px;color:var(--quiet)}
+.today-bill .money{min-width:0;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;max-width:16ch;text-align:right}
+.today-bill .money.in{color:var(--pos)}
+.day-links{padding-top:13px}
+.day-links .link:last-child:not(:first-child){color:var(--quiet)}
+.day-ledger.card{padding-bottom:13px}
+.day-mix .ring-wrap{display:flex;flex-direction:column;gap:18px;height:auto;max-width:none;margin-top:12px}
+.day-mix .donut{width:51%;max-width:181px}
+.day-mix .ringlist{width:100%;gap:0}
+.day-mix .ringlist button{grid-template-columns:auto 1fr auto 50px;min-height:37px;gap:9px;font-size:14px}
+.day-mix .ringlist button[aria-pressed=true]{background:var(--pale);border-radius:8px}
+.day-mix .ringlist small{color:var(--quiet);text-align:right;font-variant-numeric:tabular-nums}
+.day-mix .ringlist b{min-width:0;font-variant-numeric:tabular-nums}
+.day-peak{margin-top:14px;padding:14px 0 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;color:var(--quiet);font-size:13px}
+.day-peak b{margin-left:auto;color:var(--ink);font-weight:550}
+.day-peak span{flex:none}
+.day-peak .icon{flex:none}
+#ledger-list{scroll-margin-top:18px}
+#ledger-list.recent .pagination{padding-bottom:12px}
+#ledger-list.recent h2 small{margin-left:7px;font-weight:400}
+.month-graphs .panel-head{flex-wrap:wrap}
+.month-graphs .panel-head .row{flex-wrap:wrap}
+@media(max-width:1100px){
+ .day-summary{grid-template-columns:minmax(0,1.3fr) minmax(295px,1fr)}
+ .today-bill{gap:9px}
+ .day-mix .ringlist button{font-size:13px;gap:6px}
+}
+@media(max-width:790px){
+ .day-summary{grid-template-columns:minmax(0,1fr)}
+ .day-mix .ring-wrap{display:grid;grid-template-columns:minmax(112px,35%) minmax(0,1fr)}
+ .day-mix .donut{width:100%;justify-self:center}
+ .day-mix .ringlist{width:auto}
+ .today-bill .money{max-width:36vw;font-size:16px}
+ .day-copy strong{font-size:14px}
+ .day-copy small{font-size:12px}
+ .day-ledger .segment button{min-width:49px;min-height:32px}
+}
+@media(max-width:525px){
+ .day-mix .ring-wrap{display:flex;gap:12px}
+ .day-mix .donut{width:48%}
+ .day-mix .ringlist{width:100%}
+ .today-bill{grid-template-columns:auto minmax(0,1fr) auto;padding:13px 0}
+ .today-bill>.icon{display:none}
+ .today-bill .iconbox{width:34px;height:34px}
+ .day-peak{flex-wrap:wrap}
+ .day-kpis .day-unit{font-size:12px}
+ .day-ledger .segment button{min-width:44px;font-size:12px}
+}
+@media(max-width:380px){
+ .day-ledger .segment button{min-width:41px}
+ .day-ledger .panel-head{gap:5px}
+ .day-mix .ringlist button{gap:5px;font-size:12px;grid-template-columns:auto 1fr auto 42px}
+}
 </style>
 </head>
 <body>
@@ -3935,10 +4015,10 @@ function example(){
  record(4,'餐饮',147.5,1,'水果与零食','日常');
  record(3,'餐饮',128,0,'晚餐','日常');
  record(3,'餐饮',26,0,'拿铁咖啡','下午茶');
- record(2,'娱乐',95,0,'电影票','周末');
- insert(at(2),'in','奖金',520,'银行卡','项目奖金','工作');
- record(1,'购物',135,1,'日用百货','日常');
- const ride=record(1,'交通',12,1,'地铁通勤','通勤');
+ record(0,'娱乐',95,0,'电影票','周末');
+ insert(at(0),'in','奖金',520,'银行卡','项目奖金','工作');
+ record(0,'购物',135,1,'日用百货','日常');
+ const ride=record(0,'交通',12,1,'地铁通勤','通勤');
  const lunch=record(0,'餐饮',38.5,0,'工作午餐','工作');
  b.budgets[m]={餐饮:200000,购物:150000,交通:120000,娱乐:80000,居家:100000,医疗:50000,学习:30000,其他:20000};
  b.templates=[lunch,ride,salary].map(({date,...t})=>({...t,id:uid(),name:t.note}));
@@ -4141,7 +4221,7 @@ function journalArt(){
 
 
 // 工作台目录。模块归属只在这里登记，空数组就是预留的分类。
-const workbenchVersion='v1.2.0';
+const workbenchVersion='v1.3.0';
 const workspaceSections=[
  {id:'life',title:'生活效率',icon:'house',modules:['ledger','habits','agenda','subscriptions']},
  {id:'study',title:'学习成长',icon:'openBook',modules:['reading','knowledge']},
@@ -4160,7 +4240,7 @@ Object.assign(paths,{
 });
 let activeSection=workspaceSections[0];
 function ledgerCard(){
- const links=[['details','收支明细','list','查找和编辑账单'],['budget','月度预算','target','管理分类预算'],['stats','分类统计','pie','查看支出占比'],['calendar','账单日历','calendar','按日期查账']];
+ const links=[['details','收支明细','list','查找和编辑账单'],['monthly','月度账单','book','查看每月收支'],['budget','月度预算','target','管理分类预算'],['stats','分类统计','pie','查看支出占比'],['calendar','账单日历','calendar','按日期查账']];
  return `<article class="card hub-module" aria-labelledby="ledgerTitle">
  <div class="module-cover">
   <div class="module-copy">
@@ -4174,7 +4254,7 @@ function ledgerCard(){
   </div>
   <div class="cover-art" aria-hidden="true">${journalArt()}</div>
  </div>
- <div class="module-links" role="group" aria-label="个人记账快捷入口">
+ <div class="module-links ledger-links" role="group" aria-label="个人记账快捷入口">
  ${links.map(([id,title,symbol,caption])=>`<button data-quick="${id}"><span class="iconbox">${icon(symbol)}</span><span><b>${title}</b><small>${caption}</small></span></button>`).join('')}
  </div></article>`
 }
@@ -4667,7 +4747,8 @@ function showWorkspaceRoute(){
  }
  document.body.classList.remove('habits');
  if(activeSection.modules.includes(moduleKey)&&moduleKey==='ledger'){
-  go(menu.some(([p])=>p===subpage&&p!=='entry')?subpage:'home');
+  const period=location.hash.split('/')[3];
+  go(menu.some(([p])=>p===subpage&&p!=='entry')?subpage:'home',subpage==='monthly'&&validMonth(period)?period:dateStr().slice(0,7));
   if(subpage==='entry')entryForm()
  }else{
   page='hub';render();window.scrollTo(0,0)
@@ -4680,15 +4761,15 @@ function navigateWorkspace(path){
 addEventListener('hashchange',showWorkspaceRoute);
 function updateLedgerRoute(){
  if(!location.hash.includes('/ledger'))return;
- const path='#'+activeSection.id+'/ledger'+(page==='home'?'':'/'+page);
+ const path='#'+activeSection.id+'/ledger'+(page==='home'?'':'/'+page)+(page==='monthly'&&month!==nowMonth?'/'+month:'');
  if(location.hash!==path)history.replaceState(null,'',path)
 }
 
 
 // 界面与页面导航
-const menu=[['home','首页','home'],['entry','记一笔','square'],['details','收支明细','list'],['budget','月度预算','wallet'],['stats','分类统计','pie'],['calendar','账单日历','calendar']];
+const menu=[['home','首页','home'],['entry','记一笔','square'],['details','收支明细','list'],['monthly','月度账单','book'],['budget','月度预算','wallet'],['stats','分类统计','pie'],['calendar','账单日历','calendar']];
 const view=$('#view'),modal=$('#modal'),notice=$('#notice');
-let page='home',month=nowMonth,day=today,trend='12',hiddenMoney=false,noticeTimer,confirmAction=null;
+let page='home',month=nowMonth,day=today,trend='month',hiddenMoney=false,noticeTimer,confirmAction=null;
 let filters,selection,pageNum;
 function resetFilters(category=''){filters={q:'',type:'',account:'',category,sort:'new'};selection=new Set();pageNum=1}
 resetFilters();
@@ -4731,7 +4812,7 @@ function drawTop(){
  const h=new Date().getHours(),hello=h<5?'夜深了':h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
  lastHour=h;
  const streakDays=streak();
- const descriptions={details:'查看、筛选和管理每一笔收支',budget:'按分类分配预算，关注每月花销',stats:'看看这个月的钱花在了哪里',calendar:'选择日期，查看每日收支和结余'};
+ const descriptions={details:'查看、筛选和管理每一笔收支',monthly:'按月查看账单、收支趋势和预算使用情况',budget:'按分类分配预算，关注每月花销',stats:'看看这个月的钱花在了哪里',calendar:'选择日期，查看每日收支和结余'};
  $('#sidebar').innerHTML=`<div class="brand ledger-logo">${logo}个人记账<button class="iconbtn mobile" style="margin-left:auto;color:white" data-act="drawer-close" aria-label="关闭菜单">${icon('close')}</button></div>
  <button class="hub-back" data-hub>${icon('back')}返回工作台</button>
  <nav aria-label="个人记账导航">${menu.map(([key,title,i])=>`<button data-page="${key}" ${key===page?'class="current" aria-current="page"':''}>${icon(i)}${title}</button>`).join('')}</nav>
@@ -4740,13 +4821,16 @@ function drawTop(){
  $('#header').innerHTML=`<div class="mobile mobilebar"><button class="iconbtn" aria-label="打开导航" data-act="drawer">${icon('menu')}</button><button class="mobile-hub-back" data-hub aria-label="返回工作台">${icon('back')}工作台</button><button data-act="books" class="switch">${bookName()}${icon('chev')}</button></div>
  <div class="headcopy">${page==='home'?`<h1 class="greeting">${hello}，欢迎回来${h<5||h>=18?moon:sun}</h1>
  <div class="subtitle"><span>${today.slice(0,4)}年${+today.slice(5,7)}月${+today.slice(8)}日&ensp;星期${'日一二三四五六'[new Date(today+'T12:00:00').getDay()]}</span><span class="sep"></span><span class="streak" title="从今天或昨天起，连续有账单的天数">${flame}连续记账 <b>${streakDays}</b> 天</span></div>`:
- `<div class="ldg-head"><h1>${menu.find(t=>t[0]===page)[1]}</h1>${!hiddenMoney?`<button data-act="mask" class="iconbtn" title="隐藏金额" aria-label="隐藏金额">${icon('eye')}</button>`:''}</div><div class="subtitle">${descriptions[page]}</div>`}</div>
+ `<div class="ldg-head"><h1>${menu.find(t=>t[0]===page)[1]}</h1>${!hiddenMoney&&page!=='monthly'?`<button data-act="mask" class="iconbtn" title="隐藏金额" aria-label="隐藏金额">${icon('eye')}</button>`:''}</div><div class="subtitle">${descriptions[page]}</div>`}</div>
  <div class="toolbar"><button data-act="settings" aria-label="数据设置" title="数据设置" class="btn settings">${icon('settings')}<span>数据设置</span></button>${addButton()}</div>`;
  warning()
 }
+function ledgerEntryDate(){
+ return page==='monthly'&&month!==nowMonth?month+'-01':dateStr()
+}
 function go(next,m=nowMonth,category='',drill={}){
  drawer(false);
- if(next==='entry'){entryForm();return}
+ if(next==='entry'){entryForm({date:ledgerEntryDate()});return}
  closeModal();page=next;month=m;day=month===nowMonth?today:month+'-01';
  resetFilters(category);Object.assign(filters,drill);render();window.scrollTo(0,0)
 }
@@ -4757,7 +4841,7 @@ function render(){
  if(page==='habits'){habitApp.render();return}
  document.body.classList.toggle('hub',page==='hub');
  if(page==='hub'){drawHub();return}
- document.title='个人记账 · 生活效率 · 个人工作台';
+ document.title=(page==='home'?'今日账单':menu.find(t=>t[0]===page)[1])+' · 个人记账 · 生活效率 · 个人工作台';
  updateLedgerRoute();
 
  drawTop();
@@ -4765,8 +4849,8 @@ function render(){
   view.innerHTML=`<article class="card pad">${empty('金额已隐藏','显示金额后即可查看本页内容。','<button class="btn primary" data-act="mask">显示金额</button>','off')}</article>`;
   return
  }
- view.innerHTML=({home:homePage,details:detailsPage,budget:budgetPage,stats:statisticsPage,calendar:calendarPage})[page]();
- if(page==='home')drawTrend();
+ view.innerHTML=({home:homePage,details:detailsPage,monthly:monthlyPage,budget:budgetPage,stats:statisticsPage,calendar:calendarPage})[page]();
+ if(page==='monthly')drawTrend();
  if(page==='details')showResults();
  fitNumbers()
 }
@@ -4791,28 +4875,81 @@ function compare(a,b,expense=false,balance=false){
  const diff=a-b,good=expense?diff<0:diff>0;
  return `<div class="kpi-foot">较上月 <span class="${balance||!diff?'':good?'positive':'negative'}">${!diff?'持平':icon(diff>0?'up':'down')+pct(Math.abs(diff),Math.abs(b))}</span></div>`
 }
+// 两个账单页共用同一份流水。按账单上的本地日期取数，不按创建时间分组。
+function ledgerRows(rows,draw,emptyHTML){
+ const size=12,pages=Math.max(1,Math.ceil(rows.length/size));
+ pageNum=Math.min(pages,Math.max(1,pageNum));
+ if(!rows.length)return emptyHTML;
+ const list=draw(rows.slice((pageNum-1)*size,pageNum*size));
+ return list+(pages===1?'':`<div class="between pagination"><button data-act="ledger-turn" data-step="-1" class="btn compact" ${pageNum===1?'disabled':''}>上一页</button><span class="dim small">${pageNum} / ${pages} 页</span><button data-act="ledger-turn" data-step="1" class="btn compact" ${pageNum===pages?'disabled':''}>下一页</button></div>`)
+}
+function todayRow(t){
+ const tags=t.tags.map(x=>'#'+x).join(' ');
+ return `<button class="today-bill" data-act="view" data-id="${t.id}">
+  ${catIcon(t.category)}
+  <span class="day-copy"><strong class="clip memo" title="${esc(t.note||t.category)}">${esc(t.note||t.category)}</strong>
+   <small class="clip">${t.note?esc(t.category)+' · ':''}${esc(t.account)}${tags?' · '+esc(tags):''}</small></span>
+  <span class="money ${t.type}">${hiddenMoney?'••••••':signed(t)}</span>${icon('right')}</button>`
+}
+function todayFilter(type='',category=''){
+ filters.type=type;filters.category=category;pageNum=1;render();
+ if(category&&innerWidth<=790)$('#ledger-list').scrollIntoView({block:'start'})
+}
 function homePage(){
- const {spent:s,total,ratio,over}=budgetInfo(nowMonth),p=stats(entries(shiftMonth(nowMonth,-1))),last=recent(book().entries).slice(0,5);
+ const rows=entries(today).reverse(),s=stats(rows),countIn=rows.filter(t=>t.type==='in').length;
+ const peak=rows.reduce((best,t)=>t.type==='out'&&(!best||t.amount>best.amount)?t:best,null);
+ const selected=rows.filter(t=>(!filters.type||filters.type===t.type)&&(!filters.category||filters.category===t.category));
+ const cards=[['in','收入','#e4f4eb','#157856',countIn],['out','支出','#fcece5','#c66543',rows.length-countIn]];
+ const chips=[['','全部'],['in','收入'],['out','支出']];
+ return `<div class="grid four day-kpis">
+  <article class="card kpi balance ${money(s.net).length>11?'long':''}">${hills}<div class="kpi-head">今日结余<button data-act="mask" aria-label="${hiddenMoney?'显示':'隐藏'}金额" title="${hiddenMoney?'显示':'隐藏'}金额">${icon(hiddenMoney?'off':'eye')}</button></div>${amountHTML(s.net)}
+   <div class="kpi-foot">${hiddenMoney?'金额已隐藏':rows.length?('涉及 '+new Set(rows.map(t=>t.account)).size+' 个账户'):'今天还没有收支'}</div></article>
+  ${cards.map(([k,label,bg,fg,n])=>`<article class="card kpi"><div class="kpi-head"><span class="iconbox" style="background:${bg};color:${fg}">${icon(k)}</span>今日${label}</div>${amountHTML(s[k])}<div class="kpi-foot">共 ${n} 笔${label}</div></article>`).join('')}
+  <article class="card kpi"><div class="kpi-head"><span class="iconbox" style="color:#a77728;background:#fbf1db">${icon('list')}</span>今日笔数</div><strong class="amount">${rows.length}<span class="day-unit"> 笔</span></strong><div class="kpi-foot"><button class="link" data-page="monthly">月度账单 ${icon('arrow')}</button></div></article>
+ </div>
+ <div class="grid day-summary">
+  <article id="ledger-list" class="card pad day-ledger">
+   <div class="panel-head wrap"><h2>今日账单</h2>
+    ${rows.length?`<div class="segment" role="group" aria-label="今日收支筛选">${chips.map(([k,name])=>`<button data-act="day-filter" data-type="${k}" aria-pressed="${filters.type===k}" class="${filters.type===k?'active':''} ${k}">${name}</button>`).join('')}</div>`:''}</div>
+   ${filters.category?`<div class="day-chip"><button class="badge" data-act="day-filter" aria-label="取消分类筛选">${esc(filters.category)} · ${selected.length} 笔 ${icon('close')}</button></div>`:''}
+   ${ledgerRows(selected,list=>list.map(todayRow).join(''),rows.length?
+    empty('今天没有符合条件的账单','','<button class="link" data-act="day-filter">查看今日全部</button>','search'):
+    empty('今天还没有账单','记下第一笔收入或支出，今日统计会自动更新。',addButton('记第一笔'),'wallet'))}
+   <div class="between day-links"><button class="link" data-page="details">收支明细 ${icon('right')}</button>
+   ${hiddenMoney?'':`<button class="link" data-act="history">${icon('history')}操作记录</button>`}</div>
+  </article>
+  <article class="card pad day-mix">
+   <div class="panel-head"><h2>今日支出构成</h2>${s.rank.length?`<small>${s.rank.length} 个分类</small>`:''}</div>
+   ${hiddenMoney?empty('金额已隐藏','点击今日结余旁的眼睛显示金额。','','off'):peak?`${ring(s,false,true)}
+    <button class="day-peak" data-act="view" data-id="${peak.id}"><span>最大单笔支出</span><b class="clip">${esc(peak.category)} · ${money(peak.amount)}</b>${icon('right')}</button>`:
+    empty('今日暂无支出','记录消费后，就能查看每个分类的花费和占比。','','pie')}
+  </article>
+ </div>`
+}
+function monthlyPage(){
+ const {spent:s,total,ratio,over}=budgetInfo(month),p=stats(entries(shiftMonth(month,-1))),rows=recent(entries(month));
+ const labelMonth=month===nowMonth?'本月':(+month.slice(5))+'月';
  const cards=[['in','收入','#e4f4eb','#157856'],['out','支出','#fcece5','#c66543']];
- return `<div class="grid four">
- <article class="card kpi balance ${money(s.net).length>11?'long':''}">${hills}<div class="kpi-head">本月结余<button data-act="mask" aria-label="${hiddenMoney?'显示':'隐藏'}金额" title="${hiddenMoney?'显示':'隐藏'}金额">${icon(hiddenMoney?'off':'eye')}</button></div>${amountHTML(s.net)}${compare(s.net,p.net,false,true)}</article>
- ${cards.map(([k,label,bg,fg])=>`<article class="card kpi"><div class="kpi-head"><span class="iconbox" style="background:${bg};color:${fg}">${icon(k)}</span>本月${label}</div>${amountHTML(s[k])}${compare(s[k],p[k],k==='out')}</article>`).join('')}
+ return `${monthBar('<button class="link" data-page="home">'+icon('back')+' 今日账单</button>')}
+ <div class="grid four">
+ <article class="card kpi balance ${money(s.net).length>11?'long':''}">${hills}<div class="kpi-head">${labelMonth}结余<button data-act="mask" aria-label="${hiddenMoney?'显示':'隐藏'}金额" title="${hiddenMoney?'显示':'隐藏'}金额">${icon(hiddenMoney?'off':'eye')}</button></div>${amountHTML(s.net)}${compare(s.net,p.net,false,true)}</article>
+ ${cards.map(([k,label,bg,fg])=>`<article class="card kpi"><div class="kpi-head"><span class="iconbox" style="background:${bg};color:${fg}">${icon(k)}</span>${labelMonth}${label}</div>${amountHTML(s[k])}${compare(s[k],p[k],k==='out')}</article>`).join('')}
  <article class="card kpi"><div class="kpi-head"><span class="iconbox" style="color:#bc892f;background:#fbf1db">${icon('target')}</span>预算使用率<button data-page="budget" class="budget-link" aria-label="查看月度预算">${icon('right')}</button></div>
  ${total?`<strong class="amount ${ratio>1?'negative':''}">${(ratio*100).toFixed(1)}<span class="percent">%</span></strong><div class="kpi-foot"><div class="full">${progress(ratio,ratio>1?'#ce7051':'#dfb463')}</div></div>`:
- '<strong class="amount">—</strong><div class="kpi-foot"><button class="link" data-act="budget-edit">设置本月预算 →</button></div>'}</article></div>
- ${over.length||ratio>1?`<div class="warning between wrap" style="margin:0"><span>${ratio>1?'本月总预算已超支'+(hiddenMoney?'':money(s.out-total))+'。 ':''}${over.length?over.join('、')+'已超过分类预算。':''}</span><button class="link" data-page="budget">查看预算 ${icon('right')}</button></div>`:''}
- ${!entries(nowMonth).length?`<div class="card pad between wrap"><div><h3>这个月还没有账单</h3><p class="dim small" style="margin-top:5px">记下第一笔收入或支出，查看本月收支变化。</p></div>${addButton('记第一笔')}</div>`:''}
- <div class="grid graphs">
+ '<strong class="amount">—</strong><div class="kpi-foot"><button class="link" data-act="budget-edit">设置预算 →</button></div>'}</article></div>
+ ${over.length||ratio>1?`<div class="warning between wrap" style="margin:0"><span>${ratio>1?labelMonth+'总预算已超支'+(hiddenMoney?'':money(s.out-total))+'。 ':''}${over.length?over.join('、')+'已超过分类预算。':''}</span><button class="link" data-page="budget">查看预算 ${icon('right')}</button></div>`:''}
+  <div class="grid graphs month-graphs">
  <article class="card pad"><div class="panel-head"><div class="row"><h2>收支趋势</h2><div class="legend"><span><i class="dot" style="--c:#23725b"></i>收入</span><span><i class="dot" style="--c:#e1ab4d"></i>支出</span></div></div>
- ${selectBox('trend','趋势时间范围',[['7','近7天'],['30','近30天'],['6','近6个月'],['12','近12个月']],trend,'tiny')}</div>
+ ${selectBox('trend','趋势时间范围',[['month','月内每日'],['7','近7天'],['30','近30天'],['6','近6个月'],['12','近12个月']],trend,'tiny')}</div>
  <div class="chart" id="trendPlot"></div></article>
  <article class="card pad"><div class="panel-head"><h2>支出构成</h2><button class="link" data-page="stats">查看详情 ${icon('right')}</button></div>${ring(s,true)}</article>
  </div>
- <article class="card recent"><div class="panel-head"><div class="row"><h2>最近账单</h2><button class="dim" data-act="history">${icon('history')}操作记录</button></div><button class="link" data-act="all">查看全部 ${icon('right')}</button></div>
- ${last.length?table(last,false):empty('暂无账单','保存后的最近 5 笔账单会显示在这里。')}</article>`
+ <article class="card recent" id="ledger-list"><div class="panel-head wrap"><h2>${labelMonth}流水<small>${rows.length} 笔</small></h2>
+   <button class="link" data-act="all">查看收支明细 ${icon('right')}</button></div>
+  ${ledgerRows(rows,list=>table(list,false),empty('这个月还没有账单','可切换月份，或为这个月补记一笔。',addButton()))}</article>`
 }
-function ring(s,short=false){
- if(!s.out)return `<div class="ring-wrap">${empty('本月暂无支出','记录支出后，就能看到分类占比。','','pie')}</div>`;
+function ring(s,short=false,daily=false){
+ if(!s.out)return `<div class="ring-wrap">${empty('所选月份暂无支出','记录支出后，就能看到分类占比。','','pie')}</div>`;
  const list=s.rank.slice();
  if(short&&list.length>5)list.splice(4,list.length-4,['其余',sum(list.slice(4).map(r=>r[1]))]);
  let start=0;
@@ -4821,8 +4958,8 @@ function ring(s,short=false){
   const part=`<circle cx="100" cy="100" r="86" fill="none" stroke="${colors[i]}" stroke-width="26" pathLength="100" stroke-dasharray="${size-gap} ${100-size+gap}" stroke-dashoffset="${-start-gap/2}"/>`;
   start+=size;return part
  }).join('');
- return `<div class="ring-wrap"><div class="donut"><svg viewBox="0 0 200 200" aria-label="分类支出占比" role="img">${arcs}</svg><div><small>${short?'本月支出':'总支出'}</small><b>${hiddenMoney?'••••••':money(s.out)}</b></div></div>
- <div class="ringlist">${list.map(([cat,n],i)=>`<button data-act="category" data-cat="${cat}" title="${!i?'最大支出分类 · ':''}${cat} ${hiddenMoney?'':money(n)}"><i class="dot" style="--c:${colors[i]}"></i><span class="cattop">${cat}${!i?'<span aria-label="最大支出分类" title="最大支出分类">'+icon('star')+'</span>':''}</span><b>${pct(n,s.out)}</b></button>`).join('')}</div></div>`
+ return `<div class="ring-wrap"><div class="donut"><svg viewBox="0 0 200 200" aria-label="分类支出占比" role="img">${arcs}</svg><div><small>${daily?'今日支出':short?'整月支出':'总支出'}</small><b>${hiddenMoney?'••••••':money(s.out)}</b></div></div>
+ <div class="ringlist">${list.map(([cat,n],i)=>`<button data-act="category" data-cat="${cat}" ${daily?`aria-pressed="${filters.category===cat}"`:''} title="${!i?'最大支出分类 · ':''}${cat} ${hiddenMoney?'':money(n)}"><i class="dot" style="--c:${colors[i]}"></i><span class="cattop">${cat}${!i?'<span aria-label="最大支出分类" title="最大支出分类">'+icon('star')+'</span>':''}</span>${daily?`<b>${money(n)}</b><small>${pct(n,s.out)}</small>`:`<b>${pct(n,s.out)}</b>`}</button>`).join('')}</div></div>`
 }
 // 单调插值，控制点位于相邻数据范围内，金额不会被画到零线之下。
 function curve(pts){
@@ -4837,11 +4974,13 @@ function curve(pts){
 let points=[];
 function drawTrend(){
  const plot=$('#trendPlot');if(!plot)return;
- const count=+trend,monthly=[6,12].includes(count),w=plot.clientWidth,h=plot.clientHeight;
+ const inMonth=trend==='month',count=inMonth?daysIn(month):+trend,monthly=!inMonth&&[6,12].includes(count);
+ const end=month===nowMonth?today:month+'-'+pad(daysIn(month));
+ const w=plot.clientWidth,h=plot.clientHeight;
  if(!w)return;
  points=Array.from({length:count},(_,i)=>{
-  const key=monthly?shiftMonth(nowMonth,i-count+1):addDays(today,i-count+1);
-  return {date:key,label:monthly?Number(key.slice(5))+'月':key.slice(5).replace('-','/'),in:0,out:0}
+  const key=inMonth?month+'-'+pad(i+1):monthly?shiftMonth(month,i-count+1):addDays(end,i-count+1);
+  return {date:key,label:inMonth?(i+1)+'日':monthly?Number(key.slice(5))+'月':key.slice(5).replace('-','/'),in:0,out:0}
  });
  const map=new Map(points.map(p=>[p.date,p]));
  for(const t of book().entries){const p=map.get(t.date.slice(0,monthly?7:10));if(p)p[t.type]+=t.amount}
@@ -4856,7 +4995,7 @@ function drawTrend(){
  const series=['in','out'].map((k,i)=>{
   const c=i?'#dfa642':'#21735a',pts=points.map(p=>[p.x,y(p[k])]),path=curve(pts);
   return `<defs><linearGradient id="shade-${k}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity=".008"/></linearGradient></defs><path d="${path} L${r} ${b}H${l}Z" fill="url(#shade-${k})"/><path fill="none" stroke="${c}" stroke-width="2.7" d="${path}" stroke-linecap="round"/>
-  ${count!==30?pts.map(([x,v])=>`<circle cx="${x}" cy="${v}" r="3.4" stroke-width="2.1" fill="white" stroke="${c}"/>`).join(''):''}`
+  ${count<=12?pts.map(([x,v])=>`<circle cx="${x}" cy="${v}" r="3.4" stroke-width="2.1" fill="white" stroke="${c}"/>`).join(''):''}`
  });
  plot.innerHTML=`<svg role="img" aria-label="收支趋势，单位元" viewBox="0 0 ${w} ${h}">${lines.join('')}${labs.join('')}${series.join('')}<path id="cursor" stroke="#537767" stroke-dasharray="4 4" opacity=".45"/>${points.map((p,i)=>`<rect data-point="${i}" class="hit" x="${p.x-(i?dx/2:8)}" width="${i&&i<count-1?dx:dx/2+8}" y="0" height="${b+10}"></rect>`).join('')}</svg><div class="tooltip" hidden></div>`
 }
@@ -4932,7 +5071,7 @@ function filterChanged(id,v){
 }
 function switchMonth(m){
  if(!validMonth(m)&&!(page==='details'&&m==='')){notify('请选择有效月份',true);render();return}
- month=m;day=m===nowMonth?today:m+'-01';delete filters.until;delete filters.origin;selection.clear();pageNum=1;render()
+ month=m;day=m===nowMonth?today:m+'-01';delete filters.until;delete filters.origin;delete filters.monthly;selection.clear();pageNum=1;render()
 }
 // 分类预算独立保存，总预算包含所有分类的消费。
 function budgetPage(){
@@ -5008,6 +5147,7 @@ function ledgerPeriodBar(){
  return monthBar(`<div class="ldg-actions">${mode}<button class="btn compact" data-act="spent">查看支出明细${icon('right')}</button></div>`)
 }
 function ledgerBack(){
+ if(filters.monthly)return `<div class="ldg-drill ldg-notice"><span>${month} 整月</span><button class="link" data-page="monthly">${icon('back')}返回月度账单</button></div>`;
  if(!filters.origin)return '';
  return `<div class="ldg-drill ldg-notice"><span>${filters.until?'统计至 '+filters.until:month+' 整月'}${filters.until?'<button class="link" data-act="ldg-full">查看整月</button>':''}</span><button class="link" data-act="ldg-back">${icon('back')}返回分类统计</button></div>`
 }
@@ -5089,7 +5229,7 @@ function billView(id){
 function removeItem(id,tpl=false){
  const row=tpl?getTpl(id):getRow(id);if(!row)return;
  const title=tpl?'固定模板':'账单',list=tpl?'templates':'entries';
- ask('删除'+title+'？',`将删除${tpl?'模板「'+row.name+'」':row.date+' 的'+row.category+signed(row)}。此操作无法撤销。`,'确认删除',()=>{
+ ask('删除'+title+'？',`将删除${tpl?'模板「'+row.name+'」':row.date+' 的'+row.category+(hiddenMoney?'':signed(row))}。此操作无法撤销。`,'确认删除',()=>{
   if(commit('删除'+title+' · '+(tpl?row.name:row.category+' '+signed(row)),b=>{
    const ix=b[list].findIndex(t=>t.id===id);ensure(ix>=0,'记录不存在');b[list].splice(ix,1)
   })){
@@ -5179,6 +5319,8 @@ function saveEntry(again){
  closeModal();
  if(isTemplate){render();templateList();notify('固定模板已保存');return}
  if(page==='calendar'){day=date;month=date.slice(0,7)}
+ if(page==='home'&&date===today)resetFilters();
+ if(page==='monthly'&&!id){month=date.slice(0,7);pageNum=1}
  if(page==='details'&&!id&&month&&(month!==date.slice(0,7)||filters.until&&date>filters.until)){month=date.slice(0,7);resetFilters()}
  if(page==='details'&&!id){
   if(!filtered().some(t=>t.id===row.id))resetFilters();
@@ -5186,6 +5328,7 @@ function saveEntry(again){
  }
  render();
  let hint=id?'账单已更新':addTemplate?'账单和模板已保存':'账单已保存';
+ if(page==='home'&&date!==dateStr())hint+=' · '+date;
  if(type==='out'&&!hiddenMoney){
   const {spent,total,plan}=budgetInfo(date.slice(0,7));
   if(plan[category]&&spent.by[category]>plan[category])hint+=`，${category}已超支 ${money(spent.by[category]-plan[category])}`;
@@ -5283,18 +5426,27 @@ const actions={
  'csv':()=>csv(filtered().filter(t=>!selection.size||selection.has(t.id))),
  'confirm':()=>confirmAction?.(),'close':closeModal,
  'mask':()=>{hiddenMoney=!hiddenMoney;render()},
- 'history':historyView,'all':()=>go('details',''),
+ 'history':historyView,'all':()=>go('details',month,'',{monthly:true}),
+ 'day-filter':({type})=>todayFilter(type),
+ 'ledger-turn':({step})=>{
+  pageNum+=Number(step);render();$('#ledger-list')?.scrollIntoView({block:'start'})
+ },
  'ldg-period':({mode})=>{ledgerWholeMonth=mode==='1';render()},
  'ldg-rows':ledgerShowRows,
  'ldg-full':()=>{delete filters.until;pageNum=1;selection.clear();render()},
  'ldg-back':()=>go('stats',filters.origin),
- 'category':({cat})=>{if(cat==='其余'){go('stats');return}if(page==='stats'){ledgerShowRows({cat,until:ledgerCompareMonths()[0].until});return}go('details',page==='home'?nowMonth:month,cat)},
+ 'category':({cat})=>{
+  if(page==='home'){if(cat===filters.category)todayFilter();else todayFilter('out',cat);return}
+  if(cat==='其余'){ledgerWholeMonth=true;go('stats',month);return}
+  if(page==='stats'){ledgerShowRows({cat,until:ledgerCompareMonths()[0].until});return}
+  go('details',month,cat,page==='monthly'?{type:'out',monthly:true}:{})
+ },
  'spent':()=>ledgerShowRows({until:ledgerCompareMonths()[0].until}),
- 'add':({date})=>entryForm({date:date||today}),
+ 'add':({date})=>entryForm({date:date||ledgerEntryDate()}),
  'view':({id})=>billView(id),
  'edit':({id})=>entryForm({t:getRow(id),date:getRow(id).date,editing:true}),
  'delete':({id})=>removeItem(id),
- 'duplicate':({id})=>entryForm({t:getRow(id)}),
+ 'duplicate':({id})=>entryForm({t:getRow(id),date:ledgerEntryDate()}),
  'entry-type':({value})=>chooseType(value),
  'templates':()=>{rememberEntry();templateList()},'resume-entry':resumeEntry,
  'template-new':()=>entryForm({isTemplate:true}),
@@ -5325,7 +5477,11 @@ document.addEventListener('click',e=>{
   const route=activeSection.id+'/'+(button.dataset.module||button.dataset.unit||'ledger');
   navigateWorkspace(target==='home'?route:route+'/'+target);return
  }
- if(button.dataset.page){go(button.dataset.page);return}
+ if(button.dataset.page){
+  const dest=button.dataset.page;
+  if(page==='monthly'&&dest==='stats')ledgerWholeMonth=true;
+  go(dest,dest==='home'||!validMonth(month)?nowMonth:month);return
+ }
  actions[button.dataset.act]?.(button.dataset)
 });
 document.addEventListener('submit',e=>{
@@ -5369,7 +5525,7 @@ view.addEventListener('pointerleave',plotHover);
 let frame;
 addEventListener('resize',()=>{
  cancelAnimationFrame(frame);
- frame=requestAnimationFrame(()=>{if(innerWidth>940)drawer(false);if(page==='home')drawTrend();fitNumbers()})
+ frame=requestAnimationFrame(()=>{if(innerWidth>940)drawer(false);if(page==='monthly')drawTrend();fitNumbers()})
 });
 QHStore.listen(e=>{
  if(e.key!==key&&e.key!==null)return;
@@ -5390,9 +5546,16 @@ function updateDate(){
   }
   return
  }
- if(date!==today){today=date;nowMonth=today.slice(0,7);if(page==='home'){month=nowMonth;render()}}
+ if(date!==today){
+  const current=month===nowMonth;
+  today=date;nowMonth=today.slice(0,7);
+  if(page==='home'||page==='monthly'&&current){
+   month=nowMonth;day=today;resetFilters();render()
+  }
+ }
  else if(page==='home'&&lastHour!==new Date().getHours()&&!document.body.classList.contains('drawer'))drawTop()
 }
+modal.addEventListener('close',()=>{if(!modal.open&&['home','monthly'].includes(page)&&dateStr()!==today)updateDate()});
 setInterval(updateDate,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDate()});
 
@@ -18424,7 +18587,7 @@ const deskTools=(()=>{
  const bar=$('#work-tools'),storage=QHStore.activeKey.split('sync.')[0]+'ui.shortcuts.v1',limit=5;
  paths.deskStar='m12 2 3.15 6.45 7.1 1.02-5.12 5.02 1.2 7.08L12 18.23l-6.33 3.34 1.2-7.08-5.12-5.02 7.1-1.02Z';
  const menus={ledger:menu,habits:habitApp.menus,agenda:agendaApp.nav,...studyApp.menuLists};
- const aliases={ledger:'账本 账单 收支 存钱',habits:'签到 自律',agenda:'待办 任务 提醒 日历 安排',subscriptions:'会员 续费 余额',
+ const aliases={ledger:'账本 今日账单 今日收支 日账单 存钱',habits:'签到 自律',agenda:'待办 任务 提醒 日历 安排',subscriptions:'会员 续费 余额',
   reading:'书单 阅读 摘录',knowledge:'复习 背卡',series:'追番 片单 动漫 电影',travel:'行李 旅程 旅游',meeting:'开会 会议记录',
   weekly:'周报 周计划 周总结',journal:'手帐 日记',gifts:'礼物 生日',wechat:'微信',rednote:'小红书',media:'影音 片单'};
  const catalog=[];

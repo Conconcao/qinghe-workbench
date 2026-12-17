@@ -226,6 +226,30 @@ async function run() {
   await load(true);
   layout();
   check(persisted(), 'Ledger entry lost on reload');
+  const pages = all('#sidebar nav [data-page]').map(el => el.dataset.page);
+  check(pages.join(',').includes('details,monthly,budget'), 'Unexpected ledger menu order');
+  check(get('.day-kpis').textContent.includes('12.34'), 'Missing daily amount');
+  click('#header [data-act=add]');
+  get('#amount').value = '4.56';
+  get('#entryDate').value = '2024-02-29';
+  get('#note').value = 'leap-day-entry';
+  click('#entryForm [value=save]');
+  check(all('.today-bill').length === 1 && persisted(), 'Past bill in daily ledger');
+  click('[data-act=day-filter][data-type=in]');
+  check(!get('.today-bill') && get('.day-kpis').textContent.includes('12.34'), 'Daily filter changed totals');
+  click('.day-kpis [data-page=monthly]');
+  setField('#month', '2024-02');
+  layout();
+  const leapMonth = () => get('#month')?.value === '2024-02' &&
+    get('#ledger-list')?.innerText.includes('leap-day-entry') &&
+    !get('#ledger-list').innerText.includes('smoke-ledger-entry') &&
+    get('#view .grid.four').textContent.includes('4.56');
+  check(leapMonth() && get('#trendPlot svg'), 'Monthly ledger range or chart');
+  await load(true);
+  layout();
+  check(leapMonth(), 'Selected month lost on reload');
+  click('#view [data-page=home]');
+  check(persisted() && all('.today-bill').length === 1, 'Missing return to daily ledger');
   await subscriptionAndSeries();
   await shortcutsAndReviews();
   const worker = frame.contentWindow.navigator.serviceWorker;
