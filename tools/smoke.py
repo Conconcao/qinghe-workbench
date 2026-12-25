@@ -79,11 +79,13 @@ async function scan(size) {
   await load();
   const sections = all('[data-section]').map(el => el.dataset.section);
   const visited = new Set();
-  check(new Set(sections).size >= 7, 'Missing sections');
+  check(new Set(sections).size === 6 && !sections.includes('study'), 'Unexpected sections');
   for (const section of sections) {
     if (width < 941) click('#header [data-act=drawer]');
     await navigate('[data-section=' + section + ']', section);
     const modules = all('#view [data-module]').map(el => el.dataset.module);
+    check(!modules.includes('knowledge') && modules.includes('reading') === (section === 'growth'),
+          'Incorrect reading module location');
     for (const id of modules) {
       const path = section + '/' + id;
       await navigate('#view [data-module=' + id + ']', path);
@@ -97,7 +99,7 @@ async function scan(size) {
       visited.add(path);
     }
   }
-  check(visited.size >= 27, 'Missing modules');
+  check(visited.size === 26, 'Unexpected module count');
   return width + 'px ' + sections.length + ' sections, ' + visited.size + ' modules';
 }
 function setField(selector, value) {
@@ -171,7 +173,9 @@ async function subscriptionAndSeries() {
 async function shortcutsAndReviews() {
   await navigate('#header [data-hub]', 'fun');
   click('[data-desk=find]');
-  check(all('#desk-results [data-desk=open]').length >= 27, 'Missing quick switcher entries');
+  check(all('#desk-results [data-desk=open]').length >= 26, 'Missing quick switcher entries');
+  check(get('#desk-results [data-path="growth/reading"]') && !get('#desk-results [data-path^="study/"]'),
+        'Stale reading shortcut');
   setField('#desk-query', '分类统计');
   const stats = '[data-path="life/ledger/stats"]';
   click('[data-desk=pin]' + stats);
@@ -205,6 +209,34 @@ async function shortcutsAndReviews() {
   check(!get('#wk-src-titles').checked && !get('#wk-src-meeting').checked, 'Digest defaults');
   click('[data-c=wk-preview]');
   check(get('#wk-report')?.value.includes('事项完成'), 'Weekly digest');
+  click('dialog [data-act=close]');
+  layout();
+}
+async function growthAndMarkdown() {
+  const oldURL = new Promise(resolve => frame.contentWindow.addEventListener('hashchange', resolve, {once:true}));
+  frame.contentWindow.location.hash = 'study/reading/shelf';
+  await oldURL;
+  check(frame.contentWindow.location.hash === '#growth/reading/shelf', 'Old reading URL did not migrate');
+  await navigate('#header [data-hub]', 'growth');
+  await navigate('[data-module=garden]', 'growth/garden');
+  if (width < 941) click('#header [data-act=drawer]');
+  click('[data-c=nav][data-to=new]');
+  setField('#gd-title', 'Garden test');
+  setField('#gd-body', '## 标题\\n\\n==高亮== <span style="color:#357924">颜色</span> <img src=x>');
+  click('[data-md=chart]');
+  click('[data-md=bar]');
+  const source = get('#gd-body').value;
+  click('#gd-md-read');
+  const rendered = prefix => get(prefix+' h2')?.innerText === '标题' &&
+    get(prefix+' mark')?.innerText === '高亮' && get(prefix+' span[style]')?.innerText === '颜色' &&
+    get(prefix+' figure svg') && !get(prefix+' img');
+  check(rendered('#gd-preview'), 'Markdown preview failed or rendered raw HTML');
+  submit('#gd-form');
+  await load(true);
+  click('.gd-feature [data-c=gd-view-notes]');
+  check(rendered('.gd-prose'), 'Saved Markdown rendering failed');
+  click('dialog [data-c=gd-edit-notes]');
+  check(get('#gd-body').value === source, 'Markdown source changed after reload');
   click('dialog [data-act=close]');
   layout();
 }
@@ -252,13 +284,14 @@ async function run() {
   check(persisted() && all('.today-bill').length === 1, 'Missing return to daily ledger');
   await subscriptionAndSeries();
   await shortcutsAndReviews();
+  await growthAndMarkdown();
   const worker = frame.contentWindow.navigator.serviceWorker;
   const registration = await worker.ready;
   const channel = new MessageChannel();
   const status = new Promise(resolve => { channel.port1.onmessage = e => resolve(e.data); });
   registration.active.postMessage('qinghe:offline', [channel.port2]);
   check((await status).ready, 'Offline cache unavailable');
-  return desktop + ' / ' + mobile + ' / ledger reload / subscriptions / weekly series / shortcuts / today / ledger drilldown / calendar export / weekly digest / offline cache';
+  return desktop + ' / ' + mobile + ' / ledger reload / subscriptions / weekly series / shortcuts / today / ledger drilldown / calendar export / weekly digest / reading route / Markdown / offline cache';
 }
 function report(path, text) {
   return fetch(path, {method:'POST', body:text.slice(0, 1024)});

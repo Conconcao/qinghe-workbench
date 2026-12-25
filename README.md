@@ -1,6 +1,6 @@
 <h1 align="center"><img src="icon-192.png" alt="" width="36" align="absmiddle"> 青禾个人工作台</h1>
 
-<p align="center">记一笔开销，安排今天的日程，把读书摘录变成下一篇文章。<br>7 个分类，27 个工具。免注册，可离线，按需开启 OneDrive 同步。</p>
+<p align="center">记一笔开销，安排今天的日程，把读书摘录变成下一篇文章。<br>6 个分类，26 个工具。免注册，可离线，按需开启 OneDrive 同步。</p>
 
 <p align="center">
   <strong><a href="https://conconcao.github.io/qinghe-workbench/">打开工作台</a></strong>　·　
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://conconcao.github.io/qinghe-workbench/#life"><img src="docs/images/desktop.png" width="76%" alt="电脑端生活效率首页，可记账、打卡、安排日程和管理订阅"></a>
+  <a href="https://conconcao.github.io/qinghe-workbench/#growth"><img src="docs/images/desktop.png" width="76%" alt="个人成长首页，包含读书笔记、数字花园等六个工作台"></a>
   <a href="https://conconcao.github.io/qinghe-workbench/#life/ledger"><img src="docs/images/mobile.png" width="20%" alt="手机端个人记账示例，展示今日收支、结余、笔数和账单明细"></a>
 </p>
 
@@ -31,19 +31,20 @@
 
 [查看订阅倒计时与每周追剧排期示例](docs/guide.md#订阅和追剧) · 已连接 OneDrive 时，请在手机和电脑上分别确认同步范围。
 
-在任一分类页点「搜索工作台或功能」，输入「记一笔」「复习」或「周报」就能直达。点星标可固定 5 个常用入口。点「今日关注」可集中查看待办、到期提醒和复习任务。[快速打开与今日关注](docs/guide.md#快速打开与今日关注)
+在任一分类页点「搜索工作台或功能」，输入「记一笔」「读书笔记」或「周报」就能直达。点星标可固定 5 个常用入口。点「今日关注」可集中查看待办、到期提醒和阅读行动。[快速打开与今日关注](docs/guide.md#快速打开与今日关注)
 
 想知道这个月哪类支出变化最大、把下周日程导入系统日历，或用已有记录起草周报，可以看[三种常用操作](docs/guide.md#三种常用操作)。
 
 | 分类 | 工作台 |
 | --- | --- |
 | 生活效率 | [个人记账](https://conconcao.github.io/qinghe-workbench/#life/ledger) · [习惯打卡](https://conconcao.github.io/qinghe-workbench/#life/habits) · [个人日程](https://conconcao.github.io/qinghe-workbench/#life/agenda) · [订阅记录](https://conconcao.github.io/qinghe-workbench/#life/subscriptions) |
-| 学习成长 | [读书笔记](https://conconcao.github.io/qinghe-workbench/#study/reading) · [知识卡片](https://conconcao.github.io/qinghe-workbench/#study/knowledge) |
 | 内容创作 | [内容选题库](https://conconcao.github.io/qinghe-workbench/#create/topics) · [创作素材库](https://conconcao.github.io/qinghe-workbench/#create/assets) · [文章结构生成](https://conconcao.github.io/qinghe-workbench/#create/article) · [爆款标题生成](https://conconcao.github.io/qinghe-workbench/#create/headline) · [内容复盘](https://conconcao.github.io/qinghe-workbench/#create/analysis) · [小红书文案生成](https://conconcao.github.io/qinghe-workbench/#create/rednote) · [公众号文案生成](https://conconcao.github.io/qinghe-workbench/#create/wechat) · [爆款内容拆解](https://conconcao.github.io/qinghe-workbench/#create/cases) |
 | 职场办公 | [会议纪要](https://conconcao.github.io/qinghe-workbench/#office/meeting) |
 | 情感社交 | [社交破冰](https://conconcao.github.io/qinghe-workbench/#social/ice) · [送礼灵感](https://conconcao.github.io/qinghe-workbench/#social/gifts) · [关系复盘](https://conconcao.github.io/qinghe-workbench/#social/relation) · [沟通话术](https://conconcao.github.io/qinghe-workbench/#social/talk) |
-| 个人成长 | [电子手账](https://conconcao.github.io/qinghe-workbench/#growth/journal) · [决策日志](https://conconcao.github.io/qinghe-workbench/#growth/decision) · [个人技能树](https://conconcao.github.io/qinghe-workbench/#growth/skills) · [数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden) · [每周复盘](https://conconcao.github.io/qinghe-workbench/#growth/weekly) |
+| 个人成长 | [电子手账](https://conconcao.github.io/qinghe-workbench/#growth/journal) · [决策日志](https://conconcao.github.io/qinghe-workbench/#growth/decision) · [个人技能树](https://conconcao.github.io/qinghe-workbench/#growth/skills) · [读书笔记](https://conconcao.github.io/qinghe-workbench/#growth/reading) · [数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden) · [每周复盘](https://conconcao.github.io/qinghe-workbench/#growth/weekly) |
 | 兴趣娱乐 | [追剧清单](https://conconcao.github.io/qinghe-workbench/#fun/series) · [书影音收藏](https://conconcao.github.io/qinghe-workbench/#fun/media) · [旅行规划](https://conconcao.github.io/qinghe-workbench/#fun/travel) |
+
+在[数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden)中，可以用 Markdown 整理读书摘录、链接笔记和绘制图表。[查看格式与图表示例](docs/guide.md#数字花园)
 
 文案和大纲由本地规则与模板组合，可自行修改和复制。工作台不会自动发布内容。
 

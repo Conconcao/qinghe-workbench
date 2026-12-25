@@ -2,6 +2,14 @@
 
 [打开工作台](https://conconcao.github.io/qinghe-workbench/) · [下载已发布版本](https://github.com/Conconcao/qinghe-workbench/releases) · [更新前备份](docs/guide.md#备份与恢复)
 
+## v1.4.0 · 2026-12-17
+
+- [读书笔记](https://conconcao.github.io/qinghe-workbench/#growth/reading)移入「个人成长」。原书架、阅读记录、旧链接和常用入口继续可用。摘录与章节笔记可以转为数字花园草稿，保存后生成独立笔记。
+- [数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden)支持 Markdown 编辑、预览和电脑分栏。可插入六级标题、高亮、文字颜色、表格、笔记链接、柱状图、折线图、饼图和常用 Mermaid 流程图。支持插入和导出 `.md` 文件。
+- 移除「学习成长」分类和「知识卡片」工作台。新版不再读写卡片业务记录，保留原有本地和云文件中的历史卡片。新版整站备份不包含旧卡片，导入旧备份时会跳过它们。请保留含卡片的原始备份。
+
+保存编辑后，在电脑和手机分别联网刷新原网址即可。两端都更新后再编辑带格式的笔记，无需重新安装。
+
 ## v1.3.0 · 2026-12-17
 
 - [个人记账首页](https://conconcao.github.io/qinghe-workbench/#life/ledger)聚焦今日账单。查看当天收入、支出、结余、笔数、支出构成和最大单笔支出，按收支类型或分类筛选。

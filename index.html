@@ -1607,10 +1607,9 @@ dialog #notice{position:sticky;margin:-2px auto 12px;bottom:10px;transform:none;
  .agenda .a-kpi strong span{margin:0 2px}
 }
 
-/* 学习成长的两套色系与共用控件 */
+/* 阅读和其他工作台共用的排版与控件 */
 .study{background:var(--bg);color:var(--text);min-height:100vh;--warm:#bc5d40;--pos:#197c62}
 .reading{--bg:#f8f7f1;--text:#51493f;--ink:#352e24;--mute:#867d6e;--quiet:#766e60;--line:#e9e6dc;--green:#21654f;--deep:#153f34;--pale:#eaf3ec;--accent:#a56931;--tint:#fbf1de;--side:#213f36;--current:#3c5f50;--tintline:#eddfc7;--paper:#fffbf1}
-.knowledge{--bg:#f7f8f7;--text:#3e465e;--ink:#212d49;--mute:#778298;--quiet:#68748a;--line:#e4e7ee;--green:#4d57ae;--deep:#363e88;--pale:#ecedfc;--accent:#18877d;--tint:#e4f5ef;--side:#263459;--current:#404f79;--tintline:#cce7df;--paper:#f5faf8}
 .study aside{background:var(--side)}
 .study .brand{letter-spacing:.04em}
 .study nav button{color:#eef1ec}
@@ -1621,9 +1620,6 @@ dialog #notice{position:sticky;margin:-2px auto 12px;bottom:10px;transform:none;
 .study .l-peer{margin-top:22px;min-height:51px;display:flex;justify-content:flex-start;gap:12px;padding:13px 15px;border-top:1px solid #ffffff24;color:#ecf1ec;font-size:14px}
 .study .l-peer .icon:last-child{margin-left:auto;width:15px}
 .study .l-peer:hover{background:#ffffff0d;border-radius:9px}
-.knowledge nav button.current .icon,.knowledge .book .iconbox{color:#9be6d9}
-.knowledge aside .book small,.knowledge .hub-back,.knowledge .l-peer,.knowledge .book>.icon{color:#d8e0f7}
-.knowledge .garden svg{filter:hue-rotate(126deg) saturate(.9) brightness(1.4)}
 .reading .garden svg{filter:sepia(.35) brightness(1.18)}
 .study .card{box-shadow:0 3px 11px #45361f03}
 .study .shell{padding-top:30px}
@@ -1721,8 +1717,6 @@ button.l-tag:hover{box-shadow:inset 0 0 0 1px currentColor}
 
 .hub .reading-cover .module-cover{background:#f8eedc}
 .hub .reading-cover .module-mark{background:#386452}
-.hub .knowledge-cover .module-cover{background:#eaf0fa}
-.hub .knowledge-cover .module-mark{background:#535fa8}
 .l-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
 .l-stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:17px;position:relative;padding:clamp(16px,1.48vw,26px);isolation:isolate;overflow:hidden}
 .l-stat:hover{border-color:color-mix(in srgb,var(--green) 40%,white)}
@@ -1737,9 +1731,7 @@ button.l-tag:hover{box-shadow:inset 0 0 0 1px currentColor}
 .l-stat .l-watermark{position:absolute;z-index:-1;width:80px;height:80px;right:0;bottom:-17px;stroke-width:1.2;transform:rotate(-12deg);color:#ffffff29}
 .l-stat:nth-child(2) .iconbox{background:var(--tint);color:var(--accent)}
 .l-stat:nth-child(3) .iconbox{background:#eaeef8;color:#5c74a1}
-.knowledge .l-stat:nth-child(3) .iconbox,.l-stat:nth-child(4) .iconbox{background:#fdefe5;color:#c47440}
 .l-stat:nth-child(5) .iconbox{background:#fff3d3;color:#b47b27}
-.knowledge .l-stat:nth-child(5) .iconbox{background:#e8f0fc;color:#4774b3}
 .l-split{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:var(--gap);align-items:start}
 .l-split>.stack{min-width:0}
 .l-split h2 small{display:inline-flex;font-size:13px;border-radius:14px;color:var(--green);background:var(--pale);padding:1px 9px;margin-left:3px;vertical-align:middle}
@@ -1863,7 +1855,6 @@ button.l-tag:hover{box-shadow:inset 0 0 0 1px currentColor}
  .l-card-feed{grid-area:feed}
  .l-split>.stack{display:contents}
  .reading .l-split{grid-template-areas:"books" "quick" "quote" "todo" "notes"}
- .knowledge .l-split{grid-template-areas:"due" "quick" "feed" "themes"}
 }
 @media(max-width:700px){
  .l-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -1979,98 +1970,6 @@ button.l-tag:hover{box-shadow:inset 0 0 0 1px currentColor}
  .r-title{font-size:16px}
  .r-footer .link{font-size:12px}
  .r-footer.l-head{gap:5px}
-}
-
-/* 知识卡片 */
-.k-controls{padding:17px}
-.k-filters .link{padding:0 5px}
-.k-tile{display:flex;flex-direction:column;gap:14px;min-width:0}
-.k-tile:hover{border-color:#cfd3e8}
-.k-label,.k-when,.k-category{font-size:12px;display:inline-flex;align-items:center;gap:7px;color:var(--quiet);max-width:100%;min-width:0;overflow-wrap:anywhere}
-.k-label{background:var(--tint);color:var(--accent);padding:4px 9px;border-radius:7px}
-.k-faint{background:#f0f1f5;color:var(--quiet)}
-.k-category{max-width:min(180px,65%);font-size:13px}
-.k-category i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--kc)}
-.k-when{gap:4px}
-.k-due{color:#ac5e37}
-.k-card-main{min-width:0;display:block;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}
-.k-card-main h3{font-size:17px;font-weight:600;margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}
-.k-card-main:hover h3,.k-node-name:hover,.k-branches button:hover{color:var(--green)}
-.k-cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.k-excerpt{white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:3;line-height:1.8;max-width:100%;color:var(--quiet);font-size:14px}
-.k-tile .k-tags{margin-top:auto}
-.k-foot{padding-top:12px;margin-top:auto;border-top:1px solid var(--line);gap:7px}
-.k-tags+.k-foot{margin-top:0}
-.k-icons{display:flex;align-items:center;gap:2px;justify-content:flex-end;flex-wrap:wrap;max-width:100%}
-.k-icons .btn{margin-left:5px}
-.k-icons .iconbtn{width:31px}
-.k-branches{padding:0 0 0 13px;border-left:2px solid color-mix(in srgb,var(--kc) 30%,white);display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-.k-branches button{font-size:14px;display:block;text-align:left;line-height:1.8}
-.k-topic-icon{display:grid;place-items:center;border-radius:11px;width:38px;height:38px;font-size:16px;color:var(--kc);background:color-mix(in srgb,var(--kc) 10%,white)}
-.k-node-name{white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:left;justify-content:flex-start;line-height:1.6;font-size:15px;font-weight:500;color:var(--ink)}
-.k-node-name .icon{color:var(--green)}
-.k-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0}
-.k-row:first-child{padding-top:2px}
-.k-row:last-child{padding-bottom:2px}
-.k-row .k-excerpt{margin-top:6px}
-.k-graph-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(55px,.65fr) minmax(0,1.15fr);align-items:center;padding:19px 22px;margin:13px 0;background-color:#f9fafc;background-image:radial-gradient(#d9ddec .8px,transparent .8px);background-size:14px 14px;border-radius:14px}
-.k-root,.k-end{white-space:normal;overflow-wrap:anywhere;padding:12px 14px;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr)}
-.k-root{background:var(--green);color:white;font-size:16px;min-height:79px}
-.k-root small{color:#e1e5ff}
-.k-root b{color:white}
-.k-root:hover{background:var(--deep)}
-.k-end{background:white;position:relative;border:1px solid var(--line);border-left:3px solid var(--kc);text-align:left;gap:4px;padding:9px 13px;font-size:15px}
-.k-end:hover{background:var(--pale)}
-.k-endpoints{display:grid;gap:0;grid-auto-rows:1fr;align-self:stretch}
-.k-wires{position:relative;align-self:stretch;min-width:0}
-.k-endpoints .k-end{margin:4px 0}
-.k-wires svg{position:absolute;inset:0;width:100%;height:100%}
-.k-graph-body small{font-size:12px}
-.k-graph-body .k-root b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.k-md-info{justify-content:space-between;font-size:13px}
-.k-pick{border-radius:11px;background:#f7f8fb;padding:12px 14px;font-size:14px}
-.k-pick summary{cursor:pointer}
-.k-pick .search{margin:10px 0}
-.k-options{max-height:162px;overflow:auto}
-.k-options label{padding:8px 3px}
-.k-options label span{flex:1}
-.k-options label small{max-width:33%}
-.k-main-copy{border-left:3px solid var(--green);border-radius:5px 12px 12px 5px;background:var(--pale);padding:15px 18px}
-.k-preview{display:grid;gap:14px}
-.k-divider{padding-top:15px;border-top:1px solid var(--line)}
-.k-feedback{display:grid;gap:10px}
-.k-grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.k-grade{display:grid;gap:4px;padding:10px 8px;background:var(--pale);color:var(--green);font-size:15px;border-radius:10px}
-.k-grade:first-child{background:#fcf0e7;color:#a16740}
-.k-grade:last-child{background:var(--tint);color:var(--accent)}
-.k-grade small{font-size:12px;color:inherit}
-.k-grade:hover{outline:1px solid currentColor}
-@media(min-width:621px){
- .k-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
- .k-filters .search{grid-column:span 2}
- .k-filters .link{justify-self:end}
-}
-@media(min-width:1360px){
- .k-filters{display:flex}
- .k-filters .select{flex:1 1 100px}
- .k-filters>.search{flex:2.4 1 180px}
- .k-filters .select select{font-size:13px}
-}
-@media(max-width:620px){
- .k-controls{padding:13px}
- .k-controls .k-filters .link{flex:1 1 calc(50% - 6px)}
- .k-graph-body{padding:12px 8px;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}
- .k-root,.k-end{font-size:13px;padding:8px}
- .k-row{flex-wrap:wrap;gap:6px 10px}
- .k-row .fill{flex-basis:100%;max-width:100%}
- .k-row .k-icons{margin-left:auto}
- .k-row .k-when{font-size:11px}
- .k-grades{grid-template-columns:repeat(2,minmax(0,1fr))}
- .k-card-main h3{font-size:16px}
- .k-label,.k-category{font-size:12px}
- .k-card-main .l-muted{font-size:12px}
- .k-md-info{gap:3px}
- .k-md-info small{font-size:12px}
 }
 
 /* 创作工具的主题共用一套清晰的阅读、编辑布局。 */
@@ -3156,21 +3055,17 @@ button.c-main:hover b,button.c-main:hover strong{color:var(--green)}
 .c-journal{--h:#a55169;--g:#fffaf4;--s:#553947;--a:#558679;--paper:#fbe7e7}
 .c-decision{--h:#315d9d;--g:#f6f8fb;--s:#1b3256;--a:#b16b13;--paper:#e6effb}
 .c-skills{--h:#6445a4;--g:#f8f7fc;--s:#312553;--a:#2778b8;--paper:#eee9fc}
+.c-reading{--h:#386652;--g:#faf9f5;--s:#483a29;--a:#b68031;--paper:#f6ecd8}
 .c-garden{--h:#247254;--g:#f8f8f2;--s:#1e352d;--a:#ae753c;--paper:#e1f1e5}
 .c-weekly{--h:#246c5b;--g:#faf9f5;--s:#1b3650;--a:#366ea7;--paper:#e1f1ef}
-.hub #view:has(.gh-tile){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.5vw,24px);align-items:stretch}
+.hub #view.growth-hub{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.5vw,24px);align-items:stretch}
 .gh-tile{overflow:hidden;grid-column:span 2;display:flex;flex-direction:column;box-shadow:0 4px 16px #25473705}
-.gh-big{grid-column:span 3}
 .gh-tile .gh-open{display:flex;flex:1;position:relative;padding:clamp(20px,1.7vw,28px);min-height:218px;text-align:left;white-space:normal;background:var(--paper);isolation:isolate;align-items:center;justify-content:flex-start;gap:0}
-.gh-big .gh-open{min-height:clamp(230px,18vw,288px);padding:clamp(24px,2.1vw,36px)}
 .gh-copy{width:58%;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .gh-name{font-size:clamp(21px,1.55vw,26px);font-weight:700;color:var(--s);line-height:1.38;letter-spacing:.02em}
-.gh-big .gh-name{font-size:clamp(24px,2vw,32px)}
 .gh-sub{font-size:14px;color:var(--s);opacity:.88;line-height:1.8;font-weight:400;text-wrap:pretty}
-.gh-big .gh-sub{font-size:clamp(14px,1.05vw,17px)}
 .gh-enter{display:flex;padding:10px 15px;align-items:center;background:var(--h);color:#fff;border-radius:10px;font-weight:550;gap:8px;line-height:1.45;margin-top:10px;white-space:nowrap;font-size:14px}
 .gh-art{position:absolute;right:1%;width:41%;z-index:-1;max-height:95%}
-.gh-big .gh-art{width:44%;right:1.5%}
 .gh-links{display:flex;padding:10px 8px;align-items:center}
 .gh-links button{flex:1;min-height:43px;border-radius:10px;color:var(--s);font-size:14px;gap:8px}
 .gh-links .icon{color:var(--h);font-size:17px}
@@ -3180,24 +3075,20 @@ button.c-main:hover b,button.c-main:hover strong{color:var(--green)}
 @media (max-width:1180px){
  .gh-enter{font-size:13px;padding:9px 12px;gap:6px}
  .gh-sub{font-size:13px}
- .gh-tile:not(.gh-big) .gh-open{padding:17px}
+ .gh-tile .gh-open{padding:17px}
  .gh-links button{font-size:13px;gap:5px;padding:0}
 }
 @media (max-width:1080px) and (min-width:941px),(max-width:879px){
- .hub #view:has(.gh-tile){grid-template-columns:repeat(2,minmax(0,1fr))}
- .gh-tile,.gh-big{grid-column:auto}
- .gh-tile:last-child{grid-column:1/-1}
- .gh-tile .gh-open,.gh-tile:not(.gh-big) .gh-open{min-height:190px;padding:18px}
- .gh-big .gh-name{font-size:21px}
- .gh-big .gh-sub{font-size:13px}
- .gh-big .gh-art{width:41%;right:1%}
+ .hub #view.growth-hub{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gh-tile{grid-column:auto}
+ .gh-tile .gh-open{min-height:190px;padding:18px}
  .gh-links{padding:6px}
 }
 @media (max-width:649px){
- .hub #view:has(.gh-tile){grid-template-columns:minmax(0,1fr);gap:14px}
- .gh-tile .gh-open,.gh-tile:not(.gh-big) .gh-open{min-height:148px;padding:15px}
+ .hub #view.growth-hub{grid-template-columns:minmax(0,1fr);gap:14px}
+ .gh-tile .gh-open{min-height:148px;padding:15px}
  .gh-copy{gap:6px}
- .gh-name,.gh-big .gh-name{font-size:20px}
+ .gh-name{font-size:20px}
  .gh-sub{line-height:1.6}
  .gh-enter{margin-top:6px;font-size:13px;padding:8px 12px}
 }
@@ -3846,6 +3737,160 @@ button.ldg-trend:hover{background:#f3f8f4}
  .day-ledger .panel-head{gap:5px}
  .day-mix .ringlist button{gap:5px;font-size:12px;grid-template-columns:auto 1fr auto 42px}
 }
+/* 数字花园 · 本地图表 */
+figure.gdf-box{display:block;box-sizing:border-box;min-width:0;max-width:100%;margin:1em 0;padding:14px 12px 10px;background:#fff;border:1px solid #dce8df;border-radius:12px;color:#254c40;line-height:1.48;white-space:normal;overflow-wrap:anywhere;break-inside:avoid}
+.gdf-box>figcaption{margin:0 0 10px;font-size:14px;font-weight:650;color:#1c493b}
+.gdf-box .gdf-scroll{max-width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.gdf-box svg{display:block;width:100%;height:auto;margin:0 auto;font:13px system-ui,"Microsoft Yahei",sans-serif;fill:#254c40;text-anchor:middle}
+.gdf-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px}
+.gdf-box .gdf-pie svg{max-width:150px}
+.gdf-key{flex:1 1 165px;min-width:0}
+.gdf-key>div{display:grid;grid-template-columns:10px 1fr auto auto;align-items:center;gap:6px;padding:5px 0;font-size:12px;font-variant-numeric:tabular-nums}
+.gdf-key>div>i{width:9px;height:9px;border-radius:3px}
+.gdf-key>div>span:last-child{min-width:40px;color:#567065;text-align:right}
+.gdf-key>div>b{max-width:75px}
+.gdf-box .gdf-warning{font-size:13px;color:#995412}
+.gdf-box pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+/* 数字花园 · 阅读与预览使用同一份排版 */
+.gd-prose{display:block;min-width:0;max-width:100%;color:var(--text,#30463f);font-size:15px;line-height:1.87;text-align:left;overflow-wrap:anywhere;white-space:normal;word-break:normal;letter-spacing:.008em;user-select:text}
+.gd-prose p{margin:0 0 .85em}
+.gd-prose strong{font-weight:700;color:inherit}
+.gd-prose :is(h1,h2,h3,h4,h5,h6){margin:1.25em 0 .5em;line-height:1.45;font-weight:650;color:var(--ink,#1c332d);letter-spacing:.01em}
+.gd-prose h1{font-size:1.72em;padding-bottom:.3em;border-bottom:1px solid var(--line,#e1e8e2)}
+.gd-prose h2{font-size:1.43em}
+.gd-prose h3{font-size:1.23em}
+.gd-prose h4{font-size:1.1em}
+.gd-prose h5{font-size:1em;color:var(--h,#247254)}
+.gd-prose h6{font-size:.92em;color:var(--quiet,#66766e)}
+.gd-prose mark{color:inherit;background-color:#ffebb0;padding:.04em .14em;border-radius:.22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gd-prose del{opacity:.78}
+.gd-prose :is(a,.gmd-wiki,.gmd-missing){display:inline;white-space:normal;overflow-wrap:anywhere;font:inherit;line-height:inherit;letter-spacing:inherit;min-height:0;padding:0;border:0;color:var(--h,#247254);text-decoration:underline;text-decoration-color:#87b09e;text-underline-offset:.24em}
+.gd-prose :is(a,.gmd-wiki):hover{background:#eaf5ef;text-decoration-color:currentColor}
+.gd-prose a:after{content:'↗';font-size:.8em;margin-left:.15em}
+.gd-prose .gmd-missing{color:#706657;text-decoration-style:dotted;text-decoration-color:currentColor}
+.gd-prose hr{height:0;border:none;border-top:1px solid #d9e3da;margin:1.45em 0}
+.gd-prose :is(ul,ol){padding-left:1.65em;margin:.6em 0 .9em;line-height:1.78}
+.gd-prose li{margin:.23em 0}
+.gd-prose li::marker{color:var(--h,#247254)}
+.gd-prose li :is(ul,ol){margin:0;padding-left:1.45em}
+.gd-prose li.gmd-task{list-style:none;position:relative}
+.gd-prose .gmd-tick{display:inline-flex;width:1.2em;height:1.2em;align-items:center;justify-content:center;position:absolute;left:-1.78em;top:.43em;border-radius:.3em;border:1px solid #97b5a6;font-size:.86em;font-weight:bold;color:white}
+.gd-prose .gmd-checked{color:#6d7b74}
+.gd-prose .gmd-checked>.gmd-tick{background:var(--h,#247254);border-color:transparent}
+.gd-prose blockquote,.gd-prose .gmd-call{padding:.75em 1em;margin:.8em 0 1em;border-left:3px solid #75a88f;border-radius:0 9px 9px 0;background:#f4f7f1}
+.gd-prose blockquote blockquote,.gd-prose .gmd-call .gmd-call{padding:.35em .55em}
+.gd-prose .gmd-call{--md-tone:#247254;background:#edf7ee;border-color:var(--md-tone)}
+.gd-prose .gmd-caption{margin-bottom:.28em;color:var(--md-tone);font-weight:650}
+.gd-prose :is(.gmd-warning,.gmd-important){--md-tone:#97601b;background:#fff6e3}
+.gd-prose :is(.gmd-example,.gmd-note,.gmd-info,.gmd-question){--md-tone:#3e6c91;background:#eef6fc}
+.gd-prose .gmd-danger{--md-tone:#a14033;background:#fff2ef}
+.gd-prose code{padding:.1em .36em;border-radius:.35em;font:.9em/1.7 ui-monospace,Consolas,monospace;letter-spacing:0;white-space:pre-wrap;background:#ecf2ee;color:#205941}
+.gd-prose .gmd-code{max-width:100%;margin:1em 0;border-radius:10px;padding:.8em 1em;background:#f3f6f4;border:1px solid #dae6df;color:#244336}
+.gd-prose .gmd-code>div{font-size:12px;color:#526c60;margin-bottom:.45em}
+.gd-prose pre{max-width:100%;overflow:auto;margin:0;line-height:1.6;tab-size:4}
+.gd-prose pre code{white-space:pre;background:none;color:inherit;padding:0}
+.gd-prose .gmd-table{max-width:100%;margin:1em 0;overflow:auto;border:1px solid #dce7df;border-radius:10px}
+.gd-prose .gmd-table table{width:100%;border-spacing:0;color:inherit;font-size:.94em;line-height:1.65}
+.gd-prose .gmd-table :is(th,td){min-width:5em;padding:.5em .78em;vertical-align:top}
+.gd-prose .gmd-table th{font-weight:650;color:#28503f;background:#eef5ef}
+.gd-prose .gmd-table td{border-top:1px solid #e2eae4}
+.gd-prose>:first-child,.gd-prose :is(blockquote,.gmd-call)>:first-child{margin-top:0}
+.gd-prose>:last-child,.gd-prose :is(blockquote,.gmd-call)>:last-child{margin-bottom:0}
+@media(max-width:510px){
+ .gd-prose{font-size:14px}
+ .gd-prose :is(blockquote,.gmd-call){padding:.62em .8em}
+ .gd-prose .gmd-table :is(th,td){padding:.45em .58em}
+}
+/* 数字花园编辑器 */
+.gh-links button{padding-inline:1px;min-width:0}
+.gh-links button:first-child:nth-last-child(3),.gh-links button:first-child:nth-last-child(3)~button{gap:4px;font-size:13px}
+.gd-mentions{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#modal.gd-edit{width:min(1080px,95vw);max-height:94vh;max-height:94dvh}
+#modal.gd-reading{width:min(820px,94vw)}
+#modal.gd-reading .gx-detail{grid-template-columns:minmax(0,1fr)}
+.gd-reading .gd-prose{margin:5px 0 8px;padding:20px 0 8px;border-block:1px solid #e6ede9}
+.gd-edit .modal-head{padding-block:13px}
+.gd-edit .modal-inner{padding-top:15px;padding-bottom:0}
+#gd-form{display:grid;gap:13px 18px}
+#gd-form .modal-actions{position:sticky;z-index:2;bottom:0;background:white;margin:0;padding-block:12px 16px;border-top:1px solid var(--line)}
+#gd-form .modal-actions button{min-width:84px}
+#gd-form .form-error:empty{display:none}
+#gd-form #gd-title{font-size:17px;font-weight:600}
+.gd-write{min-width:0;--edge:#dce6df}
+.gd-mdtop,.gd-status,.gd-swatches,.gd-options,.gd-format,.gd-modes{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gd-mdtop,.gd-status{justify-content:space-between}
+.gd-mdtop{margin-bottom:7px}
+.gd-mdtop label{font-weight:600;font-size:14px}
+.gd-mdtop small{color:#64786c;font-weight:400;margin-left:4px;font-size:12px}
+.gd-modes{gap:0;background:#edf2ef;border-radius:10px;padding:3px}
+.gd-write :where(.gd-modes,.gd-format,#gd-shelf) :is(button,select){font-size:13px;line-height:1.4;min-height:32px;font-weight:500;gap:4px;border:none;color:#385a4b;padding:4px 8px;border-radius:7px;background:transparent;cursor:pointer;white-space:nowrap}
+.gd-write button:focus-visible,.gd-write select:focus-visible{outline:2px solid #609e87;outline-offset:-1px}
+.gd-write .gd-modes button{padding:4px 13px;min-height:28px;color:#476855}
+.gd-modes [aria-pressed=true]{background:white;color:#126449;box-shadow:0 1px 4px #305c4f1e;font-weight:600}
+.gd-frame{border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.gd-frame:focus-within{border-color:#77a691;box-shadow:0 0 0 2px #dfeee757}
+.gd-format{background:#f7f9f7;border-bottom:1px solid var(--edge);padding:6px 9px;gap:4px}
+.gd-format button{min-width:32px}
+.gd-format button:is(:hover,[aria-expanded=true]),.gd-options button:hover,.gd-format select:hover{background:#e2eee7;color:#1e6042}
+.gd-format button :is(b,i,s){font-family:Georgia,serif;font-size:17px}
+.gd-format button mark{padding:0 3px;background:#ffebaa;border-radius:3px;color:#514619}
+.gd-format button i{font-weight:bold}
+.gd-format .gd-ink{font-family:Georgia,serif;font-weight:bold;font-size:15px;color:#334a41;line-height:1.1;border-bottom:3px solid #cf6555}
+.gd-format .icon{width:17px;height:17px}
+.gd-format .gd-chart-tool{background:#e0efe5;color:#185637}
+.gd-format .gd-more{margin-left:auto;letter-spacing:1px}
+#gd-level{width:66px;padding:2px 5px;border:1px solid #e2eae4;background-color:white;appearance:auto}
+.gd-divider{height:17px;width:1px;background:#d7e2db;margin-inline:3px}
+#gd-shelf{padding:9px 13px;border-bottom:1px solid var(--edge);background:#fbfcfa;line-height:1.75}
+#gd-shelf small{color:#567468;font-size:12px}
+.gd-options{gap:6px}
+.gd-options button,.gd-options select{border:1px solid var(--edge);background:white}
+.gd-options select{max-width:210px;appearance:auto}
+.gd-options+small{display:block;margin-top:6px}
+.gd-swatches{gap:9px}
+.gd-swatches+.gd-swatches{margin-top:8px}
+.gd-swatches button{display:block;min-height:0;width:25px;height:25px;background:var(--sw);border-radius:50%;padding:0;border:1px solid #243e2912}
+.gd-swatches button:hover{box-shadow:0 0 0 2px white,0 0 0 3px var(--sw)}
+.gd-swatches label{display:flex;align-items:center;position:relative;padding:5px 8px;border-radius:6px;border:1px solid var(--edge);font-size:12px;cursor:pointer}
+.gd-swatches input[type=color]{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;cursor:pointer}
+.gd-panes{display:grid;grid-template-columns:minmax(0,1fr);height:clamp(285px,40vh,530px);background:white}
+[data-view=split] .gd-panes{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-view=split] #gd-preview{border-left:1px solid var(--edge)}
+[data-view=read] .gd-panes{height:auto;min-height:230px}
+[data-view=read] :is(#gd-body,.gd-format,#gd-shelf),[data-view=edit] #gd-preview{display:none}
+#gd-preview,#gd-form #gd-body{width:100%;min-width:0;max-width:100%;min-height:0;height:100%;padding:18px 21px;border:0;border-radius:0;resize:none;overflow:auto;box-shadow:none;outline:none;scrollbar-width:thin;scrollbar-color:#cfdbd5 transparent}
+#gd-form #gd-body{font:14px/1.88 "Cascadia Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.02em;background:#fdfefc;color:#233e36;tab-size:2;overflow-wrap:anywhere}
+.gd-no-text{color:#789084;font-size:14px}
+#gd-preview .gmd-wiki:disabled{opacity:1;cursor:default}
+.gd-status{font-size:12px;padding:7px 13px;border-top:1px solid #e8eee9;color:#64796f;line-height:1.45}
+@media(max-width:879px){
+ #gd-md-split{display:none}
+ .gd-panes{height:clamp(255px,36vh,400px)}
+}
+@media(max-width:650px){
+ #modal.gd-edit,#modal.gd-reading{width:100%;max-width:100%}
+ .gd-edit .modal-inner{padding-inline:14px}
+ .gd-edit .modal-head{padding-block:10px}
+ #gd-form{gap:11px}
+ #gd-form #gd-body,#gd-preview{padding:13px;font-size:15px}
+ #gd-form .modal-actions{padding:9px 0}
+ .gd-format{padding:5px 6px;gap:3px}
+ .gd-format button{min-width:31px;padding:4px 6px;min-height:32px}
+ .gd-divider{display:none}
+ .gd-mdtop small{margin-left:1px}
+ .gd-write .gd-modes button{padding-inline:10px}
+ #gd-level{width:58px}
+ .gd-swatches{gap:6px}
+ #gd-shelf{padding-inline:7px}
+ .gd-swatches button{width:22px;height:22px}
+}
+@media(max-width:500px){#gd-form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:370px){
+ .gd-format{gap:1px;padding:4px 3px}
+ .gd-format button{padding-inline:4px;min-width:29px}
+ .gd-swatches{gap:4px}
+ .gd-swatches button{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
@@ -4221,14 +4266,13 @@ function journalArt(){
 
 
 // 工作台目录。模块归属只在这里登记，空数组就是预留的分类。
-const workbenchVersion='v1.3.0';
+const workbenchVersion='v1.4.0';
 const workspaceSections=[
  {id:'life',title:'生活效率',icon:'house',modules:['ledger','habits','agenda','subscriptions']},
- {id:'study',title:'学习成长',icon:'openBook',modules:['reading','knowledge']},
  {id:'create',title:'内容创作',icon:'feather',modules:['topics','assets','article','headline','analysis','rednote','wechat','cases']},
  {id:'office',title:'职场办公',icon:'work',modules:['meeting']},
  {id:'social',title:'情感社交',icon:'messageHeart',modules:['ice','gifts','relation','talk']},
- {id:'growth',title:'个人成长',icon:'sprout',modules:['journal','decision','skills','garden','weekly']},
+ {id:'growth',title:'个人成长',icon:'sprout',modules:['journal','decision','skills','reading','garden','weekly']},
  {id:'fun',title:'兴趣娱乐',icon:'game',modules:['series','media','travel']}
 ];
 Object.assign(paths,{
@@ -4341,7 +4385,7 @@ function agendaCard(){
  <div class="module-links" role="group" aria-label="个人日程快捷入口">${shortcuts.map(([k,t,i,s])=>`<button data-unit="agenda" data-quick="${k}"><span class="iconbox">${icon(i)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('')}</div></article>`
 }
 
-function studyIllustration(reading){
+function readingArt(){
  const spark=(x,y,r)=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0-19 5-5 18 0 5 5 0 19-5 5-18 0-5-5Z" fill="#e5aa46"/>`;
  const library=`<ellipse cx="307" cy="316" rx="235" ry="19" fill="#856141" opacity=".13"/>
  <g transform="translate(63 82) rotate(-7 146 95)">
@@ -4372,52 +4416,7 @@ function studyIllustration(reading){
  <g transform="translate(452 228) rotate(40)">
   <path d="M0 0h19v127l-9 25L0 127Z" fill="#eeb64c"/><path d="M14 0v127" stroke="#d48936" stroke-width="7"/><path d="M0 16h19" stroke="#fdf1be" stroke-width="8"/><path d="M0 127h19l-9 25Z" fill="#f6c995"/><path d="M6 143h8l-4 10Z" fill="#333f3c"/>
  </g>${spark(83,112,.75)}${spark(356,69,.85)}${spark(533,119,.55)}${spark(65,259,.44)}`;
- const box=`<ellipse cx="305" cy="319" rx="214" ry="18" fill="#495d8f" opacity=".14"/>
- <path d="m143 152 101-55 252 25-15 133-96 62-231-53Z" fill="#47538f"/>
- <g transform="translate(203 56) rotate(6 135 90)">
-  <rect width="253" height="180" rx="17" fill="#7884c9"/>
-  <path d="M159 13v-15q0-10 11-10h51q12 0 12 11v14" fill="#7884c9"/>
-  <rect x="9" y="10" width="234" height="154" rx="11" fill="#c8d3f1"/>
- </g>
- <g transform="translate(182 77) rotate(5 117 95)">
-  <rect x="0" y="0" width="249" height="177" rx="14" fill="#67b1a6"/>
-  <path d="M91 8V-8q0-10 12-10h54q12 0 12 10V9" fill="#67b1a6"/>
-  <rect x="9" y="10" width="232" height="155" rx="10" fill="#c9e7dc"/>
- </g>
- <g transform="translate(155 92) rotate(-5 105 98)">
-  <rect width="250" height="179" rx="13" fill="#efd1a5"/>
-  <rect x="0" y="-4" width="250" height="179" rx="13" fill="#fffdf3"/>
-  <path d="M13 6V-9q0-12 11-12h53q12 0 12 10V6" fill="#fffdf3"/>
-  <path d="M32 23h73" stroke="#4f629a" stroke-width="9"/>
-  <path d="M32 43h114M32 59h93m-93 16h107" stroke="#c2cbdb" stroke-linecap="round" stroke-width="6"/>
-  <path d="m166 53 44-24 8 51-52-27" stroke="#7f98b0" stroke-width="4"/>
-  <circle cx="166" cy="53" r="13" fill="#57af9e"/><circle cx="210" cy="29" r="11" fill="#f3b44f"/><circle cx="218" cy="80" r="12" fill="#606caa"/>
- </g>
- <path d="m134 151 104 10q12 1 19 12l5 8q6 10 15 11l110 10-2 123-231-20q-19-2-20-21l-13-119q-2-16 13-14Z" fill="#6678bd"/>
- <path d="m387 202 109-80-5 133q-1 11-12 19l-76 48q-9 6-18 3Z" fill="#4a5e9c"/>
- <path d="M135 162l98 9q9 0 14 7l7 12q5 10 17 12l99 9" stroke="#9aa9df" stroke-width="4" stroke-linecap="round"/>
- <g transform="rotate(5 245 249)"><rect x="197" y="222" width="112" height="51" rx="10" fill="#34477a"/><rect x="203" y="228" width="100" height="39" rx="6" fill="#f9e9c2"/><path d="M224 248h58" stroke="#afa289" stroke-width="6" stroke-linecap="round"/></g>
- <g transform="translate(484 251) rotate(15)">
-  <circle r="63" fill="#f1be5e"/><circle r="53" fill="#ffda81"/>
-  <path d="M-12 14q0-7-8-16c-17-31 22-54 40-29 12 18-7 30-7 45Z" fill="#fffae0"/>
-  <path d="M-4 17v-24l-8-7m16 31V-7l8-7" stroke="#d99a47" stroke-width="3"/>
-  <path d="M-12 16h24v10q0 9-12 9t-12-9Z" fill="#385779"/><path d="M-12 23h24" stroke="#8ba5ba" stroke-width="4"/>
- </g>
- <g stroke="#6e92a8" stroke-width="4"><path d="m91 114-22 78 42 46" stroke-dasharray="8 6"/><circle cx="91" cy="114" r="13" fill="#94cabc"/><circle cx="69" cy="192" r="17" fill="#fff8e5"/><circle cx="111" cy="238" r="10" fill="#76b7ae"/></g>
- ${spark(145,67,.6)}${spark(519,77,1)}${spark(545,156,.52)}${spark(85,285,.6)}`;
- return `<svg viewBox="0 0 620 390" fill="none" aria-hidden="true"><circle cx="301" cy="194" r="167" fill="${reading?'#efdfbd':'#dbe4fa'}"/><circle cx="301" cy="194" r="151" stroke="#fff" opacity=".8" stroke-dasharray="4 7" stroke-width="2"/>${reading?library:box}</svg>`
-}
-function studyCard(isBook){
- const key=isBook?'reading':'knowledge',name=isBook?'读书笔记':'知识卡片';
- const links=isBook?[['shelf','我的书架','lShelf','更新阅读进度'],['quotes','摘录卡片','lQuote','记录原文与观点'],['chapters','章节笔记','lBook','整理章节收获'],['actions','行动清单','tickSquare','跟进实践进展']]:
-  [['library','卡片库','lCards','浏览与检索卡片'],['links','关联视图','lGraph','查看双向联系'],['review','复习队列','lReview','回顾到期卡片'],['topics','主题地图','lMap','按主题整理']];
- return `<article class="card hub-module ${key}-cover" aria-labelledby="${key}Title">
-  <div class="module-cover"><div class="module-copy"><span class="module-mark">${icon(isBook?'lBook':'lCards')}</span>
-  <h2 id="${key}Title">${name}</h2><p>${isBook?'记录阅读进度，把书中的启发变成行动。':'用一张卡片记录一个观点，串起不同的想法。'}</p>
-  <div class="launch-row"><button class="btn primary launch" data-module="${key}">打开${name} ${icon('arrow')}</button>
-  <button class="btn quick-entry" data-quick="new" data-unit="${key}">${icon('plus')}${isBook?'添加书籍':'新建卡片'}</button></div></div>
-  <div class="cover-art" aria-hidden="true">${studyIllustration(isBook)}</div></div>
-  <div class="module-links" role="group" aria-label="${name}快捷入口">${links.map(([k,t,i,s])=>`<button data-unit="${key}" data-quick="${k}"><span class="iconbox">${icon(i)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('')}</div></article>`
+ return `<g stroke="none" transform="translate(-7 12) scale(.38)">${library}</g>`
 }
 // 生活效率和订阅详情共用同一份菜单。
 function subscriptionCard(){
@@ -4463,7 +4462,7 @@ function subscriptionCard(){
  <div class="module-links" role="group" aria-label="订阅记录快捷入口">${menu.slice(0,4).map(([k,t,i],idx)=>`<button data-unit="subscriptions" data-quick="${k}"><span class="iconbox">${icon(i)}</span><span><b>${t}</b><small>${captions[idx]}</small></span></button>`).join('')}</div></article>`
 }
 
-const moduleCards={subscriptions:subscriptionCard,ledger:ledgerCard,habits:habitCard,agenda:agendaCard,reading:()=>studyCard(true),knowledge:()=>studyCard(false)};
+const moduleCards={subscriptions:subscriptionCard,ledger:ledgerCard,habits:habitCard,agenda:agendaCard};
 // 每个入口都是可离线缩放的矢量插画，卡片和下方快捷操作分别跳转。
 function creativeTile(key){
  const [name,,,desc,quick,menu]=creatorApp.config[key];
@@ -4654,9 +4653,11 @@ function funTile(key){
   <div class="f-links" role="group" aria-label="${name}快捷入口">${links.map(i=>{const [to,label,ic]=menu[i];return `<button type="button" data-quick="${to}" data-unit="${key}">${icon(ic)}${label}</button>`}).join('')}</div>
  </article>`
 }
+const readingMeta=['读书笔记','lBook',null,'记录阅读进度，整理摘录与章节笔记。'];
 function growthTile(key){
- const [name,mark,,desc,,menu]=creatorApp.config[key];
+ const [name,mark,,desc,,menu]=key==='reading'?[...readingMeta,null,studyApp.menuLists.reading.slice(1)]:creatorApp.config[key];
  const art={
+  reading:readingArt(),
   journal:`<g transform="rotate(-9 106 90)">
    <rect x="45" y="27" width="110" height="133" rx="9" fill="#d78b9d"/>
    <rect x="43" y="21" width="107" height="132" rx="9" fill="#fff9e8"/>
@@ -4697,8 +4698,8 @@ function growthTile(key){
    <path d="m70 83 4 4 10-12m-38 28 4 5 11-12" stroke="#388e73" stroke-width="4"/></g>
    <circle cx="155" cy="124" r="36" fill="#7cc5a5"/><path d="m139 124 11 11 22-25" stroke="white" stroke-width="7"/>`
  };
- const links={journal:[0,1,4],decision:[0,1,3],skills:[0,2],garden:[0,2],weekly:[0,4]}[key],large=links.length===3;
- return `<article class="card gh-tile ${large?'gh-big':''} c-${key}">
+ const links={journal:[0,1,4],decision:[0,1,3],skills:[0,2],reading:[0,1],garden:[0,3],weekly:[0,4]}[key];
+ return `<article class="card gh-tile c-${key}">
   <button type="button" data-module="${key}" class="gh-open" aria-label="打开${name}">
    <span class="gh-copy"><span class="gh-name">${name}</span><span class="gh-sub">${desc}</span>
    <span class="gh-enter">打开${name}${icon('arrow')}</span></span>
@@ -4713,6 +4714,7 @@ function growthTile(key){
 function drawHub(){
  const {id,title,modules}=activeSection;
  view.classList.toggle('life-hub',id==='life');
+ view.classList.toggle('growth-hub',id==='growth');
  deskTools.drawBar();
  document.title=title+' · 个人工作台';
  $('#warning').hidden=true;
@@ -4729,14 +4731,20 @@ function drawHub(){
 }
 // 分类和模块使用同一 HTML 地址的片段，返回、前进与刷新均可恢复位置。
 function showWorkspaceRoute(){
+ // 兼容已保存的阅读快捷方式，仅调整页面路径，沿用原有存储键。
+ const path=location.hash.slice(1);
+ if(path==='study'||path.startsWith('study/')){
+  const to=/^study\/reading(?:\/|$)/.test(path)?path.replace(/^study\//,'growth/'):'growth';
+  history.replaceState(null,'','#'+to)
+ }
  const [sectionKey,moduleKey,subpage]=location.hash.slice(1).split('/');
  activeSection=workspaceSections.find(s=>s.id===sectionKey)||workspaceSections[0];
  drawer(false);closeModal();
- document.body.classList.remove('study','knowledge','reading','creator',...creatorApp.keys.map(k=>'c-'+k));
+ document.body.classList.remove('study','reading','creator',...creatorApp.keys.map(k=>'c-'+k));
  if(creatorApp.keys.includes(moduleKey)&&activeSection.modules.includes(moduleKey)){
   creatorApp.open(moduleKey,subpage);return
  }
- if(activeSection.id==='study'&&activeSection.modules.includes(moduleKey)){
+ if(activeSection.id==='growth'&&moduleKey==='reading'){
   studyApp.open(moduleKey,subpage);return
  }
  document.body.classList.toggle('agenda',activeSection.modules.includes(moduleKey)&&moduleKey==='agenda');
@@ -8082,7 +8090,7 @@ const aViews=(()=>{
  return {nav,open:aOpen,render:aRender,tick}
 })();
 
-// 学习成长。两个模块共用导航和本地文件的读写流程，分别保存各自的数据。
+// 读书笔记保留原有本地存储键及备份格式。
 Object.assign(paths,{
  lCards:'M6 6V4q0-2 2-2h11q2 0 2 2v12q0 2-2 2h-1M3 8h12q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V9q0-1 1-1Zm3 5h6m-6 4h4',
  lLink:'M10 13a5 5 0 0 0 7 .8l3-3a5 5 0 0 0-7-7l-1.6 1.6M14 11a5 5 0 0 0-7-.8l-3 3a5 5 0 1 0 7 7l1.6-1.6',
@@ -8108,49 +8116,16 @@ const studyApp=(()=>{
  const lIcon=(action,title,iconName,id='')=>lBtn(action,'',iconName,`title="${esc(title)}" aria-label="${esc(title)}" data-id="${esc(id)}"`,'iconbtn'+(iconName==='trash'?' danger':''));
  const lSearch=(id,placeholder,value)=>`<label class="search">${icon('search')}<input type="search" id="${id}" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}" value="${esc(value)}"></label>`;
  const parseTags=s=>[...new Set(String(s||'').split(/[\s#＃,，、;；]+/u).filter(Boolean))];
- const mdText=text=>String(text||'').replace(/!?\[([^\]\n]*)\]\([^)\n]*\)/g,'$1').replace(/^ {0,3}(?:#{1,6}|>|[-+*])\s*/gm,'').replace(/[\x60*~_]/g,'').replace(/\s+/g,' ').trim();
- // Markdown 仅输出本地生成的结构；文本先转义，图片及原始 HTML 不参与渲染。
- function inlineMD(text){
-  const token=/(\x60[^\x60\n]+\x60|\[[^\]\n]{1,240}\]\(https?:\/\/[^()\s<>]{1,1500}\)|\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|\*[^*\n]+\*|_[^_\n]+_)/g;
-  return text.split(token).map((s,i)=>{
-   if(i%2===0)return esc(s);
-   if(s[0]==='['){
-    const stop=s.indexOf('](');
-    return `<a href="${esc(s.slice(stop+2,-1))}" target="_blank" rel="noopener noreferrer">${esc(s.slice(1,stop))}</a>`
-   }
-   const n=s[0]===s[1]?2:1,tag=s.charCodeAt(0)===96?'code':s[0]==='~'?'del':n===2?'strong':'em';
-   return `<${tag}>${esc(s.slice(n,-n))}</${tag}>`
-  }).join('')
- }
- function markdown(text){
-  const out=[];let block='',code=false;
-  function end(){if(block)out.push('</'+block+'>');block=''}
-  function use(name){if(block!==name){end();out.push('<'+name+'>');block=name}}
-  for(const line of String(text||'').replace(/\r\n?/g,'\n').split('\n')){
-   if(/^\s{0,3}\x60{3}/.test(line)){end();out.push(code?'</code></pre>':'<pre><code>');code=!code;continue}
-   if(code){out.push(esc(line)+'\n');continue}
-   const h=line.match(/^ {0,3}(#{1,6})\s+(.+)$/),li=line.match(/^\s*([-*+]|\d+\.)\s+(.*)$/);
-   if(!line.trim()){end();continue}
-   if(h){end();const k=h[1].length;out.push(`<h${k}>${inlineMD(h[2])}</h${k}>`);continue}
-   if(/^ {0,3}(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)){end();out.push('<hr>');continue}
-   if(li){use(li[1].endsWith('.')?'ol':'ul');out.push('<li>'+inlineMD(li[2].replace(/^\[ \] /,'☐ ').replace(/^\[[xX]\] /,'✓ '))+'</li>');continue}
-   const quote=/^ {0,3}>/.test(line),next=quote?'blockquote':'p';
-   if(block===next)out.push('<br>');use(next);
-   out.push(inlineMD(quote?line.replace(/^ {0,3}>\s?/,''):line))
-  }
-  end();if(code)out.push('</code></pre>');return out.join('')
- }
  const menuLists={
   reading:[['home','首页','home'],['shelf','我的书架','lShelf'],['quotes','摘录卡片','lQuote'],['chapters','章节笔记','lBook'],['actions','行动清单','tickSquare'],['year','年度回顾','tree']],
-  knowledge:[['home','首页','home'],['new','新建卡片','square'],['library','卡片库','lCards'],['links','关联视图','lGraph'],['review','复习队列','lReview'],['topics','主题地图','lMap']]
  };
- const headings={shelf:'把想读、在读和读完的书放在一起',quotes:'留下喜欢的句子，写下自己的理解',chapters:'梳理每一章的问题和收获',actions:'把阅读收获变成可以跟进的行动',year:'看看这一年的阅读足迹，写下下一步',library:'按分类、主题和标签找到你的观点',links:'查看想法之间的联系，建立双向关联',review:'按到期时间回顾卡片，安排下一次复习',topics:'围绕主题整理卡片，查看知识分布'};
- const ctl={shelf:['r-book-new','添加书籍'],quotes:['r-quote-new','添加摘录'],chapters:['r-chapter-new','写笔记'],actions:['r-action-new','添加行动'],year:['r-review-new','写回顾'],library:['k-new','新建卡片'],links:['k-link-new','添加关联'],review:['k-new','新建卡片'],topics:['k-topic-new','新建主题']};
- let mod='reading',screen='home',db,raw=null,problem='',unreadable=false,pending=null,quotePick='',stampHour=-1;
- const isReading=()=>mod==='reading',unit=()=>isReading()?reading:knowledge;
+ const headings={shelf:'把想读、在读和读完的书放在一起',quotes:'留下喜欢的句子，写下自己的理解',chapters:'梳理每一章的问题和收获',actions:'把阅读收获变成可以跟进的行动',year:'看看这一年的阅读足迹，写下下一步'};
+ const ctl={shelf:['r-book-new','添加书籍'],quotes:['r-quote-new','添加摘录'],chapters:['r-chapter-new','写笔记'],actions:['r-action-new','添加行动'],year:['r-review-new','写回顾']};
+ let mod='reading',screen='home',db,raw=null,problem='',unreadable=false,quotePick='',stampHour=-1;
+ const unit=()=>reading;
  const storageKey=()=>'qhw.pages.qinghe.'+mod+'.v1';
- const moduleName=()=>isReading()?'读书笔记':'知识卡片';
- const spaceName=key=>(key==='mine'?'我的':'示例')+(isReading()?'书房':'卡片盒');
+ const moduleName=()=>'读书笔记';
+ const spaceName=key=>(key==='mine'?'我的':'示例')+'书房';
  const currSpace=()=>spaceName(db.active);
  const lib=()=>db.books[db.active];
  const cloneLib=()=>JSON.parse(JSON.stringify(lib()));
@@ -8209,11 +8184,11 @@ const studyApp=(()=>{
   closeModal();drawStudy();notify(message||'已保存');return true
  }
  function countOf(b){
-  return isReading()?`${b.books.length} 本书 · ${b.quotes.length} 条摘录 · ${b.chapters.length} 篇笔记`:`${b.cards.length} 张卡片 · ${b.links.length} 条关联 · ${b.topics.length} 个主题`
+  return `${b.books.length} 本书 · ${b.quotes.length} 条摘录 · ${b.chapters.length} 篇笔记`
  }
  function switchSpace(){
   drawer(false);
-  openModal('切换'+(isReading()?'书房':'卡片盒'),`<div class="info-line">两个空间独立保存。选择「${spaceName('mine')}」开始记录自己的内容。</div>
+  openModal('切换'+'书房',`<div class="info-line">两个空间独立保存。选择「${spaceName('mine')}」开始记录自己的内容。</div>
    ${['mine','demo'].map(key=>`<button class="setting-row" data-l="use" data-value="${key}"><span class="iconbox">${icon(key==='mine'?'lBookmark':'lIdea')}</span><span class="fill">${spaceName(key)}<small>${countOf(db.books[key])}</small></span>${icon(key===db.active?'check':'right')}</button>`).join('')}`)
  }
  function dataSettings(){
@@ -8463,7 +8438,7 @@ const reading=(()=>{
      ${b&&k!=='log'?`<span class="r-meta">${source}${k==='action'?' · '+esc(t.category):''}</span>`:''}
     </button></div>
    ${t.tags?tagsFor(t):''}
-   <div class="l-head r-footer">${['quote','chapter'].includes(k)?button(k==='quote'?'to-card':'chapter-to-card','转为知识卡片','lCards',t.id):button(k+'-view','查看详情','eye',t.id)}${controls(k,t.id)}</div>
+   <div class="l-head r-footer">${['quote','chapter'].includes(k)?button(k==='quote'?'to-garden':'chapter-to-garden','转入数字花园','sprout',t.id):button(k+'-view','查看详情','eye',t.id)}${controls(k,t.id)}</div>
   </article>`
  }
  const nonemptyFilter=()=>!!(f.q||f.category||f.book||f.status||f.tag);
@@ -8639,7 +8614,7 @@ const reading=(()=>{
     ${k==='action'?`<div class="l-inline">${toggle(t)}${actionBadge(t)}<small class="l-text">${esc(t.category)}</small></div>`:''}
     <small>${k==='action'?(t.date?t.date+' 截止':'未设截止日')+(t.doneDate?' · '+t.doneDate+' 完成':''):t.date}</small>
     ${para(k==='chapter'?'章节内容':'原文摘录',t.text,'r-passage')+para('个人观点',t.thought)+para(k==='log'?'阅读感受':'备注',t.note)}
-    ${t.tags?tagsFor(t):''}${x?`<div class="l-inline">${button(k==='quote'?'to-card':'chapter-to-card','转为知识卡片','lCards',t.id)}${button('inspire','加入行动清单','tickSquare',t.id)}</div>`:''}`
+    ${t.tags?tagsFor(t):''}${x?`<div class="l-inline">${button(k==='quote'?'to-garden':'chapter-to-garden','转入数字花园','sprout',t.id)}${button('inspire','加入行动清单','tickSquare',t.id)}</div>`:''}`
   }
   openModal(random?'随机回顾':labels[k]+'详情',`<div class="stack">${html}<div class="l-head r-footer">${controls(k,t.id)}${random?button('random','再看一条','lShuffle',t.id,'btn primary compact'):'<button class="btn compact" data-act="close">关闭</button>'}</div></div>`)
  }
@@ -8661,7 +8636,11 @@ const reading=(()=>{
  }
  function convert(t){
   const b=bookOf(t);
-  toCard({title:(t.title||t.thought||t.text).replace(/\s+/g,' ').slice(0,60),idea:t.thought||t.text.slice(0,5000),explanation:t.text,source:'《'+b.title+'》 · '+b.author+' · 第 '+t.page+' 页',category:b.category,tags:unique([...t.tags,...b.tags]).slice(0,30)})
+  const title=(t.title||t.thought||t.text).replace(/\s+/g,' ').slice(0,100);
+  const comment=t.thought?'\n\n## 我的想法\n'+t.thought:'';
+  const quoted='> '+t.text.replace(/\n/g,'\n> ');
+  const body=(quoted.length+comment.length>30000?t.text:quoted)+comment;
+  creatorApp.gardenDraft(db.active,{title,kind:t.title?'想法':'摘录',body:body.trim(),cite:'《'+b.title+'》 · '+b.author+' · 第 '+t.page+' 页',tags:unique([...t.tags,...b.tags])})
  }
  function refresh(){const root=$('#r-results');if(root)root.innerHTML=results(kind())}
  function click(btn){
@@ -8691,7 +8670,7 @@ const reading=(()=>{
    case 'r-inspire':{
     const t=find('quote',id)||find('chapter',id);return edit('action',null,t.bookId,t)
    }
-   case 'r-to-card':case 'r-chapter-to-card':return convert(find(l==='r-to-card'?'quote':'chapter',id))
+   case 'r-to-garden':case 'r-chapter-to-garden':return convert(find(l==='r-to-garden'?'quote':'chapter',id))
   }
   const [,k,action]=l.split('-');
   if(!Object.prototype.hasOwnProperty.call(tables,k))return;
@@ -8714,30 +8693,13 @@ const reading=(()=>{
  return {blank,example,clean,render,click,input,change,reset,stats,cover}
 })();
 
-// 知识卡片。关联按无向边存储，编辑任意一端都会更新另一端。
-const knowledge=(()=>{
+ // 旧版卡片仅校验格式，不再注册模块、创建记录或进行跨设备合并。
+ function checkArchivedCards(input){
  const statusLabels={active:'已整理',draft:'草稿',archived:'已归档'};
  const statuses=Object.entries(statusLabels),topicStates=[['active','进行中'],['archived','已归档']];
- const colorKeys=['#5661b4','#238983','#ad713d','#9765a5','#35769e','#8b7d42'];
- const phaseOptions=[['','全部队列'],['due','待复习'],['future','待到期'],['none','未安排']];
- const blank=()=>({cards:[],links:[],topics:[],history:[],savedAt:null});
- const weekStart=()=>addDays(today,-((new Date(today+'T12:00:00').getDay()+6)%7));
- const due=c=>c.status==='active'&&!!c.review&&c.review<=today;
- const sortedUnique=rows=>[...new Set(rows)].sort((a,b)=>a.localeCompare(b,'zh-CN'));
- const getCard=id=>lib().cards.find(r=>r.id===id);
- const getTopic=id=>id&&lib().topics.find(r=>r.id===id);
- const getLink=id=>lib().links.find(r=>r.id===id);
- const opposite=(link,id)=>link.a===id?link.b:link.a;
- const connections=id=>lib().links.filter(e=>e.a===id||e.b===id);
- const color=name=>colorKeys[Array.from(name).reduce((a,s)=>a+s.codePointAt(0),0)%colorKeys.length];
- const stamp=()=>new Date().toISOString();
- function stats(){
-  const {cards,links}=lib(),start=weekStart(),end=addDays(start,6);
-  return {total:cards.length,week:cards.filter(c=>{const d=dateStr(new Date(c.created));return d>=start&&d<=end}).length,due:cards.filter(due).length,tags:new Set(cards.flatMap(c=>c.tags)).size,links:links.length}
- }
  function clean(b){
   function check(ok,msg){if(!ok)throw Error(msg)}
-  check(b&&['cards','topics','links'].every(key=>Array.isArray(b[key])),'知识卡片数据不完整');
+  check(b&&['cards','topics','links'].every(key=>Array.isArray(b[key])),'旧版卡片数据不完整');
   const ids=new Set(),pairs=new Set(),names=new Set();
   const validStamp=x=>typeof x==='string'&&validDate(x.slice(0,10))&&/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?Z$/.test(x);
   function txt(v,max,label,req=false){
@@ -8776,489 +8738,20 @@ const knowledge=(()=>{
   });
   return {topics,cards,links,history:b.history,savedAt:b.savedAt}
  }
- function example(){
-  const b=blank();
-  const at=days=>{const d=new Date();d.setDate(d.getDate()-days);return d.toISOString()};
-  const row=days=>({id:uid(),created:at(days),updated:at(days)});
-  function topic(name,category,tags,note,days){
-   const t={...row(days),name,category,tags:parseTags(tags),note,status:'active'};b.topics.push(t);return t.id
-  }
-  const learn=topic('如何学得更牢','学习方法','记忆 学习','把学到的内容转化为随时可用的知识。',32);
-  const write=topic('写给读者看','表达与写作','写作 表达','从片段和问题出发，组织一篇清楚的文章。',19);
-  const work=topic('设计日常流程','个人管理','效率 习惯','把日常选择变成容易坚持的小行动。',11);
-  function card(title,category,tags,topic,idea,explanation,example,source,days,offset,reviews,status='active'){
-   const c={...row(days),title,category,tags:parseTags(tags),topic,idea,explanation,example,source,note:'',status,review:offset===null?'':addDays(today,offset),reviews};b.cards.push(c);return c.id
-  }
-  const recall=card('主动回忆','学习方法','记忆 自测',learn,'先**合上书**，尝试从记忆中找回答案，再核对遗漏。','熟悉一段文字与能独立解释它，是两种不同的体验。','读完一章后，写出三个问题。第二天先作答，再翻书核对。','阅读手记 · 学习方法',25,-2,3);
-  const interval=card('间隔练习','学习方法','复习 记忆',learn,'把多次练习分布在不同的日子，给每次回忆留一点间隔。','- 答不出时，缩短间隔。\n- 能举新例子时，拉长间隔。','周一学一个概念，周二、周五分别做一次自测。','个人学习实验',16,3,2);
-  const single=card('一张卡片，一个想法','知识管理','卡片笔记 写作',write,'把可以单独解释、引用的观点写成一张卡片。','分开记录观点，用**关联**保留上下文。','把一篇关于学习的长笔记拆成主动回忆、间隔练习两张卡片。','笔记整理记录',10,2,1);
-  const prompt=card('把抽象目标变成具体提示','个人管理','习惯 行动',work,'给行动指定一个容易辨认的触发点。','用「做完某件事后，我就……」的句式写出行动。','晚饭后先打开复习队列，完成三张卡片。','周末复盘',6,0,1);
-  const reader=card('用读者的问题搭骨架','表达与写作','写作 提问',write,'把要写的内容排成读者最可能提出的一串问题。','先写问题，再为每个问题挑一个例子。','这是什么？能解决什么？我该怎么开始？','写作练习',3,4,0);
-  const explain=card('用自己的话解释','学习方法','理解 表达',learn,'试着向初学者讲清一个概念，遇到卡住的地方就回头核对。','## 练习顺序\n1. 说出概念。\n2. 举一个身边的例子。\n3. 补齐解释中的空白。','不用术语，说明为什么把练习分散到几天会有帮助。','读书会讨论',1,0,0);
-  const input=card('建立灵感收件箱','知识管理','捕捉 灵感',work,'给临时想法留一个固定位置，每周整理一次。','先记下原句和当时的情境，再决定如何处理。','在通勤路上记下听到的问题，周末将它整理成卡片。','我的实践记录',0,1,0);
-  card('从便签开始写作','表达与写作','写作 草稿',write,'先列出已有的卡片，再找出缺失的证据。','','','随手记录',0,null,0,'draft');
-  function edge(a,c,kind,note,days){b.links.push({...row(days),a,b:c,kind,note})}
-  edge(recall,interval,'互补','在每个间隔点进行一次闭卷回忆。',14);
-  edge(recall,explain,'延伸','用自己的话复述，再检查遗漏。',1);
-  edge(single,reader,'应用','让一张卡片回答一个读者问题。',3);
-  edge(explain,reader,'共通点','都从听者能否理解出发。',1);
-  edge(prompt,interval,'实践','为复习设置固定的日常提示。',5);
-  edge(input,single,'整理','把收件箱里的想法拆成独立观点。',0);
-  edge(single,recall,'应用','把标题当作自测题，遮住卡片正文。',5);
-  b.savedAt=stamp();b.history=['保存草稿 · 从便签开始写作','建立关联 · 建立灵感收件箱','新建卡片 · 建立灵感收件箱'].map((text,i)=>({text,at:new Date(Date.now()-i*260000).toISOString()}));
-  return b
+  return cleanBook(input,{clean})
  }
-
-
- const btn=(cmd,label,i='',id='',cls='link',extra='')=>lBtn('k-'+cmd,label,i,(id?'data-id="'+id+'" ':'')+extra,cls);
- const ib=(cmd,label,i,id)=>lIcon('k-'+cmd,label,i,id);
- const field=(name,html,wide=false,req=false)=>`<label class="field ${wide?'wide':''}"><span>${name}${req?'<span class="req">*</span>':''}</span>${html}</label>`;
- const line=(key,v,max,placeholder='',required=false,extra='')=>`<input type="text" id="k-${key}" value="${esc(v)}" maxlength="${max}" placeholder="${esc(placeholder)}" ${required?'required':''} ${extra}>`;
- const area=(key,v,max,hint='',req=false)=>`<textarea id="k-${key}" maxlength="${max}" rows="3" placeholder="${esc(hint)}" ${req?'required':''}>${esc(v)}</textarea>`;
- const dateInput=(v,req=false)=>`<input id="k-date" min="1000-01-01" max="9999-12-31" type="date" value="${esc(v)}" ${req?'required':''}>`;
- const modalFoot=(text='保存')=>`<div class="form-error" role="alert"></div><div class="modal-actions"><button type="button" class="btn" data-act="close">取消</button><button class="btn primary" type="submit">${icon('check')}${text}</button></div>`;
- const filterOptions=(id,title,choices,val)=>selectBox('k-f-'+id,title,[['',title],...choices],val);
- const datalist=(name,vals)=>`<datalist id="k-${name}-list">${sortedUnique(vals).map(v=>`<option value="${esc(v)}"></option>`).join('')}</datalist>`;
- const options=arr=>arr.map(c=>[c.id,c.name||c.title]);
- const textCmp=(a,b)=>a.localeCompare(b,'zh-CN');
- const normalize=s=>s.trim().toLowerCase();
- const match=(q,...texts)=>!q||texts.join(' ').toLowerCase().includes(normalize(q));
- const isMatch=(v,w)=>!v||v===w;
- const value=id=>$('#k-'+id,modal).value.trim();
- const invalid=(message,id)=>formError(message,$('#k-'+id,modal));
- const tagMarkup=tags=>tags.length?`<div class="l-tags k-tags">${tags.map(t=>`<span class="l-tag"># ${esc(t)}</span>`).join('')}</div>`:'';
- const badge=c=>`<span class="k-label ${c.status!=='active'?'k-faint':''}">${statusLabels[c.status]}</span>`;
- const category=c=>`<span class="k-category" style="--kc:${color(c.category)}"><i></i><span class="clip">${esc(c.category)}</span></span>`;
- const reviewText=c=>c.status!=='active'?'暂不复习':!c.review?'未安排':c.review===today?'今日复习':c.review<today?'逾期 · '+c.review:c.review+' 复习';
- const reviewLabel=c=>`<span class="k-when ${due(c)?'k-due':''}">${icon('lClock')}${reviewText(c)}</span>`;
- const names={library:'卡片',review:'卡片',links:'关联',topics:'主题'};
- const defaults=()=>({week:false,q:'',category:'',tag:'',topic:'',status:'',sort:'updated',phase:'due',focus:'',kind:'',limit:24});
- let section='library',f=defaults();
- function reset(){f=defaults();section='home';if(deskTools.takeDay()>today)f.phase='future'}
- function showSection(next,filter={}){
-  goStudy(next);Object.assign(f,filter);drawStudy()
- }
- function compare(a,b){
-  if(f.sort==='name')return textCmp(a.name||a.title||a.kind,b.name||b.title||b.kind);
-  if(f.sort==='review')return (a.review||'z').localeCompare(b.review||'z')||textCmp(a.title,b.title);
-  if(f.sort==='old')return a.created.localeCompare(b.created);
-  if(f.sort==='new')return b.created.localeCompare(a.created);
-  return b.updated.localeCompare(a.updated)
- }
- const phase=c=>due(c)?'due':c.review?'future':'none';
- function filtered(){
-  if(section==='topics')return lib().topics.filter(t=>isMatch(f.category,t.category)&&isMatch(f.status,t.status)&&(!f.tag||t.tags.includes(f.tag))&&match(f.q,t.name,t.category,t.tags.join(' '),t.note)).sort(compare);
-  if(section==='links'){
-   const cards=new Map(lib().cards.map(c=>[c.id,c]));
-   return lib().links.filter(e=>{
-    const a=cards.get(e.a),b=cards.get(e.b);
-    return (!f.focus||e.a===f.focus||e.b===f.focus)&&isMatch(f.kind,e.kind)&&(!f.category||a.category===f.category||b.category===f.category)&&match(f.q,a.title,b.title,e.kind,e.note,a.idea,b.idea,a.tags.join(' '),b.tags.join(' '))
-   }).sort(compare)
-  }
-  const topics=new Map(options(lib().topics)),start=weekStart(),end=addDays(start,6);
-  const inWeek=c=>{const d=dateStr(new Date(c.created));return d>=start&&d<=end};
-  return lib().cards.filter(c=>(!f.week||inWeek(c))&&(section!=='review'||c.status==='active'&&isMatch(f.phase,phase(c)))&&isMatch(f.category,c.category)&&isMatch(f.status,c.status)&&isMatch(f.topic,c.topic||'_')&&(!f.tag||c.tags.includes(f.tag))&&match(f.q,c.title,c.idea,c.explanation,c.example,c.note,c.source,c.tags.join(' '),topics.get(c.topic),c.category)).sort(compare)
- }
- function controls(){
-  const {cards,topics,links}=lib(),edges=section==='links',review=section==='review',maps=section==='topics',rows=maps?topics:cards;
-  const cats=sortedUnique(rows.map(r=>r.category)),allTags=sortedUnique(rows.flatMap(r=>r.tags)),kinds=sortedUnique(links.map(r=>r.kind));
-  if(f.category&&!cats.includes(f.category))f.category='';
-  if(f.tag&&!allTags.includes(f.tag))f.tag='';
-  if(f.focus&&!getCard(f.focus))f.focus='';
-  if(f.topic&&f.topic!=='_'&&!getTopic(f.topic))f.topic='';
-  if(f.kind&&!kinds.includes(f.kind))f.kind='';
-  const sorts=[['updated','最近修改'],['new','最新创建'],['old','最早创建'],['name',edges?'关联类型':'名称顺序']];
-  if(!maps&&!edges)sorts.push(['review','复习日期']);
-  return `<div class="card pad k-controls">
-   ${f.week?`<div class="l-head" style="margin-bottom:10px"><span class="k-label">本周新增 · ${weekStart()} 至 ${addDays(weekStart(),6)}</span>${btn('week-clear','取消本周筛选','close')}</div>`:''}
-   <div class="l-filters k-filters">
-   ${lSearch('k-query',edges?'搜索卡片、关联或说明':maps?'搜索主题、标签或备注':'搜索标题、内容或来源',f.q)}
-   ${filterOptions('category','全部分类',cats,f.category)}
-   ${edges?filterOptions('kind','全部关系',kinds,f.kind):filterOptions('tag','全部标签',allTags,f.tag)}
-   ${edges?filterOptions('focus','全部卡片',options(cards),f.focus):maps?'':filterOptions('topic','全部主题',[['_','无主题'],...options(topics)],f.topic)}
-   ${review?selectBox('k-f-phase','复习进度',phaseOptions,f.phase):edges?'':filterOptions('status','全部状态',maps?topicStates:statuses,f.status)}
-   ${selectBox('k-f-sort','排序',sorts,f.sort)}
-   ${btn('reset','重置')}
-   </div></div>`
- }
- function cardItem(c,count){
-  return `<article class="card pad k-tile">
-   <div class="l-head">${category(c)}${badge(c)}</div>
-   <button class="k-card-main" data-l="k-view" data-id="${c.id}"><h3 class="k-cut">${esc(c.title)}</h3><span class="k-excerpt k-cut">${esc(mdText(c.idea))}</span></button>
-   ${tagMarkup(c.tags)}
-   <div class="l-head k-foot"><div class="l-inline">${reviewLabel(c)}${btn('focus',count+'','lLink',c.id,'link','title="查看双向关联"')}</div>
-    <div class="k-icons">${ib('edit','编辑卡片','edit',c.id)}${ib('delete','删除卡片','trash',c.id)}</div></div>
-  </article>`
- }
- function topicItem(t,cards){
-  const done=cards.filter(c=>c.status==='active').length;
-  return `<article class="card pad k-tile" style="--kc:${color(t.name)}">
-   <div class="l-head"><span class="k-topic-icon">${icon('lMap')}</span><span class="k-label ${t.status==='archived'?'k-faint':''}">${t.status==='active'?'进行中':'已归档'}</span></div>
-   <button class="k-card-main" data-l="k-topic-view" data-id="${t.id}"><h3 class="k-cut">${esc(t.name)}</h3>
-    <span class="l-muted">${esc(t.category)} · ${cards.length} 张卡片 · 已整理 ${done} 张</span>
-    ${t.note?`<span class="k-cut k-excerpt">${esc(t.note)}</span>`:''}</button>
-    ${tagMarkup(t.tags)}
-    <div class="k-branches">${cards.slice(0,4).map(c=>`<button class="clip" data-l="k-view" data-id="${c.id}">${esc(c.title)}</button>`).join('')||'<small>尚未归入卡片</small>'}</div>
-    <div class="l-head k-foot">${btn('topic-cards','查看卡片','lCards',t.id)}
-     <div class="k-icons">${ib('topic-add','在这个主题新建卡片','plus',t.id)}${ib('topic-edit','编辑主题','edit',t.id)}${ib('topic-delete','删除主题','trash',t.id)}</div>
-    </div>
-  </article>`
- }
- function rowCard(c){
-  return `<div class="k-row list-line"><button class="k-card-main fill" data-l="k-view" data-id="${c.id}">
-   <h3 class="k-cut">${esc(c.title)}</h3>
-   <span class="l-inline">${category(c)}${reviewLabel(c)}<span class="l-muted">已复习 ${c.reviews} 次</span></span></button>
-   <div class="k-icons">${ib('schedule','设置复习日期','calendar',c.id)}${c.review?ib('unschedule','移出复习计划','close',c.id):''}${btn('recall','复习','lReview',c.id,'btn compact')}</div>
-  </div>`
- }
- function edgeRow(e,bank){
-  const a=bank.get(e.a),b=bank.get(e.b);
-  const one=c=>`<button data-l="k-view" data-id="${c.id}" class="k-node-name">${esc(c.title)}</button>`;
-  return `<div class="list-line k-row">
-   <div class="fill"><div class="l-inline">${one(a)}<span class="k-label">↔ ${esc(e.kind)}</span>${one(b)}</div>
-    ${e.note?`<div class="k-cut k-excerpt">${esc(e.note)}</div>`:''}
-   </div>
-   <div class="k-icons">${ib('link-view','关联详情','eye',e.id)}${ib('link-edit','编辑关联','edit',e.id)}${ib('link-delete','取消双向关联','trash',e.id)}</div>
-  </div>`
- }
- // 聚焦一个节点画出它的邻接关系，长标题保留可点击的完整文本。
- function graph(edges,bank){
-  if(!edges.length)return '';
-  const deg=new Map();
-  for(const e of edges)for(const k of [e.a,e.b])deg.set(k,(deg.get(k)||0)+1);
-  const center=f.focus||[...deg.keys()].sort((a,b)=>deg.get(b)-deg.get(a))[0];
-  const rows=edges.filter(e=>e.a===center||e.b===center);
-  const c=bank.get(center),shown=rows.slice(0,6),n=shown.length;
-  return `<section class="card pad k-graph">
-   <div class="l-head"><h2>关联路径</h2><small>点选相邻卡片切换中心</small></div>
-   <div class="k-graph-body">
-    <button class="k-root" data-l="k-view" data-id="${center}"><b>${esc(c.title)}</b><small>${rows.length} 条关联</small></button>
-    <div class="k-wires"><svg aria-hidden="true" viewBox="0 0 100 ${n*50}" preserveAspectRatio="none">
-    ${shown.map((e,i)=>`<path d="M0 ${n*25} C54 ${n*25} 46 ${i*50+25} 100 ${i*50+25}" stroke="${color(bank.get(opposite(e,center)).category)}" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/>`).join('')}</svg></div>
-    <div class="k-endpoints">${shown.map(e=>{
-     const d=bank.get(opposite(e,center));
-     return `<button class="k-end" data-l="k-focus" data-id="${d.id}" style="--kc:${color(d.category)}" title="${esc(d.title)}"><span class="clip">${esc(d.title)}</span><small class="clip">${esc(e.kind)}</small></button>`
-    }).join('')}</div></div>
-   <div class="l-head"><span class="l-muted">当前展示 ${shown.length} 条邻接关系</span>${btn('link-new','添加关联','plus',c.id)}</div>
-  </section>`
- }
- function results(){
-  const list=filtered(),part=list.slice(0,f.limit),count=list.length,{cards,topics,links}=lib();
-  const emptyView=(title,desc,action)=>`<div class="card">${empty(title,desc,action,'lCards')}</div>`;
-  const isReview=section==='review',isGraph=section==='links',isTopics=section==='topics';
-  const action=isTopics?btn('topic-new','新建主题','plus','','btn primary compact'):isGraph?btn('link-new','新增关联','plus',f.focus,'btn primary compact'):btn('new','新建卡片','plus','','btn primary compact');
-  if(isTopics&&!topics.length)return emptyView('还没有主题','用一个主题把相关卡片放在一起。',action);
-  if(!isTopics&&!cards.length)return emptyView('还没有卡片','先从一个值得记住的想法开始。',btn('new','新建卡片','plus','','btn primary'));
-  if(isGraph&&!links.length)return emptyView('还没有关联',cards.length<2?'至少需要两张卡片才能建立关联。':'在两张卡片之间建立联系。',cards.length<2?btn('new','新建卡片','plus','','btn primary'):action);
-  const clear=btn('reset','清除筛选','', '', 'link');
-  if(!count){
-   if(isGraph&&f.focus&&!connections(f.focus).length)return emptyView('这张卡片还没有关联','添加一条关联，或在筛选栏里切换卡片。',action+clear);
-   if(isReview&&f.phase==='due'&&!cards.some(due))return emptyView('今天的复习已完成','已整理的卡片可在全部队列中安排日期，草稿和归档卡片不参与复习。',btn('all-reviews','查看全部队列'));
-   if(isReview&&!cards.some(c=>c.status==='active'))return emptyView('还没有已整理的卡片','将卡片状态改为已整理后，即可在这里安排复习。',btn('library','前往卡片库'));
-   return emptyView('没有匹配的'+names[section],'试试其他关键词或筛选条件。',clear)
-  }
-  const heading=`<div class="l-head"><h2>${({library:'全部卡片',review:'复习清单',topics:'我的主题',links:'双向关联'})[section]} <span class="l-muted">· ${count}</span></h2>
-   ${isGraph?(f.focus?btn('reset','查看全部','lGraph'):'<small>双向关系只计一次</small>'):isTopics?'<small>'+lib().cards.filter(c=>!c.topic).length+' 张卡片未归入主题</small>':isReview?btn('recall','开始复习','lReview',list[0].id):btn('random','随机回顾','lShuffle')}</div>`;
-  const more=count>part.length?`<div class="center">${btn('more','显示更多 · 还有 '+(count-part.length)+' 条','','','btn compact')}</div>`:'';
-  if(isReview)return heading+`<div class="card pad">${part.map(rowCard).join('')}</div>`+more;
-  if(isGraph){
-   const bank=new Map(cards.map(c=>[c.id,c]));
-   return graph(list,bank)+heading+`<div class="card pad">${part.map(e=>edgeRow(e,bank)).join('')}</div>`+more
-  }
-  const grouped=new Map(),counts=new Map();
-  for(const c of cards)if(c.topic){if(!grouped.has(c.topic))grouped.set(c.topic,[]);grouped.get(c.topic).push(c)}
-  for(const e of links)for(const k of [e.a,e.b])counts.set(k,(counts.get(k)||0)+1);
-  return heading+`<div class="l-grid k-grid">${part.map(t=>isTopics?topicItem(t,grouped.get(t.id)||[]):cardItem(t,counts.get(t.id)||0)).join('')}</div>`+more
- }
- function render(screen){
-  if(screen!==section&&screen==='review')f.sort='review';
-  section=screen;
-  return controls()+`<div class="stack" id="k-results">${results()}</div>`
- }
- function refresh(){const box=$('#k-results');if(box)box.innerHTML=results()}
-
-
- function pickList(cards,selected,title='关联卡片'){
-  if(!cards.length)return `<div class="l-muted">${title} · 暂无可选卡片</div>`;
-  return `<details class="k-pick" ${selected.size?'open':''}>
-   <summary>${title} · <span id="k-picked">${selected.size}</span> 张</summary>
-   ${lSearch('k-pick-q','查找卡片','')}
-   <div class="k-options">${cards.map(c=>`<label class="row"><input type="checkbox" name="k-pick" value="${c.id}" ${selected.has(c.id)?'checked':''}><span class="clip" title="${esc(c.title)}">${esc(c.title)}</span><small class="clip">${esc(c.category)}</small></label>`).join('')}<small id="k-no-option" hidden>没有匹配的卡片</small></div>
-  </details>`
- }
- const picks=()=>new Set($$('input[name=k-pick]:checked',modal).map(el=>el.value));
- function tagsField(tags){return field('标签',line('tags',tags.join('，'),2000,'用逗号、空格或 # 分隔'),true)}
- const categoryField=(cat,rows)=>field('分类',line('category',cat,40,'选择或输入分类',true,'list="k-category-list"')+datalist('category',rows.map(c=>c.category)),false,true);
- function tagValues(){
-  const tags=parseTags(value('tags'));
-  if(tags.length>30||tags.some(t=>t.length>30)){invalid('最多 30 个标签，每个不超过 30 字','tags');return null}return tags
- }
- function create(draft={}){cardForm(null,draft)}
- function cardForm(old,draft={}){
-  const {cards,topics}=lib(),c=old||{title:draft.title||'',idea:draft.idea||draft.core||'',explanation:draft.explanation||draft.explain||'',example:draft.example||'',source:draft.source||'',category:draft.category||f.category||'未分类',tags:draft.tags||[],status:'active',topic:draft.topic||'',review:today,note:''};
-  const selected=old?new Set(connections(c.id).map(e=>opposite(e,c.id))):new Set();
-  openModal(old?'编辑卡片':'新建卡片',`<form id="k-card-form" class="stack">
-    ${field('标题',line('title',c.title,100,'例如，主动回忆',true),true,true)}
-    <div class="l-inline k-md-info"><small>正文支持 Markdown，可使用 **粗体**、标题和列表</small>${btn('preview','预览正文','eye')}</div>
-    <div id="k-preview" class="k-preview" hidden></div>
-    ${field('核心观点',area('idea',c.idea,30000,'一句话说明核心观点',true),true,true)}
-    <div class="l-fields">
-     ${field('解释',area('explanation',c.explanation,30000,'用自己的话描述'))}
-     ${field('例子',area('example',c.example,12000,'一个具体场景'))}
-     ${field('来源',line('source',c.source,1000,'书名、作者、页码或出处'),true)}
-     ${categoryField(c.category,cards)}
-     ${field('主题',selectBox('k-topic','主题',[['','无主题'],...options(topics)],c.topic))}
-     ${field('状态',selectBox('k-status','状态',statuses,c.status,'',true),false,true)}
-     ${field('复习日期（可选）',dateInput(c.review))}
-     ${tagsField(c.tags)}
-    </div>
-    ${pickList(cards.filter(t=>t.id!==c.id),selected)}
-    ${field('备注',area('note',c.note,8000,'记录疑问或后续思考'))}
-    ${modalFoot('保存卡片')}
-   </form>`,'wider');
-  const form=$('#k-card-form');
-  form.addEventListener('change',e=>{if(e.target.name==='k-pick')$('#k-picked').textContent=picks().size});
-  form.onsubmit=e=>{
-   e.preventDefault();
-   const title=value('title'),idea=value('idea'),category=value('category'),review=value('date'),tags=tagValues();
-   if(!title)return invalid('请输入标题','title');
-   if(!idea)return invalid('请输入核心观点','idea');
-   if(!category)return invalid('请填写分类','category');
-   if(review&&!validDate(review))return invalid('请填写有效的复习日期','date');
-   if(!tags)return;
-   const b=cloneLib(),now=stamp(),id=old?.id||uid();
-   const record={id,title,idea,category,tags,review,explanation:value('explanation'),example:value('example'),source:value('source'),topic:value('topic'),status:value('status'),note:value('note'),created:old?.created||now,updated:now,reviews:old?.reviews||0};
-   const chosen=picks(),removed=connections(id).filter(e=>!chosen.has(opposite(e,id)));
-   function save(){
-    if(old)b.cards=b.cards.map(c=>c.id===id?record:c);
-    else b.cards.push(record);
-    b.links=b.links.filter(e=>!removed.some(r=>r.id===e.id));
-    for(const to of chosen)if(!selected.has(to))b.links.push({id:uid(),a:id,b:to,kind:'相关',note:'',created:now,updated:now});
-    saveLib((old?'更新卡片':'新增卡片')+' · '+title,b)
-   }
-   if(removed.length){
-    const warning=$('#k-remove-ok',form);
-    if(warning?.dataset.ids!==JSON.stringify(removed.map(e=>e.id))||!warning.checked){
-     warning?.parentElement.remove();
-     $('.modal-actions',form).insertAdjacentHTML('beforebegin',`<label class="row info-line"><input type="checkbox" id="k-remove-ok">确认移除取消勾选的 ${removed.length} 条双向关联及说明</label>`);
-     $('#k-remove-ok').dataset.ids=JSON.stringify(removed.map(e=>e.id));return invalid('请确认是否解除关联','remove-ok')
-    }
-   }
-   save()
-  };
-  $('#k-title').focus({preventScroll:true})
- }
- function bodyText(c){
-  return `<div class="k-main-copy l-md">${markdown(c.idea)}</div>`+[['解释',c.explanation],['例子',c.example]].map(([name,text])=>text?`<section><h3>${name}</h3><div class="l-md">${markdown(text)}</div></section>`:'').join('')
- }
- function displayCard(c,recall=false,random=false,revealed=false){
-  if(!c)return;
-  const edges=connections(c.id),topic=getTopic(c.topic),show=!recall||revealed;
-  const linkList=edges.map(e=>{
-   const other=getCard(opposite(e,c.id));
-   return `<div class="list-line between"><button class="k-node-name fill" data-l="k-view" data-id="${other.id}">${esc(other.title)}</button><span class="k-label">${esc(e.kind)}</span>${ib('link-view','查看关联','lLink',e.id)}</div>`
-  }).join('');
-  const attrs=random?'data-random="1"':'';
-  const controls=recall?`<div class="stack">
-    ${show?(c.status==='active'?`<div class="k-feedback"><div class="l-muted">回忆得怎么样？选择下次复习时间</div>
-    <div class="k-grades">${[[1,'忘了'],[3,'模糊'],[7,'记得'],[30,'熟悉']].map(([days,label])=>btn('grade',`${label}<small>${days} 天后</small>`,'',c.id,'k-grade',`data-days="${days}" ${attrs}`)).join('')}</div></div>`:'<small>只有已整理的卡片会进入复习队列。</small>'):btn('reveal','查看答案','eye',c.id,'btn primary',attrs)}
-    <div class="l-head">${btn('view','卡片详情','lCards',c.id)}${random?btn('random','换一张','lShuffle',c.id):btn('schedule','改日期','calendar',c.id)}</div>
-   </div>`:
-   `<div class="l-head">${btn('recall','现在复习','lReview',c.id)}<div class="k-icons">${ib('delete','删除卡片','trash',c.id)}${btn('edit','编辑','edit',c.id,'btn compact')}</div></div>`;
-  openModal(recall?(random?'随机回顾':'复习卡片'):'卡片详情',`<div class="stack">
-   <div class="l-head">${category(c)}${badge(c)}</div><h2 class="l-text">${esc(c.title)}</h2>
-   ${show?bodyText(c)+tagMarkup(c.tags)+
-    (c.source?`<div class="l-text l-muted">来源　${esc(c.source)}</div>`:'')+
-    (c.note?`<div class="l-text info-line">备注　${esc(c.note)}</div>`:''):'<p class="l-muted">先尝试回忆核心观点，再核对答案。</p>'}
-   ${!recall?`<div class="l-inline"><span class="l-muted">${clock(c.created).slice(0,10)} 创建 · 已复习 ${c.reviews} 次</span>${reviewLabel(c)}${topic?btn('topic-view',esc(topic.name),'lMap',topic.id,'k-node-name'):''}</div>
-   <section class="k-divider"><div class="l-head"><h3>双向关联 · ${edges.length}</h3>${btn('link-new','添加关联','plus',c.id)}</div>${linkList||'<p class="l-muted">还没有和其他卡片建立联系。</p>'}</section>`:''}
-   ${controls}
-  </div>`,'wider')
- }
- function removeCard(c){
-  ask('删除卡片？',`将删除「${c.title}」、它的复习安排和 ${connections(c.id).length} 条双向关联。其他卡片不受影响。`,'确认删除',()=>{
-   const b=cloneLib();b.cards=b.cards.filter(t=>t.id!==c.id);b.links=b.links.filter(e=>e.a!==c.id&&e.b!==c.id);
-   saveLib('已删除卡片 · '+c.title,b)
-  })
- }
- function schedule(c){
-  openModal('设置复习日期',`<form id="k-schedule-form" class="stack"><h3 class="l-text">${esc(c.title)}</h3>${field('下次复习',dateInput(c.review||today,true),false,true)}${modalFoot('保存日期')}</form>`);
-  $('#k-schedule-form').onsubmit=e=>{e.preventDefault();const d=value('date');if(!validDate(d))return invalid('请填写有效日期','date');reviewDate(c,d)}
- }
- function reviewDate(c,d,graded=false){
-  const b=cloneLib(),r=b.cards.find(t=>t.id===c.id);r.review=d;r.updated=stamp();if(graded)r.reviews++;
-  return saveLib((graded?'复习完成，下次 '+d:d?'调整复习日期':'已移出复习计划')+' · '+c.title,b)
- }
- function randomCard(exclude){
-  let cards=lib().cards.filter(c=>c.status==='active');
-  if(!cards.length){notify('还没有已整理的卡片，先创建或整理一张卡片吧。',true);return}
-  if(cards.length>1)cards=cards.filter(c=>c.id!==exclude);
-  displayCard(cards[Math.floor(Math.random()*cards.length)],true,true)
- }
-
-
- function linkForm(old,focus){
-  const {cards,links}=lib();
-  if(cards.length<2){
-   openModal('添加关联',empty('还需要更多卡片','至少有两张卡片才能建立关联。',btn('new','新建卡片','plus','','btn primary'),'lLink'));return
-  }
-  const src=old?.a||focus||cards[0].id;
-  const targets=cards.filter(c=>c.id!==src&&!links.some(e=>[e.a,e.b].includes(src)&&[e.a,e.b].includes(c.id)));
-  const destination=old?.b||targets[0]?.id||cards.find(c=>c.id!==src).id;
-  const names=options(cards);
-  openModal(old?'编辑双向关联':'建立双向关联',`<form id="k-link-form" class="stack">
-   ${field('卡片一',selectBox('k-a','卡片一',names,src,'',true),false,true)}
-   ${field('卡片二',selectBox('k-b','卡片二',names,destination,'',true),false,true)}
-   ${field('关系类型',line('kind',old?.kind||'相关',24,'选择或输入关系',true,'list="k-kinds-list"')+datalist('kinds',['相关','延伸','对比','互补','应用','实践',...links.map(e=>e.kind)]),false,true)}
-   ${field('关联说明',area('note',old?.note||'',8000,'这两个想法有什么联系？'))}
-   ${modalFoot('保存关联')}</form>`);
-  $('#k-link-form').onsubmit=e=>{
-   e.preventDefault();
-   const a=value('a'),to=value('b'),kind=value('kind');
-   if(a===to)return invalid('请选择两张不同的卡片','b');
-   if(!kind)return invalid('请填写关系类型','kind');
-   if(links.some(e=>e.id!==old?.id&&(e.a===a&&e.b===to||e.b===a&&e.a===to)))return invalid('这两张卡片已经关联，请直接编辑原关联','b');
-   const b=cloneLib(),now=stamp(),r={id:old?.id||uid(),a,b:to,kind,note:value('note'),created:old?.created||now,updated:now};
-   if(old)b.links=b.links.map(t=>t.id===old.id?r:t);else b.links.push(r);
-   saveLib((old?'更新关联':'新建关联')+' · '+getCard(a).title+' ↔ '+getCard(to).title,b)
-  }
- }
- function linkView(e){
-  const node=id=>btn('view',esc(getCard(id).title),'lCards',id,'k-node-name');
-  openModal('关联详情',`<div class="stack">
-   ${node(e.a)}<div class="l-inline">${icon('lLink')}<span class="k-label">${esc(e.kind)}</span></div>${node(e.b)}
-   <div class="info-line l-text">${esc(e.note||'未填写关联说明')}</div>
-   <div class="modal-actions">${btn('link-delete','解除关联','trash',e.id,'btn')+btn('link-edit','编辑','edit',e.id,'btn primary')}</div></div>`)
- }
- function linkDelete(e){
-  ask('解除双向关联？',`将删除「${getCard(e.a).title}」和「${getCard(e.b).title}」之间的关联及说明，两张卡片都会保留。`,'确认解除',()=>{
-   const b=cloneLib();b.links=b.links.filter(t=>t.id!==e.id);saveLib('已解除关联 · '+getCard(e.a).title,b)
-  })
- }
- function topicForm(old){
-  const {cards,topics}=lib(),t=old||{name:'',category:f.category||'未分类',tags:[],status:'active',note:''};
-  const group=cards.filter(c=>!c.topic||c.topic===t.id),selected=new Set(group.filter(c=>c.topic===t.id).map(c=>c.id));
-  openModal(old?'编辑主题':'新建主题',`<form id="k-topic-form" class="stack">
-   ${field('主题名称',line('name',t.name,60,'例如，写作的方法',true),true,true)}
-   <div class="l-fields">${categoryField(t.category,topics)}${field('状态',selectBox('k-status','主题状态',topicStates,t.status,'',true),false,true)}${tagsField(t.tags)}</div>
-   ${pickList(group,selected,'归入卡片')}
-   <small>只列出未归类和本主题的卡片。移动其他主题里的卡片，请在卡片编辑器中更改主题。</small>
-   ${field('备注',area('note',t.note,8000,'这个主题主要回答什么问题？'))}
-   ${modalFoot('保存主题')}</form>`);
-  $('#k-topic-form').addEventListener('change',e=>{if(e.target.name==='k-pick')$('#k-picked').textContent=picks().size});
-  $('#k-topic-form').onsubmit=e=>{
-   e.preventDefault();
-   const name=value('name'),category=value('category'),tags=tagValues();
-   if(!name)return invalid('请输入主题名称','name');
-   if(topics.some(r=>r.id!==old?.id&&normalize(r.name)===normalize(name)))return invalid('已经有同名主题','name');
-   if(!category)return invalid('请填写分类','category');
-   if(!tags)return;
-   const b=cloneLib(),now=stamp(),r={id:old?.id||uid(),name,category,tags,note:value('note'),status:value('status'),created:old?.created||now,updated:now},chosen=picks();
-   if(old)b.topics=b.topics.map(t=>t.id===r.id?r:t);else b.topics.push(r);
-   for(const c of b.cards){
-    const next=chosen.has(c.id)?r.id:c.topic===r.id?'':c.topic;
-    if(next!==c.topic){c.topic=next;c.updated=now}
-   }
-   saveLib((old?'更新主题':'新增主题')+' · '+name,b)
-  }
- }
- function topicView(t){
-  const cards=lib().cards.filter(c=>c.topic===t.id);
-  openModal('主题详情',`<div class="stack">
-   <div class="l-head">${category(t)}<span class="k-label">${t.status==='active'?'进行中':'已归档'}</span></div>
-   <h2 class="l-text">${esc(t.name)}</h2>${tagMarkup(t.tags)}
-   <div class="l-text info-line">${esc(t.note||'未填写备注')}</div>
-   <div class="l-head"><b>${cards.length} 张卡片</b>${btn('topic-add','新建卡片','plus',t.id)}</div>
-   <div>${cards.slice(0,12).map(c=>`<div class="list-line between">${btn('view',esc(c.title),'lCards',c.id,'k-node-name')}</div>`).join('')||'<small>还没有卡片</small>'}</div>
-   <div class="l-head">${btn('topic-cards','查看全部','lCards',t.id)}<div class="k-icons">${ib('topic-edit','编辑主题','edit',t.id)}${ib('topic-delete','删除主题','trash',t.id)}</div></div>
-   </div>`)
- }
- function topicDelete(t){
-  ask('删除主题？',`将删除主题「${t.name}」，其中的卡片会保留并归为无主题。`,'确认删除',()=>{
-   const b=cloneLib();b.topics=b.topics.filter(r=>r.id!==t.id);
-   for(const c of b.cards)if(c.topic===t.id)c.topic='';
-   saveLib('已删除主题 · '+t.name,b)
-  })
- }
- function click(button){
-  const {l,id,random,days}=button.dataset;
-  const c=id&&getCard(id),t=id&&getTopic(id),e=id&&getLink(id);
-  switch(l){
-   case 'k-new':return create();
-   case 'k-view':return displayCard(c);
-   case 'k-edit':return cardForm(c);
-   case 'k-delete':return removeCard(c);
-   case 'k-preview':{
-    const box=$('#k-preview');
-    box.hidden=!box.hidden;button.innerHTML=icon('eye')+(box.hidden?'预览正文':'收起预览');
-    if(!box.hidden){
-     box.innerHTML=bodyText({idea:value('idea')||'还没有填写核心观点。',explanation:value('explanation'),example:value('example')});
-     box.scrollIntoView({block:'nearest'})
-    }
-    return
-   }
-   case 'k-random':return randomCard(id);
-   case 'k-recall':return displayCard(c,true);
-   case 'k-reveal':return displayCard(c,true,!!random,true);
-   case 'k-grade':{
-    const d=addDays(today,Number(days));
-    if(reviewDate(c,d,true)&&!random&&section==='review'&&f.phase==='due'){
-     const next=filtered()[0];
-     if(next){displayCard(next,true);notify('已完成一张，下次复习 '+d)}
-    }
-    return
-   }
-   case 'k-unschedule':return ask('移出复习计划？',`将清除「${c.title}」的复习日期，保留卡片和复习次数。`,'确认移出',()=>reviewDate(c,''));
-   case 'k-schedule':return schedule(c);
-   case 'k-link-new':return linkForm(null,id||f.focus);
-   case 'k-link-edit':return linkForm(e);
-   case 'k-link-delete':return linkDelete(e);
-   case 'k-link-view':return linkView(e);
-   case 'k-focus':return showSection('links',{focus:id});
-   case 'k-topic-new':return topicForm();
-   case 'k-topic-edit':return topicForm(t);
-   case 'k-topic-delete':return topicDelete(t);
-   case 'k-topic-view':return topicView(t);
-   case 'k-topic-add':return create({topic:id,category:t.category});
-   case 'k-topic-cards':return showSection('library',{topic:id});
-   case 'k-library':return goStudy('library');
-   case 'k-all-reviews':f={...defaults(),phase:'',sort:'review'};return drawStudy();
-   case 'k-reset':f=defaults();if(section==='review')f.sort='review';return drawStudy();
-   case 'k-week':return showSection('library',{week:true});
-   case 'k-week-clear':f.week=false;return drawStudy();
-   case 'k-tag':return showSection('library',{tag:button.dataset.tag||''});
-   case 'k-more':f.limit+=24;return refresh()
-  }
- }
- function input(t){
-  if(t.id==='k-query'){f.q=t.value;f.limit=24;refresh()}
-  if(t.id==='k-pick-q'){
-   let count=0;
-   for(const row of $$('.k-options label',modal)){row.hidden=!match(t.value,row.textContent);if(!row.hidden)count++}
-   $('#k-no-option').hidden=!!count
-  }
-  if(['k-idea','k-explanation','k-example'].includes(t.id)&&!$('#k-preview').hidden)$('#k-preview').innerHTML=bodyText({idea:value('idea'),explanation:value('explanation'),example:value('example')})
- }
- function change(t){
-  if(t.id.startsWith('k-f-')){f[t.id.slice(4)]=t.value;f.limit=24;refresh()}
- }
- return {blank,example,clean,stats,create,reset,render,click,input,change}
-})();
-
  // 首页从当前空间即时计算，所有入口复用子页的操作。
  const recentFirst=(a,b)=>b.updated.localeCompare(a.updated);
  const viewLink=(to,caption='查看全部')=>lBtn('nav',caption+icon('right'),'',`data-to="${to}"`,'link');
  const dateLabel=d=>!d?'':d===today?'今天':d===addDays(today,-1)?'昨天':(d.slice(0,4)===today.slice(0,4)?'':d.slice(0,4)+'年')+Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日';
  const recordBtn=(action,label,id,cls='link',ic='')=>lBtn(action,label,ic,`data-id="${esc(id)}"`,cls);
  function metrics(stats){
-  const rows=isReading()?[
+  const rows=[
    ['在读数量',stats.reading,'本','lBook','r-reading'],['年度已读',stats.finished,'本','tickSquare','nav','year'],['摘录数量',stats.quotes,'条','lQuote','nav','quotes'],['连续阅读',stats.streak,'天','lFire','r-logs'],['平均评分',stats.rating?stats.rating.toFixed(1):'—','/ 5','lStar','r-rated']
-  ]:[
-   ['卡片总数',stats.total,'张','lCards','nav','library'],['本周新增',stats.week,'张','square','k-week'],['待复习',stats.due,'张','lReview','nav','review'],['标签数量',stats.tags,'个','lTag','tags'],['已建立关联',stats.links,'条','lGraph','nav','links']
   ];
   return `<div class="l-kpis">${rows.map(([name,n,u,ic,a,dest],i)=>`<button class="l-stat card" data-l="${a}" ${dest?'data-to="'+dest+'"':''}>
     <span class="l-stat-title"><span class="iconbox">${icon(ic)}</span>${name}</span>
-    <span class="l-stat-num"><strong>${n}</strong>${u}</span>${i===0?icon(isReading()?'lBook':'lStack','l-watermark'):''}</button>`).join('')}</div>`
+    <span class="l-stat-num"><strong>${n}</strong>${u}</span>${i===0?icon('lBook','l-watermark'):''}</button>`).join('')}</div>`
  }
  function pastActions(showAll=false){
   const rows=lib().history.slice(0,showAll?50:3);
@@ -9293,7 +8786,7 @@ const knowledge=(()=>{
   return `<section class="card pad l-quote">
    <div class="l-head"><h2><span>“</span>摘录回顾</h2>${b.quotes.length>1?lBtn('shuffle-quote','换一条','lShuffle','','link'):viewLink('quotes')}</div>
    <button class="l-quote-body" data-l="r-quote-view" data-id="${q.id}"><span>${esc(q.text)}</span><small class="clip">《${esc(book.title)}》 · 第 ${q.page} 页</small></button>
-   <div class="l-head">${recordBtn('r-to-card','转为知识卡片',q.id,'link','lCards')}${recordBtn('r-inspire','添加行动',q.id,'link','plus')}</div>
+   <div class="l-head">${recordBtn('r-to-garden','转入数字花园',q.id,'link','sprout')}${recordBtn('r-inspire','添加行动',q.id,'link','plus')}</div>
   </section>`
  }
  function actionList(){
@@ -9321,119 +8814,49 @@ const knowledge=(()=>{
     </div></div>
    </div></div>${pastActions()}`
  }
- function tagCloud(){
-  const map=new Map();
-  for(const c of lib().cards)for(const tag of c.tags)map.set(tag,(map.get(tag)||0)+1);
-  const tags=[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-CN'));
-  openModal('全部标签',`<div class="stack">${lSearch('study-tag-filter','查找标签','')}<div id="study-tags" class="l-tags"></div></div>`);
-  const show=value=>{
-   $('#study-tags').innerHTML=tags.filter(([k])=>k.toLowerCase().includes(value.trim().toLowerCase())).map(([tag,n])=>lBtn('k-tag','#'+esc(tag)+' · '+n,'',`data-tag="${esc(tag)}"`,'l-tag')).join('')||'<p class="l-muted">'+(tags.length?'没有匹配的标签。':'为卡片添加标签后，可从这里查找。')+'</p>'
-  };
-  show('');$('#study-tag-filter').oninput=e=>show(e.target.value)
- }
- function recentCards(){
-  const {cards,links}=lib(),rows=[...cards].sort(recentFirst).slice(0,5);
-  const active=cards.filter(c=>c.status==='active'),reviewed=active.filter(c=>c.reviews>0).length;
-  const badge=['#5364ac','#288879','#ad7138','#8a62aa'];
-  return `<section class="card pad l-card-feed"><div class="l-head"><h2>最近更新</h2>${viewLink('library','卡片库')}</div>
-  ${rows.map((t,i)=>{
-   const count=links.filter(l=>l.a===t.id||l.b===t.id).length;
-   return `<article class="l-notecard" style="--mark:${badge[i]}">
-     <div class="l-head"><button data-l="k-view" data-id="${t.id}" class="l-card-open"><span class="clip">${esc(t.title)}</span></button>
-      <span class="l-card-kind clip">${esc(t.status==='draft'?'草稿':t.status==='archived'?'已归档':t.category)}</span></div>
-     <button class="l-preview" data-l="k-view" data-id="${t.id}">${esc(mdText(t.idea))}</button>
-     <div class="l-head"><div class="l-tags">${t.tags.slice(0,2).map(k=>lBtn('k-tag','#'+esc(k),'',`data-tag="${esc(k)}"`,'l-tag')).join('')}</div>
-      ${count?recordBtn('k-focus',count+' 条关联',t.id,'link','lLink'):recordBtn('k-link-new','添加关联',t.id,'link','lLink')}</div>
-    </article>`
-  }).join('')||empty('还没有知识卡片','用自己的话写下一个想法，或从读书摘录生成草稿。',lBtn('k-new','新建卡片','plus','','btn primary'),'lCards')}
-    ${active.length?`<div class="l-coverage"><div class="between"><span>已复习过的卡片<span class="l-only"> · 仅统计已整理</span></span><b>${reviewed} / ${active.length}</b></div>${progress(reviewed/active.length,'var(--accent)')}</div>`:''}</section>`
- }
- function dueCard(){
-  const rows=lib().cards.filter(c=>c.status==='active'&&c.review&&c.review<=today).sort((a,b)=>a.review.localeCompare(b.review));
-  const pending=rows.length;
-  return `<section class="card pad l-due-card">
-    <div class="l-head"><h2>复习队列 <small>${pending}</small></h2>${viewLink('review','全部复习')}</div>
-    ${pending?`<div class="l-review-main"><div class="l-inline">${icon('lReview')}<strong>${pending} 张待复习</strong></div>
-     ${recordBtn('k-recall','开始复习',rows[0].id,'btn primary compact')}</div>
-     ${rows.slice(0,3).map(t=>`<button class="l-due-item" data-l="k-recall" data-id="${t.id}"><span class="clip">${esc(t.title)}</span><small class="${t.review===today?'':'negative'}">${t.review===today?'今天':dateLabel(t.review)+' 到期'}</small>${icon('right')}</button>`).join('')}`:
-     `<div class="l-review-main">${icon('tickRing')}<span class="fill">${lib().cards.length?'当前没有到期卡片':'设置复习日期后，卡片会在这里出现。'}</span></div>`}
-    ${lib().cards.length?lBtn('k-random','随机回顾一张','lShuffle','','link'):''}
-   </section>`
- }
- function topicsCard(){
-  const {topics,cards}=lib();
-  const palette=['#555eaf','#2e9c8b','#d79a53','#9472b9'];
-  const ranked=topics.map(t=>({...t,n:cards.filter(c=>c.topic===t.id).length})).sort((a,b)=>b.n-a.n).slice(0,4);
-  return `<section class="card pad l-topics"><div class="l-head"><h2>主题分布</h2>${viewLink('topics','主题地图')}</div>
-   ${ranked.map((t,i)=>`<button class="l-topic" data-l="k-topic-cards" data-id="${t.id}"><span class="between"><span class="clip">${esc(t.name)}</span><small>${t.n} 张</small></span>${progress(t.n/Math.max(1,cards.length),palette[i])}</button>`).join('')||'<p class="l-muted">创建一个主题，把相关的卡片放在一起。</p>'}
-   ${lBtn('k-topic-new','新建主题','plus','','link')}</section>`
- }
- function knowledgeHome(){
-  return metrics(knowledge.stats())+`<div class="l-split">${recentCards()}<div class="stack">${dueCard()}${topicsCard()}
-   <div class="card pad l-next"><h2>快捷入口</h2><div class="l-next-list">
-    ${lBtn('k-new','新建卡片','square','','l-shortcut')}${lBtn('k-link-new','建立关联','lLink','','l-shortcut')}${lBtn('tags','标签索引','lTag','','l-shortcut')}${lBtn('nav','关联视图','lGraph','data-to="links"','l-shortcut')}
-   </div></div></div></div>${pastActions()}`
- }
-
- function toCard(draft){
-  pending={draft,space:db.active};
-  navigateWorkspace('study/knowledge/from-reading')
- }
  function launch(key,sub){
   page='study';mod=key;
   document.body.classList.remove('hub','agenda','habits');
   document.body.classList.add('study',key);
   today=dateStr();nowMonth=today.slice(0,7);
   readLib();quotePick='';
-  const transfer=mod==='knowledge'&&sub==='from-reading'?pending:null;pending=null;
-  if(transfer){
-   if(db.active!==transfer.space&&!storeLib({...db,active:transfer.space})){
-    goStudy('home');notify('无法切换到对应空间，摘录仍保存在读书笔记。',true);return
-   }
-   goStudy('library');
-   knowledge.create(transfer.draft);
-   const form=$('#k-card-form');
-   if(form)form.insertAdjacentHTML('afterbegin',`<div class="info-line">来自读书笔记 · 保存到「${currSpace()}」。可修改草稿，原笔记不受影响。</div>`);
-   return
-  }
   goStudy(sub||'home')
  }
  function goStudy(dest){
   drawer(false);closeModal();
   screen=dest!=='new'&&menuLists[mod].some(row=>row[0]===dest)?dest:'home';
   unit().reset();
-  const path='#study/'+mod+(screen==='home'?'':'/'+screen);
+  const path='#growth/'+mod+(screen==='home'?'':'/'+screen);
   if(location.hash!==path)history.replaceState(null,'',path);
   drawStudy();window.scrollTo(0,0);
   if(dest==='new')openNew()
  }
  function openNew(){
   drawer(false);
-  if(isReading())reading.click({dataset:{l:'r-book-new'}});
-  else knowledge.create()
+  reading.click({dataset:{l:'r-book-new'}})
  }
  function drawStudy(){
   if(page!=='study')return;
-  const r=isReading(),name=moduleName(),menu=menuLists[mod],home=screen==='home',title=menu.find(e=>e[0]===screen)[1];
+  const name=moduleName(),menu=menuLists[mod],home=screen==='home',title=menu.find(e=>e[0]===screen)[1];
   const hour=new Date().getHours(),hello=hour<5?'夜深了':hour<11?'早上好':hour<14?'中午好':hour<18?'下午好':'晚上好';
-  const label=r?'lBook':'lCards',date=today.slice(0,4)+'年'+(+today.slice(5,7))+'月'+(+today.slice(8))+'日　星期'+'日一二三四五六'[new Date(today+'T12:00:00').getDay()];
-  const [action,caption]=ctl[screen]||(r?ctl.shelf:ctl.library);
+  const label='lBook',date=today.slice(0,4)+'年'+(+today.slice(5,7))+'月'+(+today.slice(8))+'日　星期'+'日一二三四五六'[new Date(today+'T12:00:00').getDay()];
+  const [action,caption]=ctl[screen]||ctl.shelf;
   stampHour=hour;
   document.title=(home?'':title+' · ')+name+' · 个人工作台';
   $('#sidebar').innerHTML=`<div class="brand ledger-logo">${logo}${name}<button class="iconbtn mobile" style="margin-left:auto;color:white" data-act="drawer-close" aria-label="关闭菜单">${icon('close')}</button></div>
    <button class="hub-back" data-hub>${icon('back')}返回工作台</button>
    <nav aria-label="${name}导航">${menu.map(([dest,text,ic])=>`<button data-l="nav" data-to="${dest}" ${dest===screen?'class="current" aria-current="page"':''}>${icon(ic)}${text}</button>`).join('')}</nav>
-   <button class="l-peer" data-module="${r?'knowledge':'reading'}">${icon(r?'lCards':'lBook')}${r?'知识卡片':'读书笔记'}${icon('lArrow')}</button>
+   <button class="l-peer" data-module="garden">${icon('sprout')}数字花园${icon('lArrow')}</button>
    <div class="garden">${garden()}</div>
    <button class="book" data-l="switch"><span class="iconbox">${icon(label)}</span><span class="fill">${currSpace()}<small>${db.active==='demo'?'切换到个人空间':'查看示例数据'}</small></span>${icon('switch')}</button>`;
   $('#header').innerHTML=`<div class="mobile mobilebar"><button class="iconbtn" data-act="drawer" aria-label="打开导航">${icon('menu')}</button>
     <button class="mobile-hub-back" data-hub>${icon('back')}工作台</button><button class="switch" data-l="switch">${currSpace()}${icon('chev')}</button></div>
-   <div class="headcopy">${home?`<h1 class="greeting">${hello}，${r?'今天读点什么？':'回顾一下新想法'}${hour<5||hour>=18?moon:sun}</h1>`:`<h1>${title}</h1>`}
+   <div class="headcopy">${home?`<h1 class="greeting">${hello}，今天读点什么？${hour<5||hour>=18?moon:sun}</h1>`:`<h1>${title}</h1>`}
    <div class="subtitle">${home?`<time datetime="${today}">${date}</time>`:headings[screen]}<span class="sep"></span><button class="link" data-l="switch">${icon(label)}${currSpace()}${icon('chev')}</button></div></div>
    <div class="toolbar"><button class="btn settings" data-l="settings" aria-label="数据设置" title="数据设置">${icon('settings')}<span>数据设置</span></button>
    ${lBtn(action,caption,'plus','','btn primary')}</div>`;
   warn(problem);
-  view.innerHTML=home?(r?readingHome():knowledgeHome()):unit().render(screen);
+  view.innerHTML=home?readingHome():unit().render(screen);
   for(const n of $$('.l-stat-num strong',view)){
    if(n.scrollWidth>n.clientWidth&&n.clientWidth>0)n.style.fontSize=Math.max(14,Math.floor(parseFloat(getComputedStyle(n).fontSize)*n.clientWidth/n.scrollWidth))+'px'
   }
@@ -9442,7 +8865,7 @@ const knowledge=(()=>{
   if(page!=='study')return;
   const btn=e.target.closest('[data-l]');if(!btn)return;
   const {l,to,value}=btn.dataset;
-  if(l.startsWith(isReading()?'r-':'k-'))return unit().click(btn);
+  if(l.startsWith('r-'))return unit().click(btn);
   switch(l){
    case 'nav':return to==='new'?openNew():goStudy(to);
    case 'settings':return dataSettings();
@@ -9454,7 +8877,6 @@ const knowledge=(()=>{
    case 'import':return $('#studyFile').click();
    case 'clear':return ask('清空数据？','将永久清除'+(unreadable?'本模块的异常存储':'「'+currSpace()+'」的所有记录')+'。其他工作台不受影响。建议先导出备份。','确认清空',()=>replaceLib(unit().blank(),'已清空'+currSpace()));
    case 'past':return openModal('最近操作',pastActions(true));
-   case 'tags':return tagCloud();
    case 'shuffle-quote':{
     const rows=lib().quotes.filter(t=>t.id!==quotePick);
     if(rows.length){quotePick=rows[Math.floor(Math.random()*rows.length)].id;$('.l-quote',view).outerHTML=quoteFeature()}
@@ -9468,7 +8890,7 @@ const knowledge=(()=>{
   if(t.id==='studyFile'&&type==='change'){
    const file=t.files[0];t.value='';return restore(file)
   }
-  if(t.id?.startsWith(isReading()?'r-':'k-'))unit()[type](t)
+  if(t.id?.startsWith('r-'))unit()[type](t)
  });
  QHStore.listen(e=>{
   if(page!=='study'||e.key!==storageKey()&&e.key!==null)return;
@@ -9484,14 +8906,14 @@ const knowledge=(()=>{
   drawStudy()
  }
  function odSource(id){
-  const api=id==='reading'?reading:knowledge;
+  const api=reading;
   return {
    clean:b=>cleanBook(b,api),
    blank:()=>cleanBook(api.blank(),api),
    demo:()=>{const b=api.example();b.savedAt=b.savedAt||stamp();return cleanBook(b,api)}
   }
  }
- return {menuLists,open:launch,render:drawStudy,tick,odSource}
+ return {menuLists,open:launch,render:drawStudy,tick,odSource,checkArchivedCards}
 })();
 
 // 内容创作。入口、主题、导航、持久化、备份与跨工作台草稿。
@@ -9503,8 +8925,8 @@ const creatorApp=(()=>{
    [['decisions','新建决策','square'],['compare','选项对比','gScales'],['assumptions','假设清单','lIdea'],['results','结果追踪','target'],['review','决策复盘','lReview']]],
   skills:['个人技能树','gTree','下一步想学会什么？','拆分技能、安排练习，用作品记录进步。','新增技能',
    [['map','技能地图','gTree'],['paths','学习路径','lMap'],['tasks','练习任务','tickSquare'],['proof','能力证据','trophy'],['review','阶段复盘','lReview']]],
-  garden:['数字花园','sprout','来照料你的想法吧','收集零散的想法，串联笔记与来源。','新建笔记',
-   [['notes','新建笔记','lPen'],['topics','主题地图','lMap'],['links','双向关联','lLink'],['sources','来源资料','lShelf'],['grow','待培育笔记','sprout']]],
+  garden:['数字花园','sprout','来照料你的想法吧','用 Markdown 写笔记，串联想法与来源。','新建笔记',
+   [['new','新建笔记','lPen'],['notes','全部笔记','lBook'],['topics','主题地图','lMap'],['links','双向关联','lLink'],['sources','来源资料','lShelf'],['grow','待培育笔记','sprout']]],
   weekly:['每周复盘','lReview','这一周过得怎么样？','回看本周成果与经验，定下下周重点。','新增事项',
    [['data','本周数据','lGraph'],['tasks','完成清单','tickSquare'],['events','亮点问题','lStar'],['lessons','经验沉淀','lIdea'],['plans','下周计划','aFlag']]],
   subscriptions:['订阅记录','subCard','看看近期的订阅吧','查看到期倒计时，管理续费和按量余额。','新增订阅',
@@ -9563,6 +8985,7 @@ const creatorApp=(()=>{
  const keys=Object.keys(config),apis=Object.create(null);
  const sectionOf=key=>workspaceSections.find(s=>s.modules.includes(key));
  const lifePeers={
+  reading:readingMeta,
   ledger:['个人记账','wallet',null,'记录收支与预算。'],
   habits:['习惯打卡','check',null,'打卡和查看习惯趋势。'],
   agenda:['个人日程','habitClock',null,'查看日程、待办和日历。']
@@ -16449,6 +15872,591 @@ register('skills',(()=>{
 // 数字花园。每对笔记只存一条无方向的关系，两端都能找到对方。
 register('garden',(()=>{
  const {el,val,button,tools,input,select,filter,tags,form,check,commit,find,info,search,distinct,order,sorts,chip,more,card,text,noMatches}=growthKit('gd');
+// 数字花园离线图表。只解析数据和连线，不把用户输入当作 HTML、样式或脚本。
+const gardenFigures=(()=>{
+ const block=(lang,src)=>'```'+lang+'\n'+src+'\n```';
+ const examples={
+  bar:block('chart','type: bar\ntitle: 本周阅读（分钟）\n周一: 20\n周二: 35\n周三: 30\n周四: 45\n周五: 25'),
+  line:block('chart','type: line\ntitle: 写作进度（字）\n第1天: 200\n第2天: 480\n第3天: 550\n第4天: 820\n第5天: 960'),
+  pie:block('chart','type: pie\ntitle: 本周专注时间（小时）\n阅读: 5\n写作: 3\n复盘: 2'),
+  flow:block('mermaid','flowchart TD\n  A[收集想法] --> B{是否清晰}\n  B -->|是| C[整理发布]\n  B -->|否| D[补充证据]')
+ };
+ const colors=['#247254','#cf9540','#5387b2','#a56d99','#4b9f91','#c36a53','#7864a5','#7b9143','#558199','#935a53','#866197','#936b2f'];
+ const ensure=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const chars=x=>Array.from(x);
+ const len=x=>chars(x).reduce((v,c)=>v+(c.charCodeAt(0)>255?14:8),0);
+ const txt=(x,y,s,more='')=>`<text x="${x}" y="${y}" ${more}>${esc(s)}</text>`;
+ const fig=(caption,content)=>`<figure class="gdf-box"><figcaption>${esc(caption)}</figcaption>${content}</figure>`;
+ const svg=(w,h,caption,body,min,ideal)=>`<div class="gdf-scroll"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(caption)}" style="min-width:${min}px;max-width:${ideal}px">${body}</svg></div>`;
+ const num=n=>String(n);
+ function chart(lines){
+  let kind='bar',title='';
+  const rows=[],names=new Map([['bar','柱状图'],['line','折线图'],['pie','饼图']]);
+  for(const l of lines){
+   const pair=l.match(/^([^:：]+)[:：](.*)$/);
+   ensure(pair,'请按「标签: 数值」逐行填写图表。');
+   const k=pair[1].trim(),v=pair[2].trim();
+   if(k==='type'||k==='类型'){kind=v.toLowerCase();continue}
+   if(k==='title'||k==='标题'){title=v;continue}
+   ensure(k&&k.length<=64&&/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(v)&&Math.abs(+v)<=1e12&&(+v===0||Math.abs(+v)>=1e-8),'请检查标签和数值，支持正负数和小数。');
+   rows.push([k,+v]);
+  }
+  ensure(names.has(kind),'type 请选择 bar、line 或 pie。');
+  ensure(rows.length&&rows.length<=(kind==='pie'?12:48),'请填写数据。饼图最多 12 项，其他图表最多 48 项。');
+  const cap=title||names.get(kind),values=rows.map(r=>r[1]);
+  if(kind==='pie'){
+   const total=values.reduce((a,b)=>a+b,0);
+   ensure(total>0&&Math.min(...values)>=0,'饼图需要非负数据，合计必须大于零。');
+   const coord=(a,r)=>[55+r*Math.sin(a),55-r*Math.cos(a)];
+   let used=0;
+   const slices=rows.map(([name,value],i)=>{
+    if(!value)return '';
+    const a=used,b=used+=value/total*Math.PI*2,arc=value>total/2?1:0;
+    const label=`<title>${esc(name)} · ${value}</title>`;
+    if(value===total)return `<circle cx="55" cy="55" r="40" fill="none" stroke="${colors[i]}" stroke-width="22">${label}</circle>`;
+    return `<path fill="${colors[i]}" d="M${coord(a,51)} A51 51 0 ${arc} 1 ${coord(b,51)} L${coord(b,29)} A29 29 0 ${arc} 0 ${coord(a,29)}Z">${label}</path>`
+   }).join('');
+   const sum=String(Number(total.toPrecision(14)));
+   const key=rows.map(([name,value],i)=>`<div><i style="background:${colors[i]}"></i><span>${esc(name)}</span><b>${value}</b><span>${+(value*100/total).toFixed(1)}%</span></div>`).join('');
+   return fig(cap,`<div class="gdf-pie"><svg viewBox="0 0 110 110" role="img" aria-label="${esc(cap)}">${slices}${txt(55,51,'合计','font-size="8"')}${txt(55,66,sum,`font-size="${Math.min(11,74/sum.length)}"`)}</svg><div class="gdf-key">${key}</div></div>`)
+  }
+  const lo=Math.min(0,...values),hi=Math.max(0,...values),top=hi===lo?1:hi;
+  const y=n=>168-136*(n-lo)/(top-lo),zero=y(0),count=rows.length;
+  const short=s=>len(s)>140?chars(s).slice(0,8).join('')+'…':s;
+  const cell=Math.max(56,Math.ceil(285/count),...rows.map(([label,n])=>Math.max(len(short(label)),len(num(n)))+12));
+  const w=count*cell+12, x=i=>6+cell*(i+.5);
+  const grid=[32,66,100,134,168,zero].map(v=>`<path d="M6 ${v}H${w-6}" stroke="${v===zero?'#becfc5':'#e3ece6'}" ${v===zero?'':'stroke-dasharray="3 4"'}/>`).join('');
+  const path=kind==='line'?`<polyline points="${values.map((n,i)=>x(i)+','+y(n)).join(' ')}" stroke="${colors[0]}" stroke-width="2.6" stroke-linejoin="round" fill="none"/>`:'';
+  const bw=Math.min(cell*.48,54);
+  const marks=rows.map(([k,n],i)=>{
+   const cx=x(i),cy=y(n);
+   const shape=kind==='line'?`<circle cx="${cx}" cy="${cy}" r="4" fill="white" stroke="${colors[0]}" stroke-width="2.5"/>`:
+    `<rect x="${cx-bw/2}" y="${Math.min(cy,zero)}" width="${bw}" height="${Math.abs(cy-zero)}" rx="3" fill="${n<0?colors[5]:colors[0]}"/>`;
+   return `<g><title>${esc(k)} · ${n}</title>${shape}${txt(cx,cy+(n>=0?-11:19),num(n),'font-weight="600"')}${txt(cx,205,short(k))}</g>`
+  }).join('');
+  return fig(cap,svg(w,218,cap,grid+path+marks,Math.ceil(w*.8),Math.round(w*1.2)))
+ }
+ // 支持 Mermaid 流程图语法子集，逐行解析。节点标识仅在本地 Map 中使用。
+ function flow(lines){
+  const head=(lines.shift()||'').match(/^(?:flowchart|graph)\s+(TD|TB|LR)$/i);
+  ensure(head,'请用 flowchart TD 或 graph LR 开头，支持方框、圆角框、菱形和箭头。');
+  const lr=head[1].toUpperCase()==='LR',byId=new Map(),edges=[];
+  const unquote=s=>s.trim().replace(/^"(.*)"$/,'$1');
+  function node(s){
+   const m=s.match(/^([\w\u3400-\u9fff]+(?:-[\w\u3400-\u9fff]+)*)\s*(?:\[([^\]]*)\]|\(([^)]*)\)|\{([^}]*)\})?/);
+   ensure(m,'节点写法示例为 A[想法]、B(归档) 和 C{是否完成}。');
+   const id=m[1],value=m[2]??m[3]??m[4];
+   if(!byId.has(id))byId.set(id,{id,label:id,shape:0,rank:0,children:[]});
+   const n=byId.get(id);
+   if(value!=null){n.label=unquote(value);n.shape=m[4]!=null?2:m[3]!=null?1:0}
+   ensure(n.label&&n.label.length<=48,'节点文字请填写 1 至 48 个字符。');
+   return [n,s.slice(m[0].length).trim()]
+  }
+  for(const line of lines){
+   let [a,rest]=node(line);
+   while(rest){
+    const m=rest.match(/^(?:-->\s*(?:\|([^|]+)\|)?|--(\s[^>]*?)-->)\s*/);
+    ensure(m,'目前支持 A --> B 和 A -->|条件| B。其他 Mermaid 语法可保留为源码。');
+    const label=unquote(m[1]||m[2]||'');
+    ensure(label.length<=14,'请将箭头上的文字缩短至 14 个字符以内。');
+    const [b,tail]=node(rest.slice(m[0].length)),edge={a,b,label};
+    a.children.push(edge);edges.push(edge);a=b;rest=tail;
+    ensure(edges.length<=40,'每张流程图最多 40 条连线。')
+   }
+  }
+  ensure(byId.size&&byId.size<=24,'请填写流程图节点，每张最多 24 个。');
+  const nodes=[...byId.values()],sorted=[];
+  // 将环路单独画到图外，按最长路径为其余节点分层。
+  function visit(n){
+   n.visiting=true;
+   for(const edge of n.children){
+    if(edge.b.visiting)edge.back=true;
+    else if(!edge.b.done)visit(edge.b)
+   }
+   n.visiting=false;n.done=true;sorted.push(n)
+  }
+  for(const n of nodes)if(!n.done)visit(n);
+  const ranks=[];
+  for(const n of sorted.reverse()){
+   for(const edge of n.children)if(!edge.back)edge.b.rank=Math.max(edge.b.rank,n.rank+1)
+  }
+  for(const n of nodes){
+   const parts=[''];
+   for(const c of chars(n.label)){
+    if(len(parts[parts.length-1]+c)>140)parts.push(c);
+    else parts[parts.length-1]+=c
+   }
+   n.parts=parts;
+   n.w=Math.max(84,Math.max(...parts.map(len))+28)*(n.shape===2?1.55:1);
+   n.h=(parts.length*19+21)*(n.shape===2?1.7:1);
+   n.depth=lr?n.w:n.h;n.breadth=lr?n.h:n.w;
+   if(!ranks[n.rank])ranks[n.rank]=[];
+   ranks[n.rank].push(n);
+  }
+  const outer=edges.filter(e=>e.b.rank!==e.a.rank+1);
+  const gap=lr?Math.max(68,...edges.map(e=>len(e.label)+36)):64;
+  const width=row=>row.reduce((sum,n)=>sum+n.breadth+24,-24);
+  const breadth=Math.max(...ranks.map(width))+24;
+  let depth=outer.length?gap:12;
+  for(const row of ranks){
+   const d=Math.max(...row.map(n=>n.depth));let x=(breadth-width(row))/2;
+   for(const n of row){
+    n.x=x+n.breadth/2;n.y=depth+d/2;
+    x+=n.breadth+24
+   }
+   depth+=gap+d
+  }
+  if(!outer.length)depth-=gap-12;
+  const pos=(x,y)=>lr?[y,x]:[x,y];
+  const dimensions=pos(breadth+outer.length*26,depth);
+  const labels=[];
+  const wires=edges.map(e=>{
+   const {a,b,label}=e,y=a.y+a.depth/2,z=b.y-b.depth/2;
+   let d,cx,cy;
+   if(b.rank===a.rank+1){
+    const mid=(y+z)/2;
+    d=`M${pos(a.x,y)} C${pos(a.x,mid)} ${pos(b.x,mid)} ${pos(b.x,z-6)}`;
+    [cx,cy]=pos((a.x+b.x)/2,mid)
+   }else{
+    const lane=breadth+outer.indexOf(e)*26;
+    d=`M${pos(a.x,y)} L${pos(a.x,y+18)} ${pos(lane,y+18)} ${pos(lane,z-18)} ${pos(b.x,z-18)} ${pos(b.x,z-6)}`;
+    [cx,cy]=pos((lane+a.x)/2,y+18)
+   }
+   if(label){
+    const w=len(label)+10;
+    cx=Math.max(w/2,Math.min(dimensions[0]-w/2,cx));
+    labels.push(`<rect x="${cx-w/2}" y="${cy-10}" width="${w}" height="20" fill="white" rx="4"/>${txt(cx,cy+4,label,'font-size="12"')}`)
+   }
+   return `<path d="${d}" stroke="#718d82" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M${pos(b.x,z)} L${pos(b.x-4,z-8)} ${pos(b.x+4,z-8)}Z" fill="#718d82"/>`
+  }).join('');
+  const boxes=nodes.map(n=>{
+   const [x,y]=pos(n.x,n.y),{w,h,shape,parts}=n;
+   const shapeSVG=shape===2?`<path d="M${x},${y-h/2} L${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}Z" fill="#fff5de" stroke="#d2a458"/>`:
+    `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${shape?18:6}" fill="#edf7f0" stroke="#7da995"/>`;
+   return shapeSVG+parts.map((s,i)=>txt(x,y+5+(i-(parts.length-1)/2)*19,s)).join('')
+  }).join('');
+  const [w,h]=dimensions;
+  return fig('流程图',svg(w,h,'流程图',wires+labels.join('')+boxes,Math.ceil(w*.88),Math.ceil(w*1.1)))
+ }
+ function render(lang,body){
+  const type=lang.trim().toLowerCase();
+  if(type!=='chart'&&type!=='mermaid')return null;
+  try{
+   ensure(body.length<=6000,'图表源码最多 6000 个字符，请拆分为多张图。');
+   const lines=body.split(type==='mermaid'?/[\n;]/:/\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('%%'));
+   ensure(lines.length<=80,'每张图最多 80 行。');
+   return type==='chart'?chart(lines):flow(lines)
+  }catch(e){
+   return fig('暂无法绘制',`<div class="gdf-warning">${esc(e.message)}</div><pre>${esc(body)}</pre>`)
+  }
+ }
+ return {examples,render}
+})();
+// 数字花园的 Markdown 子集。源文只作为文本，标签、样式、链接均由渲染器构造。
+const gardenMD=(()=>{
+ const emphasis={'**':'strong','__':'strong','*':'em','_':'em','==':'mark','~~':'del'};
+ const callouts=new Map([['note','笔记'],['info','信息'],['tip','提示'],['example','示例'],['important','重点'],['success','完成'],['warning','注意'],['danger','警告'],['question','问题'],['quote','引用']]);
+ function foreground(color){
+  const [r,g,b]=color.slice(1).match(/../g).map(v=>{const x=parseInt(v,16)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});
+  return .2126*r+.7152*g+.0722*b>.18?'#111':'#fff'
+ }
+ function urlOf(value){
+  if(!/^https?:\/\/[^\s<>"'\\]+$/i.test(value))return '';
+  try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}
+ }
+ function parse(source,resolveTitle,plain){
+  const text=plain?s=>s:esc,refs=new Map();
+  let diagrams=0;
+  function wiki(title,alias){
+   const label=text(alias||title);
+   if(plain){resolveTitle?.(title);return label}
+   if(!refs.has(title))refs.set(title,resolveTitle?.(title)||'');
+   const id=refs.get(title);
+   return id?`<button type="button" class="gmd-wiki" data-c="gd-view-notes" data-id="${esc(id)}" title="打开笔记 · ${esc(title)}">${label}</button>`:
+    `<span class="gmd-missing" title="未找到笔记 · ${esc(title)}">${label}</span>`
+  }
+  // 使用分隔符栈，未闭合标记保留原文，不以正则反复回溯整段文字。
+  function inline(s){
+   const out=[],stack=[];
+   function open(raw,key,tag,style=''){
+    if(stack.length<24)stack.push({key,tag,style,i:out.length});
+    out.push(text(raw))
+   }
+   function close(key){
+    const top=stack[stack.length-1];
+    if(!top||top.key!==key)return false;
+    stack.pop();out[top.i]=plain?'':`<${top.tag}${top.style}>`;
+    if(!plain)out.push(`</${top.tag}>`);
+    return true
+   }
+   const special=/\\[\\`*_~=[\]<>!|#{}()+.-]|`+|<\/(?:span|mark)>|<(?:span|mark)\s+style\s*=\s*["'][^<>"'\n]{1,80}["']\s*>|!\[|\[\[|\[|\*+|_+|~~|==|\n/gi;
+   const wikiLink=/([^[\]|\n]{1,160})(?:\|([^[\]\n]{1,240}))?\]\]/y;
+   const link=/([^[\]\n]{1,400})\]\(((?:[^\s()<>"'\\]|\([^\s()<>"'\\]*\)){1,2048})\)/y;
+   let last=0,m;
+   while((m=special.exec(s))){
+    const raw=m[0],i=m.index;
+    if(i>last)out.push(text(s.slice(last,i)));
+    last=special.lastIndex;
+    if(raw[0]==='\\'){out.push(text(raw.slice(1)));continue}
+    if(raw==='\n'){out.push(plain?' ':'<br>');continue}
+    if(raw[0]==='`'){
+     const end=s.indexOf(raw,last);
+     if(end<0){out.push(raw);continue}
+     const body=text(s.slice(last,end));
+     out.push(plain?body:`<code>${body}</code>`);
+     last=special.lastIndex=end+raw.length;continue
+    }
+    if(raw[0]==='<'){
+     if(/^<\//.test(raw)){
+      if(!close(raw.slice(2,-1).toLowerCase()))out.push(text(raw));
+      continue
+     }
+     const color=/^<(span|mark)\s+style\s*=\s*(["'])\s*(color|background-color)\s*:\s*(#[a-f0-9]{6})\s*;?\s*\2\s*>$/i.exec(raw);
+     if(!color){out.push(text(raw));continue}
+     const tag=color[1].toLowerCase(),prop=color[3].toLowerCase(),v=color[4];
+     if((tag==='span')!==(prop==='color')){out.push(text(raw));continue}
+     open(raw,tag,tag,` style="${prop}:${v}${tag==='mark'?';color:'+foreground(v):''}"`);continue
+    }
+    if(raw==='[['){
+     wikiLink.lastIndex=last;const w=wikiLink.exec(s);
+     if(!w||!w[1].trim()){out.push(raw);continue}
+     out.push(wiki(w[1].trim(),w[2]?.trim()));last=special.lastIndex=wikiLink.lastIndex;continue
+    }
+    if(raw==='['||raw==='!['){
+     link.lastIndex=last;const l=link.exec(s);
+     if(!l){out.push(raw);continue}
+     const url=urlOf(l[2]),label=text(l[1].trim()||(raw==='!['?'图片链接':l[2]));
+     out.push(!url?text(raw+l[0]):plain?label:`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${label}</a>`);
+     last=special.lastIndex=link.lastIndex;continue
+    }
+    const before=s[i-1]||'',after=s[last]||'';
+    if(raw[0]==='_'&&/[A-Za-z0-9]/.test(before)&&/[A-Za-z0-9]/.test(after)){out.push(raw);continue}
+    let rest=raw;
+    if(before.trim()){
+     while(rest&&stack.length){
+      const k=stack[stack.length-1].key;
+      if(!rest.startsWith(k)||!close(k))break;
+      rest=rest.slice(k.length)
+     }
+    }
+    if(after.trim()&&rest.length<=3){
+     while(rest){
+      const k=rest.slice(0,2);
+      open(k,k,emphasis[k]);rest=rest.slice(k.length)
+     }
+    }else if(rest)out.push(rest)
+   }
+   if(last<s.length)out.push(text(s.slice(last)));
+   return out.join('')
+  }
+  const item=/^( {0,16})([-+*]|\d{1,8}[.)])[ \t]+(.*)$/;
+  const rule=/^ {0,3}(?:-{3,}|\*{3,}|_{3,})\s*$/;
+  const head=/^ {0,3}(#{1,6})[ \t]+(.*)$/;
+  const fence=/^ {0,3}(`{3,}|~{3,})[ \t]*(.*)$/;
+  const quote=/^ {0,3}> ?/;
+  function cells(line){
+   const body=line.trim().replace(/^\||\|$/g,''),a=[];
+   let start=0;
+   const sep=/\\\||\[\[[^[\]\n]*\]\]|`[^`]*`|\|/g;
+   let m;
+   while((m=sep.exec(body))){
+    if(m[0]!=='|')continue;
+    a.push(body.slice(start,m.index).trim());start=sep.lastIndex
+   }
+   a.push(body.slice(start).trim());return a
+  }
+  function blocks(lines,depth=0){
+   const out=[];
+   let i=0,p=[];
+   function flush(){
+    if(!p.length)return;
+    const body=inline(p.join('\n'));out.push(plain?body:`<p>${body}</p>`);p=[]
+   }
+   function list(first){
+    const base=first[1].length,ordered=first[2].length>1,tag=ordered?'ol':'ul',start=ordered?parseInt(first[2],10):1;
+    let html=plain?'':`<${tag}${start!==1?' start="'+start+'"':''}>`;
+    while(i<lines.length){
+     const m=item.exec(lines[i]);
+     if(!m||m[1].length!==base||(m[2].length>1)!==ordered)break;
+     i++;
+     const task=/^\[([ xX])\](?:\s+|$)/.exec(m[3]),done=task&&task[1]!==' ';
+     const body=inline(m[3].slice(task?.[0].length||0));
+     if(plain)html+=body+' ';
+     else if(task)html+=`<li class="gmd-task${done?' gmd-checked':''}"><span class="gmd-tick" aria-label="${done?'已完成':'待办'}">${done?'✓':''}</span>${body}`;
+     else html+='<li>'+body;
+     while(i<lines.length){
+      const nested=item.exec(lines[i]);
+      if(nested&&nested[1].length>base){html+=list(nested);continue}
+      if(nested||!/^\s+\S/.test(lines[i])||lines[i].search(/\S/)<=base)break;
+      html+=(plain?' ':'<br>')+inline(lines[i++].trim())
+     }
+     if(!plain)html+='</li>'
+    }
+    return html+(plain?'':`</${tag}>`)
+   }
+   while(i<lines.length){
+    const line=lines[i];
+    if(!line.trim()){flush();i++;continue}
+    const start=fence.exec(line);
+    if(start){
+     flush();i++;
+     const lang=start[2].trim().split(/\s+/)[0].slice(0,32).toLowerCase(),data=[];
+     while(i<lines.length){
+      const value=lines[i++],trim=value.trim();
+      if(trim.length>=start[1].length&&trim[0]===start[1][0]&&/^(?:`+|~+)$/.test(trim))break;
+      data.push(value)
+     }
+     const body=data.join('\n');
+     if(plain){out.push(lang==='mermaid'?'流程图':lang==='chart'?(body.match(/^title\s*[:：]\s*(.*)/im)?.[1]||'数据图表'):body);continue}
+     const figure=['chart','mermaid'].includes(lang)&&diagrams++<48?gardenFigures.render(lang,body):null;
+     out.push(figure||`<div class="gmd-code">${lang?`<div>${esc(lang)}</div>`:''}<pre><code>${esc(body)}</code></pre></div>`);continue
+    }
+    const h=head.exec(line);
+    if(h){
+     flush();i++;
+     const level=h[1].length,body=inline(h[2].trimEnd().replace(/[ \t]#+$/,'').trimEnd());
+     out.push(plain?body:`<h${level}>${body}</h${level}>`);continue
+    }
+    if(rule.test(line)){flush();i++;if(!plain)out.push('<hr>');continue}
+    if(depth<5&&quote.test(line)){
+     flush();const inner=[];
+     while(i<lines.length&&quote.test(lines[i]))inner.push(lines[i++].replace(quote,''));
+     const mark=/^\[!([a-z]+)\][+-]?\s*(.*)$/i.exec(inner[0]),kind=mark?.[1].toLowerCase();
+     const title=callouts.has(kind)?inline(mark[2]||callouts.get(kind)):'';
+     if(title)inner.shift();
+     const body=blocks(inner,depth+1);
+     out.push(plain?title+' '+body:title?`<div class="gmd-call gmd-${kind}"><div class="gmd-caption">${title}</div>${body}</div>`:`<blockquote>${body}</blockquote>`);continue
+    }
+    const li=item.exec(line);
+    if(li){flush();out.push(list(li));continue}
+    if(line.includes('|')&&lines[i+1]?.includes('|')&&/^[\s|\-:]+$/.test(lines[i+1])){
+     const align=cells(lines[i+1]),header=cells(line);
+     if(header.length===align.length&&align.every(x=>/^:?-{2,}:?$/.test(x))){
+      flush();i+=2;
+      function row(values,tag){
+       if(plain)return values.map(inline).join(' ')+' ';
+       const body=values.slice(0,align.length).map((v,j)=>{
+        const a=align[j],dir=a.endsWith(':')?a.startsWith(':')?'center':'right':'left';
+        return `<${tag} style="text-align:${dir}">${inline(v)}</${tag}>`
+       }).join('');
+       return '<tr>'+body+'</tr>'
+      }
+      const rows=[];
+      while(i<lines.length&&lines[i].includes('|')&&!fence.test(lines[i]))rows.push(row(cells(lines[i++]),'td'));
+      const top=row(header,'th');
+      out.push(plain?top+rows.join(''):`<div class="gmd-table"><table><thead>${top}</thead><tbody>${rows.join('')}</tbody></table></div>`);continue
+     }
+    }
+    p.push(line);i++
+   }
+   flush();return out.join(plain?' ':'')
+  }
+  return blocks(String(source??'').replace(/\r\n?/g,'\n').split('\n'))
+ }
+ return {render:(source,resolveTitle)=>parse(source,resolveTitle,false),plain:source=>parse(source,null,true).replace(/\s+/g,' ').trim(),
+  mentions(source,title){let found=false;parse(source,t=>{if(t===title)found=true},true);return found}}
+})();
+// 源文是唯一保存的正文。当前空间内只解析标题唯一的笔记，避免同名误跳。
+function linkResolver(){
+ const titles=new Map();
+ for(const item of C().notes)titles.set(item.title,titles.has(item.title)?'':item.id);
+ return title=>titles.get(title)||''
+}
+function readBody(value){
+ return value?`<div class="gd-prose">${gardenMD.render(value,linkResolver())}</div>`:''
+}
+function mentionsOf(note){
+ if(linkResolver()(note.title)!==note.id)return '';
+ const notes=C().notes.filter(t=>t!==note&&t.body.includes('[[')&&gardenMD.mentions(t.body,note.title));
+ if(!notes.length)return '';
+ return `<div class="gd-mentions"><h3>引用这篇笔记 · ${notes.length}</h3>${notes.map(row).join('')}</div>`
+}
+function downloadMD(note){
+ if(!note)return;
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([note.body],{type:'text/markdown;charset=utf-8'}));
+ a.href=url;a.download=(note.title.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,100)||'数字花园')+'.md';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ notify('已请求下载 Markdown 正文')
+}
+function mdEditor(label,max,required){
+ const tool=(cmd,title,glyph='',cls='')=>`<button type="button" data-md="${cmd}" title="${title}" aria-label="${title}" class="${cls}">${glyph||title}</button>`;
+ const mode=(key,label)=>`<button type="button" id="gd-md-${key}" data-mode="${key}">${label}</button>`;
+ return `<div class="wide gd-write">
+  <div class="gd-mdtop"><label for="gd-body">${label}${required?'<span class="req">*</span>':''} <small>Markdown</small></label>
+   <div class="gd-modes" role="group" aria-label="视图">${mode('edit','编辑')}${mode('split','分栏')}${mode('read','预览')}</div></div>
+  <div class="gd-frame">
+   <div class="gd-format" role="group" aria-label="Markdown 格式">
+    <select aria-label="标题级别" title="标题级别" id="gd-level"><option value="" disabled selected>标题</option><option value="0">正文</option>${Array.from({length:6},(_,i)=>`<option value="${i+1}">H${i+1}　${'一二三四五六'[i]}级标题</option>`).join('')}</select>
+    ${tool('bold','加粗','<b>B</b>')}${tool('italic','斜体','<i>I</i>')}${tool('del','删除线','<s>S</s>')}
+    ${tool('highlight','高亮','<mark>高亮</mark>')}${tool('color','颜色','<span class="gd-ink">A</span> 颜色')}
+    <span class="gd-divider"></span>
+    ${tool('quote','引用',icon('lQuote'))}${tool('list','无序列表',icon('list'))}${tool('task','任务列表',icon('tickSquare'))}
+    ${tool('code','代码','&lt;/&gt;')}${tool('link','链接',icon('lLink'))}
+    ${tool('table','表格')}${tool('chart','插入图表','<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 16V8m6 8V3m6 13v-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>图表','gd-chart-tool')}
+    ${tool('more','更多格式与帮助','•••','gd-more')}
+   </div>
+   <div id="gd-shelf" hidden></div><input id="gd-file" type="file" accept=".md,.markdown,text/markdown" hidden>
+   <div class="gd-panes"><textarea id="gd-body" aria-label="${label} Markdown" maxlength="${max}" aria-required="${required}" spellcheck="false" rows="10" placeholder="写下你的想法，或用上方工具插入标题、高亮与图表…"></textarea>
+   <div class="gd-prose" id="gd-preview" tabindex="0" role="region" aria-label="Markdown 预览"></div></div>
+   <div class="gd-status"><span id="gd-tip"></span><span id="gd-count"></span></div>
+  </div></div>`
+}
+function setupEditor(value,id,note){
+ modal.classList.add('gd-edit');
+ const root=$('.gd-write',modal),ta=el('body'),preview=el('preview'),shelf=el('shelf'),level=el('level'),form=el('form');
+ const desktop=matchMedia('(min-width:880px)'),resolve=linkResolver();
+ let current='',panel='',timer;
+ ta.value=value;
+ const mini=(cmd,label)=>`<button type="button" data-md="${cmd}">${label}</button>`;
+ const colors=['#216b50','#21689d','#7749a6','#bd4952','#a05816','#27352f'];
+ const fills=['#ccf0d8','#cbe7ff','#e8dcff','#ffd7df','#ffebac','#e2e8e6'];
+ const palette=(type,caption,options)=>`<div class="gd-swatches"><small>${caption}</small>${options.map(c=>`<button type="button" style="--sw:${c}" title="${caption} ${c}" aria-label="${caption} ${c}" data-md="${type}" data-color="${c}"></button>`).join('')}<label>自选<input type="color" data-paint="${type}" value="${options[0]}" aria-label="自选${caption}"></label></div>`;
+ const panels={
+  color:()=>palette('ink','文字颜色',colors)+palette('fill','高亮底色',fills),
+  chart:()=>`<div class="gd-options">${mini('bar','柱状图')}${mini('line','折线图')}${mini('pie','饼图')}${mini('flow','流程图')}</div><small>插入示例后，可在源码里修改标题、数值或连线。流程图支持 Mermaid 常用 TD 和 LR 写法。</small>`,
+  link:()=>`<div class="gd-options">${mini('url','网页链接')}${mini('wiki','[[笔记链接]]')}<select aria-label="选择要链接的笔记" id="gd-wiki"><option value="">选择已有笔记</option>${C().notes.filter(t=>t.id!==id&&resolve(t.title)&&!/[\[\]|\n]/.test(t.title)).map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')}</select></div><small>保存后在详情中点击跳转。按唯一标题匹配，手动关联可在下方设置。</small>`,
+  more:()=>`<div class="gd-options">${mini('ordered','有序列表')}${mini('block','代码块')}${mini('rule','分隔线')}${mini('callout','提示框')}${mini('file','插入 .md 文件')}</div>
+   <small>选中文字再点格式按钮，或直接写 **加粗**、==重点==、[[笔记名]]。Ctrl / ⌘ + B 加粗，I 斜体，S 保存。图表和颜色随源码保存，其他编辑器的显示效果可能不同。</small>`
+ };
+ function showPanel(name=''){
+  panel=name===panel?'':name;
+  shelf.hidden=!panel;shelf.innerHTML=panel?panels[panel]():'';
+  for(const b of $$('.gd-format [data-md]',root))if(panels[b.dataset.md])b.setAttribute('aria-expanded',String(b.dataset.md===panel))
+ }
+ function renderPreview(){
+  if(!root.isConnected||current==='edit')return;
+  const top=preview.scrollTop;
+  preview.innerHTML=ta.value.trim()?gardenMD.render(ta.value,resolve):'<p class="gd-no-text">写下正文后，在这里查看排版。</p>';
+  for(const b of $$('.gmd-wiki',preview)){b.removeAttribute('data-c');b.disabled=true;b.title='保存后在详情中打开关联笔记'}
+  preview.scrollTop=top
+ }
+ function setMode(next){
+  if(next==='split'&&!desktop.matches)next='edit';
+  current=next;root.dataset.view=next;showPanel();
+  for(const b of $$('[data-mode]',root))b.setAttribute('aria-pressed',String(next===b.dataset.mode));
+  $('.gd-status span',root).textContent=next==='read'?'阅读预览':next==='split'?'左侧编辑 · 右侧预览':'Markdown 源码';
+  renderPreview()
+ }
+ function update(){
+  $('.gd-status span:last-child',root).textContent=ta.value.length.toLocaleString('zh-CN')+' / '+ta.maxLength.toLocaleString('zh-CN');
+  clearTimeout(timer);
+  if(current!=='edit')timer=setTimeout(renderPreview,110)
+ }
+ function replace(i,j,v,start=v.length,end=start){
+  if(ta.value.length-(j-i)+v.length>ta.maxLength)return notify('已达到字数上限，请精简正文后再插入',true);
+  const scroll=ta.scrollTop;
+  ta.focus({preventScroll:true});ta.setSelectionRange(i,j);
+  let applied=false;
+  try{applied=document.execCommand('insertText',false,v)}catch{}
+  if(!applied)ta.setRangeText(v,i,j,'end');
+  ta.setSelectionRange(i+start,i+end);ta.scrollTop=scroll;
+  if(v.includes('\n')&&i+v.length===ta.value.length)ta.scrollTop=ta.scrollHeight;
+  update();renderPreview()
+ }
+ function format(cmd,arg){
+  if(panels[cmd])return showPanel(cmd);
+  showPanel();
+  let a=ta.selectionStart,b=ta.selectionEnd;
+  const src=ta.value,raw=src.slice(a,b);
+  if(cmd==='file'){
+   const picker=el('file');
+   picker.onchange=async()=>{
+    const file=picker.files?.[0];picker.value='';
+    if(!file)return;
+    if(!/\.(md|markdown)$/i.test(file.name)||file.size>ta.maxLength*4+3)return notify('请选择符合正文长度限制的 Markdown 文件',true);
+    try{
+     const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()).replace(/\r\n?/g,'\n');
+     if(!root.isConnected||!modal.open)return;
+     if(ta.value!==src)return notify('正文有改动，请重新选择文件',true);
+     if(!text.trim())return notify('文件没有正文',true);
+     const insert=(b?'\n\n':'')+text+(b<src.length?'\n\n':'');
+     if(insert.length+src.length>ta.maxLength)return notify('插入后将超过字数限制，已保留当前内容',true);
+     replace(b,b,insert);
+     if(note&&!el('title').value.trim())el('title').value=file.name.replace(/\.[^.]+$/,'').slice(0,160);
+     notify('已插入 Markdown，保存后写入花园')
+    }catch{notify('读取失败，请选用 UTF-8 编码的 Markdown 文件',true)}
+   };
+   picker.click();return
+  }
+  function wrap(left,right,placeholder){
+   const s=raw||placeholder;
+   if(raw&&src.slice(Math.max(0,a-left.length),a)===left&&src.slice(b,b+right.length)===right)return replace(a-left.length,b+right.length,s,0,s.length);
+   if(raw&&s.startsWith(left)&&s.endsWith(right)&&s.length>=left.length+right.length){
+    const inner=s.slice(left.length,-right.length);return replace(a,b,inner,0,inner.length)
+   }
+   const rows=s.split('\n').map(line=>line.trim()?line.replace(/^(\s*)(.*?)(\s*)$/,(_,space,t,end)=>space+left+t+right+end):line);
+   const out=rows.join('\n');replace(a,b,out,rows.length===1?left.length:0,rows.length===1?out.length-right.length:out.length)
+  }
+  const chars={bold:'**',italic:'*',del:'~~',highlight:'==',code:'`'};
+  if(chars[cmd]&&!(cmd==='code'&&raw.includes('\n')))return wrap(chars[cmd],chars[cmd],cmd==='code'?'代码':cmd==='highlight'?'重点':'文字');
+  if(cmd==='ink'||cmd==='fill'){
+   if(!/^#[0-9a-f]{6}$/i.test(arg))return;
+   const ink=cmd==='ink',tag=ink?'span':'mark',suffix='</'+tag+'>';
+   const before=src.slice(0,a).match(/<(span|mark) style="(?:color|background-color):#[0-9a-f]{6}">$/i);
+   if(before&&before[1]===tag&&src.slice(b,b+suffix.length)===suffix){
+    a-=before[0].length;b+=suffix.length
+   }
+   return wrap('<'+tag+' style="'+(ink?'color':'background-color')+':'+arg+'">',suffix,'文字')
+  }
+  if(cmd==='level'||['quote','list','ordered','task'].includes(cmd)){
+   const l=a?src.lastIndexOf('\n',a-1)+1:0,n=src.indexOf('\n',Math.max(a,b-1)),r=n<0?src.length:n;
+   const s=src.slice(l,r)|| (cmd==='level'&&arg!=='0'?'标题':'');
+   const lines=s.split('\n'),prefix={quote:'> ',list:'- ',task:'- [ ] '}[cmd];
+   const out=lines.map((t,i)=>{
+    if(cmd==='level')return (Number(arg)?'#'.repeat(+arg)+' ':'')+t.replace(/^ {0,3}#{1,6}(?:\s+|$)/,'');
+    if(cmd==='ordered')return (i+1)+'. '+t.replace(/^\d+\.\s/,'');
+    return t.startsWith(prefix)?t.slice(prefix.length):prefix+t
+   }).join('\n');
+   return replace(l,r,out,!s||s==='标题'?Math.max(0,out.length-s.length):out.length,out.length)
+  }
+  if(cmd==='url'){
+   const label=raw||'链接文字',start=label.length+3;
+   return replace(a,b,'['+label+'](https://)',start,start+8)
+  }
+  if(cmd==='wiki'){
+   const title=arg||raw||'笔记标题',s='[['+title+(arg&&raw&&raw!==title?'|'+raw:'')+']]';
+   return replace(a,b,s,arg?s.length:2,arg?s.length:2+title.length)
+  }
+  const blocks={table:'| 项目 | 说明 |\n| --- | --- |\n| 示例 | 内容 |',callout:'> [!tip] 提示\n> '+(raw||'写下值得记住的细节').replace(/\n/g,'\n> '),rule:'---',block:'```\n'+(raw||'代码')+'\n```'};
+  const body=gardenFigures.examples[cmd]||blocks[cmd==='code'?'block':cmd];
+  if(!body)return;
+  if(gardenFigures.examples[cmd]||cmd==='table'||cmd==='rule')a=b;
+  const pad=s=>!s||s.startsWith('\n\n')?'':s.startsWith('\n')?'\n':'\n\n';
+  const before=pad(src.slice(Math.max(0,a-2),a).split('').reverse().join('')),after=pad(src.slice(b,b+2));
+  replace(a,b,before+body+(after||'\n'));
+  if(current==='split'&&b+after.length>=src.length-1)preview.scrollTop=preview.scrollHeight
+ }
+ root.addEventListener('mousedown',e=>{if(e.target.closest('button[data-md]'))e.preventDefault()});
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b?.dataset.mode)setMode(b.dataset.mode);
+  else if(b?.dataset.md)format(b.dataset.md,b.dataset.color)
+ });
+ root.addEventListener('change',e=>{
+  const t=e.target;
+  if(t===level){format('level',t.value);t.value=''}
+  else if(t.dataset.paint)format(t.dataset.paint,t.value);
+  else if(t.id==='gd-wiki'&&t.value)format('wiki',name('notes',t.value))
+ });
+ ta.addEventListener('input',update);
+ ta.addEventListener('focus',()=>showPanel());
+ ta.addEventListener('scroll',()=>{
+  if(current==='split'&&ta.scrollHeight>ta.clientHeight)preview.scrollTop=ta.scrollTop/(ta.scrollHeight-ta.clientHeight)*(preview.scrollHeight-preview.clientHeight)
+ });
+ form.addEventListener('keydown',e=>{
+  if(e.isComposing||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(k==='s'){e.preventDefault();$('button[type=submit]',form).click()}
+  else if(e.target===ta&&['b','i','k'].includes(k)){e.preventDefault();format(({b:'bold',i:'italic',k:'link'})[k])}
+ });
+ const adjust=()=>{if(!desktop.matches&&current==='split')setMode('edit')};
+ const watcher=new MutationObserver(()=>{
+  if(!root.isConnected||!modal.open){clearTimeout(timer);desktop.removeListener(adjust);watcher.disconnect()}
+ });
+ watcher.observe(modal,{childList:true,attributes:true,attributeFilter:['open']});
+ desktop.addListener(adjust);
+ setMode(note&&desktop.matches?'split':'edit');update()
+}
  const blank=()=>({notes:[],topics:[],links:[],sources:[]});
  const types=['想法','概念','摘录','观察','问题','方法'],stages=['种子','生长中','常青'],sourceTypes=['书籍','文章','视频','课程','播客','访谈','其他'],topicStates=['活跃','归档'];
  const labels={notes:'笔记',topics:'主题',links:'关联',sources:'来源'};
@@ -16488,7 +16496,7 @@ register('garden',(()=>{
   const source=(title,author,kind,body,n)=>put('sources',{title,author,kind,date:day(n),url:'',body,tags:[]},n);
   const street=source('美国大城市的死与生','简·雅各布斯','书籍','关注街道上的日常生活。',21),memory=source('认知天性','彼得·布朗等','书籍','主动回想和间隔练习。',12);
   const note=(title,body,topic,stage,kind,tags,source,next,n)=>put('notes',{title,body,topic,stage,kind,tags,source,cite:'',next,date:day(n)},n);
-  const a=note('散步时，先看街道的边缘','从咖啡店外的一排椅子、树荫和台阶开始。\n试着记下人们愿意停下来的地方，再想想这些地方有什么共同点。',city,'生长中','观察',['散步','公共空间'],street,'周末在同一条街的早晚各走一遍。',0);
+  const a=note('散步时，先看街道的边缘','## 人们在哪里停下来？\n从咖啡店外的一排椅子、树荫和台阶开始。比起街道的宽度，我更在意==人们愿意停下的地方==。\n\n> [!tip] 下次散步\n> 选一处路口，早晚各观察十分钟。\n\n### 停留人数\n```chart\ntype: bar\ntitle: 同一路口的三个位置（人）\n树荫下: 12\n咖啡店外: 8\n路口台阶: 5\n```\n\n- [x] 标记座位的朝向\n- [ ] 对照 [[小广场的公共座位]] 补充晚间观察',city,'生长中','观察',['散步','公共空间'],street,'周末在同一条街的早晚各走一遍。',0);
   const c=note('记住一个概念的好办法','合上书，试着用自己的话解释给一个没读过这本书的人听。说不清的地方，往往值得再读一次。',learning,'常青','方法',['记忆','阅读'],memory,'',1);
   const d=note('为什么有些细节会被记住？','同一段路上，哪些画面会留在记忆里？',writing,'种子','问题',['细节','观察'],'','积累三个具体的例子。',3);
   const e=note('把抽象形容词换成动作','先写下一个画面。用一个具体动作，替换掉一句宽泛的判断。',writing,'生长中','方法',['表达','细节'],'','拿昨天的日记改写一段。',6);
@@ -16523,7 +16531,7 @@ register('garden',(()=>{
    (!notes.length?cEmpty('种下第一篇笔记','写下一个问题或一次观察，之后再补上来源和关联。',add('notes','btn primary'),'sprout'):`<div class="c-split">
     <div class="stack">${card(more('最近更新','notes','全部笔记'),notes.slice(0,5).map(row).join(''))}
     ${card(more('主题分布','topics','主题地图'),live.length?cBars(live.map(t=>[t.title,attached('topics',t.id).length]).sort((a,b)=>b[1]-a[1]).slice(0,5)):'<p class="gx-tip">添加活跃主题，查看笔记分布。</p>')}</div>
-    <div class="stack">${card('<div class="l-head"><h2>随手翻一页</h2>'+random()+'</div>',`<div class="gd-feature">${icon('lQuote')}${btn('notes',notes[0])}${text(notes[0].body,true)}${ct(notes[0].tags)}</div><div class="l-inline c-gap">${add('sources')}${add('links')}</div>`)}
+    <div class="stack">${card('<div class="l-head"><h2>随手翻一页</h2>'+random()+'</div>',`<div class="gd-feature">${icon('lQuote')}${btn('notes',notes[0])}${text(gardenMD.plain(notes[0].body),true)}${ct(notes[0].tags)}</div><div class="l-inline c-gap">${add('sources')}${add('links')}</div>`)}
     ${card(more('接着培育','grow','查看全部'),waiting.slice(0,3).map(x=>`<div class="gx-row"><button class="c-main" data-c="gd-view-notes" data-id="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.next||'补充一个例子或一条联系')}</small></button>${button('advance','推进','sprout',x.id,'link')}</div>`).join('')||'<p class="gx-tip">所有笔记都已常青。</p>')}</div>
    </div>`)
  }
@@ -16569,7 +16577,7 @@ register('garden',(()=>{
     const cap=n?stagePill(x)+chip(x.kind,'gray'):links?chip('双向'):k==='topics'?chip(x.state,x.state==='活跃'?'':'gray'):chip(x.kind,'blue');
     const ref=n?button('focus',m.get(x.id)+' 条关联','lLink',x.id,'link'):links?button('focus','查看联系','lLink',x.a,'link'):button('by-'+k,attached(k,x.id).length+' 篇笔记','lBook',x.id,'link');
     return `<article class="card pad gx-tile"><div class="l-head"><div class="l-inline">${cap}</div><small class="gx-tip clip">${esc(sub)}</small></div>${btn(k,x)}
-     ${x.body?text(x.body,true):''}${ct(x.tags)}
+     ${x.body?text(gardenMD.plain(x.body),true):''}${ct(x.tags)}
      ${n?`<small class="gx-tip">更新于 ${clock(x.updated).slice(0,16)}</small>`:''}
      ${n&&x.next&&x.stage!=='常青'?`<div class="c-box gx-tip">下一步　${esc(x.next)}</div>`:''}
      ${n&&routeC()==='grow'?button('advance','推进到'+stages[stages.indexOf(x.stage)+1],'sprout',x.id):''}
@@ -16584,33 +16592,40 @@ register('garden',(()=>{
   if(k==='notes'){
    const rel=edges(x.id),refs=rel.map(l=>[find('notes',related(l,x.id)),l]);
    body=`<div class="l-inline">${stagePill(x)}${chip(x.kind,'gray')}${x.topic?btn('topics',find('topics',x.topic),'link'):''}</div>
-    <div class="gx-tip">${x.date} 创建　更新于 ${clock(x.updated)}</div>${text(x.body)}${ct(x.tags)}
+    <div class="gx-tip">${x.date} 创建　更新于 ${clock(x.updated)}</div>${readBody(x.body)}${ct(x.tags)}
     ${info('下一步',x.next)}${x.source?`<div class="l-inline">来源资料　${btn('sources',find('sources',x.source),'link')}</div>`:''}${info('出处与页码',x.cite)}
+    ${mentionsOf(x)}
     <div class="l-head"><h3>双向关联 · ${rel.length}</h3>${add('links','link',x.id)}</div>
     <div>${refs.map(([t,l])=>`<div class="gx-row"><button class="c-main" data-c="gd-view-notes" data-id="${t.id}"><b>${esc(t.title)}</b><small>${esc(l.body||'查看笔记')}</small></button>${tools('links',l.id)}</div>`).join('')||'<p class="gx-tip">还未建立联系。</p>'}</div>
-    <div class="l-inline">${random(x.id)}${x.stage==='常青'?'':button('advance','推进到'+stages[stages.indexOf(x.stage)+1],'sprout',x.id)}</div>`
+    <div class="l-inline">${button('mdcopy','复制 Markdown','copy',x.id)}${button('mdfile','导出 .md','lBook',x.id)}${random(x.id)}${x.stage==='常青'?'':button('advance','推进到'+stages[stages.indexOf(x.stage)+1],'sprout',x.id)}</div>`
   }else if(k==='links'){
-   body=`<div class="gd-pair">${btn('notes',find('notes',x.a),'btn')}${icon('switch')}${btn('notes',find('notes',x.z),'btn')}</div>${info('关联说明',x.body)}${info('关联日期',x.date)}`
+   body=`<div class="gd-pair">${btn('notes',find('notes',x.a),'btn')}${icon('switch')}${btn('notes',find('notes',x.z),'btn')}</div>${readBody(x.body)}${info('关联日期',x.date)}`
   }else{
    const notes=attached(k,x.id);
    body=`<div class="l-inline">${chip(x.state||x.kind)}${esc(x.category||x.author||'')}</div>${ct(x.tags)}
-    ${info('收录日期',x.date)}${info('备注',x.body)}${x.url?`<div>${info('资料链接',x.url)}${button('url','复制链接','copy',x.id,'link')}</div>`:''}
+    ${info('收录日期',x.date)}${readBody(x.body)}${x.url?`<div>${info('资料链接',x.url)}${button('url','复制链接','copy',x.id,'link')}</div>`:''}
     <div class="l-head"><h3>相关笔记 · ${notes.length}</h3>${add('notes','link',x.id)}</div>
     <div>${notes.map(row).join('')||'<p class="gx-tip">暂时没有笔记。</p>'}</div>`
   }
-  openModal(labels[k]+'详情',`<div class="gx-detail"><div class="l-head"><h2>${esc(k==='links'?'两篇笔记的联系':x.title)}</h2>${tools(k,x.id)}</div>${body}</div>`,'wider')
+  openModal(labels[k]+'详情',`<div class="gx-detail"><div class="l-head"><h2>${esc(k==='links'?'两篇笔记的联系':x.title)}</h2>${tools(k,x.id)}</div>${body}</div>`,'wider gd-reading')
  }
  function edit(k,old,seed=''){
   if(k==='links'&&C().notes.length<2){return openModal('再添加一篇笔记',empty('需要两篇不同的笔记','写下另一个想法后，再建立联系。',add('notes'),'lLink'))}
   const n=k==='notes',l=k==='links',t=k==='topics',x=old||{date:today,stage:stages[0],kind:n?types[0]:sourceTypes[0],state:topicStates[0],topic:find('topics',seed)?.id||f.topic||'',source:find('sources',seed)?.id||f.source||'',a:seed||f.focus||'',z:''};
+  if(n&&seed&&typeof seed==='object'){
+   const incoming={...seed};
+   Object.assign(x,incoming);
+   x.tags=tagsC(x.tags.join(' ')).filter(t=>t.length<=50);
+   while(x.tags.join(' ').length>480)x.tags.pop()
+  }
   const title=input('title',t?'主题名称':n?'标题':'资料名称',x.title,'text',true,true,t?70:160);
-  const area=(label,max,req=false)=>input('body',label,x.body,'area',req,true,max);
+  const area=(label,max,req=false)=>mdEditor(label,max,req);
   const pick=[['','请选择笔记'],...opts('notes')];
   let content;
   const rel=old&&n?edges(old.id):[],was=rel.map(r=>related(r,old.id));
   if(n){
    const choices=C().notes.filter(p=>p.id!==x.id);
-   content=title+select('kind','笔记类型',types,x.kind,true)+select('stage','成熟度',stages,x.stage,true)+area('正文',30000,true)+
+   content=title+area('正文',30000,true)+select('kind','笔记类型',types,x.kind,true)+select('stage','成熟度',stages,x.stage,true)+
     select('topic','主题',[['','未分主题'],...opts('topics'),['+','＋ 添加新主题']],x.topic)+input('date','创建日期',x.date,'date',true,false,10,'',`max="${today}"`)+
     `<div class="wide" id="gd-extra" hidden>${input('newtopic','新主题名称','','text',false,true,70)}</div>`+tags(x)+
     select('source','来源资料',[['','未关联资料'],...opts('sources')],x.source)+input('cite','出处与页码',x.cite,'text',false,false,500,'书名、网址或页码')+
@@ -16620,7 +16635,8 @@ register('garden',(()=>{
   else if(t)content=title+input('category','分类',x.category,'text',false,false,60)+select('state','主题状态',topicStates,x.state,true)+tags(x)+area('主题说明与备注',3000);
   else content=title+select('kind','来源类型',sourceTypes,x.kind,true)+input('author','作者或发布者',x.author)+input('url','资料链接',x.url,'url',false,true,1200,'https://')+input('date','收录日期',x.date,'date',true,true)+tags(x)+area('资料摘要与备注',6000);
   form((old?'编辑':'新建')+labels[k],content,()=>{
-   const v={id:x.id||uid(),updated:stampC(),body:val('body')};
+   const v={id:x.id||uid(),updated:stampC(),body:el('body').value};
+   if(n&&!v.body.trim()){el('md-edit').click();return formError('请输入笔记正文',el('body'))}
    if(!l)Object.assign(v,{title:val('title'),tags:tagsC(val('tags'))});
    if(!t)v.date=val('date');
    let topic=null,selected=[];
@@ -16646,7 +16662,8 @@ register('garden',(()=>{
    const count=was.filter(id=>!selected.includes(id)).length;
    if(count)return ask('移除双向关联？','将删除 '+count+' 条关联及说明，保留两端笔记。','确认并保存',save);
    save()
-  })
+  });
+  setupEditor(x.body||'',x.id,n)
  }
  function remove(k,x){
   const b=cloneC();b[k]=b[k].filter(r=>r.id!==x.id);
@@ -16663,6 +16680,8 @@ register('garden',(()=>{
  function click(node){
   const {c,id}=node.dataset,[,action,k]=c.split('-'),x=k&&find(k,id);
   switch(action){
+   case 'mdcopy':return copyC(find('notes',id).body);
+   case 'mdfile':return downloadMD(find('notes',id));
    case 'add':return edit(k,null,id);
    case 'view':return detail(k,x);
    case 'edit':return edit(k,x);
@@ -16694,7 +16713,7 @@ register('garden',(()=>{
   if(t.id==='gd-topic'){el('extra').hidden=t.value!=='+';el('newtopic').required=t.value==='+'}
   if(t.id.startsWith('gd-f-')){f[t.id.slice(5)]=t.value;el('results').innerHTML=results()}
  }
- return {blank,example,clean,render,primary,reset,start:()=>edit('notes'),click,input:onInput,change}
+ return {blank,example,clean,render,primary,reset,start:seed=>edit('notes',null,seed?.title?seed:''),click,input:onInput,change}
 })());
 // 周一到周日归为一周。计划直接存入目标周，下周初无需重新抄写。
 register('weekly',(()=>{
@@ -17217,7 +17236,10 @@ register('weekly',(()=>{
    }
   }
  }
- return {keys,open:openC,render:drawC,tick:tickC,config,fromReading,odSource,watchPlans:apis.subscriptions.watch}
+ function gardenDraft(space,seed){
+  pending={key:'garden',space,from:'读书笔记',seed};navigateWorkspace('growth/garden/transfer')
+ }
+ return {keys,open:openC,render:drawC,tick:tickC,config,gardenDraft,fromReading,odSource,watchPlans:apis.subscriptions.watch}
 })();
 // 桌面入口只引用当前工作台地址。下载内容不带记录、查询参数或任意输入的网址。
 const pinApp=(()=>{
@@ -17235,7 +17257,7 @@ const pinApp=(()=>{
  const settingsRow=`<button type="button" class="setting-row" data-act="pin-app" aria-haspopup="dialog"><span class="iconbox">${icon('pinScreen')}</span><span class="fill">添加到桌面<small>安装应用、创建快捷方式或查看离线状态</small></span>${icon('right')}</button>`;
  let promptEvent=null,installed=false,device=os,system=mac?'mac':'other',destination='';
  const sections=new Map([['',appName]]);
- const names={ledger:'个人记账',habits:'习惯打卡',agenda:'个人日程',reading:'读书笔记',knowledge:'知识卡片'};
+ const names={ledger:'个人记账',habits:'习惯打卡',agenda:'个人日程',reading:'读书笔记'};
  for(const s of workspaceSections){
   sections.set(s.id,s.title);
   for(const k of s.modules)sections.set(s.id+'/'+k,names[k]||creatorApp.config[k][0])
@@ -17414,7 +17436,7 @@ const pinApp=(()=>{
 })();
 // 仅处理单个工作台的个人空间，不切换页面，也不接触账号或本地存储。
 const ODData=(()=>{
- const fixed={ledger:'个人记账',habits:'习惯打卡',agenda:'个人日程',reading:'读书笔记',knowledge:'知识卡片'};
+ const fixed={ledger:'个人记账',habits:'习惯打卡',agenda:'个人日程',reading:'读书笔记'};
  const modules=Object.freeze(workspaceSections.flatMap(s=>s.modules.map(id=>{
   const known=Object.prototype.hasOwnProperty.call(fixed,id);
   const key='qhw.pages.qinghe.'+(known?(id==='ledger'?'book':id):s.id+'.'+id)+'.v1';
@@ -17425,7 +17447,7 @@ const ODData=(()=>{
   const model=id==='habits'?habitCore:id==='agenda'?agendaModel:null;
   const codec=model?{clean:model.clean,blank:model.blank,demo:model.example}
     :id==='ledger'?{clean:validBook,blank,demo:example}
-    :id==='reading'||id==='knowledge'?studyApp.odSource(id)
+    :id==='reading'?studyApp.odSource(id)
     :creatorApp.odSource(id);
   codecs.set(id,codec)
  }
@@ -18068,9 +18090,13 @@ const OneDesk=(()=>{
   check(obj?.type==='qinghe-sync'&&obj.v===1&&obj.writer===writer&&isObj(obj.items));
   const items={};
   for(const [id,x] of Object.entries(obj.items)){
-   check(byId(id)&&isObj(x)&&isObj(x.clock)&&Object.keys(x.clock).length>0);
+   check((id==='knowledge'||byId(id))&&isObj(x)&&isObj(x.clock)&&Object.keys(x.clock).length>0);
    for(const [w,v] of Object.entries(x.clock))check(/^[a-f0-9]{32}$/.test(w)&&Number.isSafeInteger(v)&&v>0&&v<9e14);
    check(x.clock[writer]>0);
+   if(id==='knowledge'){
+    studyApp.checkArchivedCards(x.mine);
+    items[id]=x;continue
+   }
    items[id]={clock:x.clock,mine:ODData.validate(id,x.mine)}
   }
   return items
@@ -18343,7 +18369,7 @@ const OneDesk=(()=>{
   return `<div class="od-list">${list.map(m=>`<label><input type="checkbox" name="od-pick" value="${m.id}" ${selected.includes(m.id)?'checked':''}><span>${m.name}</span>${showDate?`<small>${stamp(inputData[m.id].savedAt)}</small>`:''}</label>`).join('')}</div>`
  }
  function choose(){return $$('input[name="od-pick"]:checked',modal).map(n=>n.value)}
- const scope=()=>readJSON(meta('scope'))||mods.map(m=>m.id);
+ const scope=()=>(readJSON(meta('scope'))||mods.map(m=>m.id)).filter(id=>byId(id));
  // 不扩大已有的云同步授权范围。旧设备由用户按需加入新工具。
  function scopeHint(id){
   if(!P)return '';
@@ -18355,9 +18381,14 @@ const OneDesk=(()=>{
  function preview(items){
   check(isObj(items)&&Object.keys(items).length,'没有可导入的个人记录。');
   inputData={};
-  for(const [id,mine] of Object.entries(items)){check(byId(id),'备份含有未知工作台。');inputData[id]=ODData.validate(id,mine)}
+  const archived=Object.prototype.hasOwnProperty.call(items,'knowledge');
+  for(const [id,mine] of Object.entries(items)){
+   if(id==='knowledge')continue;
+   check(byId(id),'备份含有未知工作台。');inputData[id]=ODData.validate(id,mine)
+  }
+  check(Object.keys(inputData).length,'这份备份仅包含已下线的旧版卡片，请保留原文件。');
   const keys=Object.keys(inputData),present=keys.filter(id=>local(byId(id)));
-  panel('导入整站备份',note('已校验 '+keys.length+' 个工作台。默认只选择本机为空的工作台，勾选已有数据的项目会替换其个人空间。','od-warn')+
+  panel('导入整站备份',(archived?hint('已跳过旧版卡片。请保留原始备份以留存这些记录。'):'')+note('已校验 '+keys.length+' 个工作台。默认只选择本机为空的工作台，勾选已有数据的项目会替换其个人空间。','od-warn')+
    (present.length?hint('本机已有记录的工作台包括 '+describe(Object.fromEntries(present.map(k=>[k,1])))):'')+
    picks(mods.filter(m=>keys.includes(m.id)),keys.filter(id=>!present.includes(id)),true)+footer('importCheck','核对导入范围'),'import')
  }
@@ -18588,7 +18619,7 @@ const deskTools=(()=>{
  paths.deskStar='m12 2 3.15 6.45 7.1 1.02-5.12 5.02 1.2 7.08L12 18.23l-6.33 3.34 1.2-7.08-5.12-5.02 7.1-1.02Z';
  const menus={ledger:menu,habits:habitApp.menus,agenda:agendaApp.nav,...studyApp.menuLists};
  const aliases={ledger:'账本 今日账单 今日收支 日账单 存钱',habits:'签到 自律',agenda:'待办 任务 提醒 日历 安排',subscriptions:'会员 续费 余额',
-  reading:'书单 阅读 摘录',knowledge:'复习 背卡',series:'追番 片单 动漫 电影',travel:'行李 旅程 旅游',meeting:'开会 会议记录',
+  reading:'书单 阅读 摘录',garden:'Markdown md 笔记 图表 双链',series:'追番 片单 动漫 电影',travel:'行李 旅程 旅游',meeting:'开会 会议记录',
   weekly:'周报 周计划 周总结',journal:'手帐 日记',gifts:'礼物 生日',wechat:'微信',rednote:'小红书',media:'影音 片单'};
  const catalog=[];
  for(const s of workspaceSections)for(const id of s.modules){
@@ -18603,7 +18634,7 @@ const deskTools=(()=>{
  function pins(){
   try{
    const raw=JSON.parse(localStorage.getItem(storage));
-   return Array.isArray(raw)?[...new Set(raw)].filter(p=>index.has(p)).slice(0,limit):[]
+   return Array.isArray(raw)?[...new Set(raw.map(p=>typeof p==='string'?p.replace(/^study\/reading(?=\/|$)/,'growth/reading'):''))].filter(p=>index.has(p)).slice(0,limit):[]
   }catch{return []}
  }
  const full=t=>t.sub+' · '+t.title;
@@ -18694,8 +18725,7 @@ const deskTools=(()=>{
      else if(p.soon)add('life/subscriptions/soon',p.title,p.until.slice(0,10),p.until.slice(11),false,'即将到期')
     }
    },
-   reading(b){for(const t of b.actions)if(t.status!=='已完成')add('study/reading/actions',t.title,t.date)},
-   knowledge(b){for(const t of b.cards)if(t.status==='active')add('study/knowledge/review',t.title,t.review)},
+   reading(b){for(const t of b.actions)if(t.status!=='已完成')add('growth/reading/actions',t.title,t.date)},
    meeting(b){for(const t of b.actions)if(t.status!=='已完成')add('office/meeting/actions',t.title,t.due)},
    gifts(b){for(const t of b.occasions)if(t.status==='筹备中')add('social/gifts/calendar',t.name,t.date)},
    decision(b){for(const t of b.assumptions)if(t.state==='待验证')add('growth/decision/assumptions',t.title,t.date)}
@@ -18721,7 +18751,7 @@ const deskTools=(()=>{
   const groups=[['late','已逾期'],['now','今天'],['next','未来 7 天']];
   openModal(demo?'今日关注 · 示例':'今日关注',`<div class="desk-heading"><b>${day} · ${sources} 个来源</b>
     <button type="button" data-desk="${demo?'today':'demo'}">${demo?'返回个人空间':'查看示例'}</button></div>
-   <div class="desk-caption">仅汇总当前使用${demo?'示例':'个人空间'}的日程、习惯、订阅、读书、知识卡片、会议、送礼和决策。点击事项打开来源页面。</div>
+   <div class="desk-caption">仅汇总当前使用${demo?'示例':'个人空间'}的日程、习惯、订阅、读书、会议、送礼和决策。点击事项打开来源页面。</div>
    ${skips.length?`<p role="alert">未读取 ${esc(skips.join('、'))}，请在来源工作台检查数据。</p>`:''}
    <div class="desk-counts"></div><div id="desk-agenda"></div>`,'desk-box');
   const counts=$('.desk-counts',modal),target=$('#desk-agenda');
