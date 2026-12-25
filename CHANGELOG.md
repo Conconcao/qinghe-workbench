@@ -2,6 +2,12 @@
 
 [打开工作台](https://conconcao.github.io/qinghe-workbench/) · [下载已发布版本](https://github.com/Conconcao/qinghe-workbench/releases) · [更新前备份](docs/guide.md#备份与恢复)
 
+## v1.4.1 · 2026-12-17
+
+[数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden)新增「干货」和「知识」两种笔记类型。新建和编辑时可以选择，在「全部笔记」和「待培育笔记」中可以按类型筛选。已有笔记的类型保持不变。
+
+使用 OneDrive 同步时，请先在电脑和手机上分别联网刷新到 v1.4.1，再使用新类型。旧版无法识别这两种类型。
+
 ## v1.4.0 · 2026-12-17
 
 - [读书笔记](https://conconcao.github.io/qinghe-workbench/#growth/reading)移入「个人成长」。原书架、阅读记录、旧链接和常用入口继续可用。摘录与章节笔记可以转为数字花园草稿，保存后生成独立笔记。

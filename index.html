@@ -4266,7 +4266,7 @@ function journalArt(){
 
 
 // 工作台目录。模块归属只在这里登记，空数组就是预留的分类。
-const workbenchVersion='v1.4.0';
+const workbenchVersion='v1.4.1';
 const workspaceSections=[
  {id:'life',title:'生活效率',icon:'house',modules:['ledger','habits','agenda','subscriptions']},
  {id:'create',title:'内容创作',icon:'feather',modules:['topics','assets','article','headline','analysis','rednote','wechat','cases']},
@@ -16458,7 +16458,7 @@ function setupEditor(value,id,note){
  setMode(note&&desktop.matches?'split':'edit');update()
 }
  const blank=()=>({notes:[],topics:[],links:[],sources:[]});
- const types=['想法','概念','摘录','观察','问题','方法'],stages=['种子','生长中','常青'],sourceTypes=['书籍','文章','视频','课程','播客','访谈','其他'],topicStates=['活跃','归档'];
+ const types=['想法','概念','摘录','观察','问题','方法','干货','知识'],stages=['种子','生长中','常青'],sourceTypes=['书籍','文章','视频','课程','播客','访谈','其他'],topicStates=['活跃','归档'];
  const labels={notes:'笔记',topics:'主题',links:'关联',sources:'来源'};
  const table=()=>({home:'notes',grow:'notes'}[routeC()]||routeC());
  const pair=(a,b)=>[a,b].sort().join('|');

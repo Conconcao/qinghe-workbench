@@ -222,6 +222,7 @@ async function growthAndMarkdown() {
   if (width < 941) click('#header [data-act=drawer]');
   click('[data-c=nav][data-to=new]');
   setField('#gd-title', 'Garden test');
+  setField('#gd-kind', '干货');
   setField('#gd-body', '## 标题\\n\\n==高亮== <span style="color:#357924">颜色</span> <img src=x>');
   click('[data-md=chart]');
   click('[data-md=bar]');
@@ -237,7 +238,16 @@ async function growthAndMarkdown() {
   check(rendered('.gd-prose'), 'Saved Markdown rendering failed');
   click('dialog [data-c=gd-edit-notes]');
   check(get('#gd-body').value === source, 'Markdown source changed after reload');
-  click('dialog [data-act=close]');
+  check(get('#gd-kind').value === '干货', 'Garden note type changed after reload');
+  setField('#gd-kind', '知识');
+  submit('#gd-form');
+  if (width < 941) click('#header [data-act=drawer]');
+  click('[data-c=nav][data-to=notes]');
+  setField('#gd-f-kind', '知识');
+  check(get('#gd-results').innerText.includes('Garden test'), 'Missing edited note in knowledge filter');
+  setField('#gd-f-kind', '干货');
+  check(get('#gd-f-kind').value === '干货' && !get('#gd-results').innerText.includes('Garden test'),
+        'Garden note remained in previous type');
   layout();
 }
 async function run() {
