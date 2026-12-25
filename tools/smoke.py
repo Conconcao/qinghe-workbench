@@ -240,6 +240,44 @@ async function growthAndMarkdown() {
   check(get('#gd-body').value === source, 'Markdown source changed after reload');
   check(get('#gd-kind').value === '干货', 'Garden note type changed after reload');
   setField('#gd-kind', '知识');
+  const win = frame.contentWindow;
+  const canvas = doc.createElement('canvas');
+  canvas.width = 32;
+  canvas.height = 18;
+  canvas.getContext('2d').fillRect(2, 2, 12, 10);
+  const picture = await new Promise(resolve => canvas.toBlob(resolve));
+  const transfer = new win.DataTransfer();
+  transfer.items.add(new win.File([picture], 'example.png', {type:'image/png'}));
+  const picker = get('#gd-image-file');
+  check(picker && get('[data-md=image]'), 'Missing garden image picker');
+  picker.files = transfer.files;
+  get('#gd-body').setSelectionRange(source.length, source.length);
+  picker.dispatchEvent(new win.Event('change', {bubbles:true}));
+  for (let i=0; i<100 && !get('#gd-photos img'); i++) {
+    await new Promise(resolve => setTimeout(resolve, 40));
+  }
+  const illustrated = get('#gd-body').value;
+  check(illustrated.startsWith(source) && illustrated.includes('](qhimg:') &&
+        !illustrated.includes('base64,'), 'Image insertion changed the source text');
+  click('#gd-md-read');
+  const preview = get('#gd-preview .gd-pic img');
+  await preview.decode();
+  check(preview.naturalWidth === 32 && preview.src.startsWith('data:image/'), 'Invalid image preview');
+  submit('#gd-form');
+  await load(true);
+  click('.gd-feature [data-c=gd-view-notes]');
+  const image = get('.gd-prose .gd-pic img');
+  await image.decode();
+  check(image.src === preview.src && image.naturalWidth === 32, 'Image lost after reload');
+  click('.gd-pic');
+  check(get('.gd-light[open] img')?.src === image.src, 'Image enlargement failed');
+  click('.gd-light button');
+  click('dialog [data-c=gd-edit-notes]');
+  check(get('#gd-body').value === illustrated, 'Image reference changed after reload');
+  setField('#gd-body', illustrated.replace('图片 1', '图[初稿]'));
+  click('#gd-form [type=submit]');
+  check(get('#gd-body') && get('.form-error').textContent, 'Malformed reference discarded an attachment');
+  setField('#gd-body', source);
   submit('#gd-form');
   if (width < 941) click('#header [data-act=drawer]');
   click('[data-c=nav][data-to=notes]');

@@ -3891,6 +3891,29 @@ figure.gdf-box{display:block;box-sizing:border-box;min-width:0;max-width:100%;ma
  .gd-swatches{gap:4px}
  .gd-swatches button{width:20px;height:20px}
 }
+/* 数字花园 · 本地插图 */
+.gd-format .gd-picture-tool{color:#185637;background:#e0efe5}
+.gd-write.gd-drag .gd-frame{outline:2px dashed #368261;outline-offset:2px}
+#gd-photos:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:7px 12px;border-top:1px solid var(--edge);background:#f9fbf9}
+#gd-photos small{font-size:12px;color:#53695d}
+.gd-thumbs{display:flex;gap:9px;max-width:100%;overflow-x:auto;padding:4px 0}
+.gd-thumbs span{position:relative;flex:none;padding-right:8px}
+.gd-thumbs button{display:block;min-height:0;border:1px solid var(--edge);width:56px;height:44px;padding:0;overflow:hidden;background:white;border-radius:7px;cursor:zoom-in;color:#3e5548}
+.gd-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.gd-thumbs [data-remove-photo]{position:absolute;top:-4px;right:0;border-radius:50%;width:23px;height:23px;line-height:1;cursor:pointer;font-size:17px}
+.gd-thumbs [data-remove-photo]:hover{color:#ba3d3d;background:#ffefef}
+.gd-prose .gd-pic{display:block;max-width:100%;margin:.6em auto;padding:0;min-height:0;border:0;background:transparent;color:#677b72;cursor:zoom-in;font-size:13px}
+.gd-prose .gd-pic img{display:block;max-width:100%;height:auto;max-height:65vh;object-fit:contain;border-radius:9px}
+.gd-prose .gd-pic:hover img{outline:2px solid #b9d5c6}
+dialog.gd-light{box-sizing:border-box;width:fit-content;max-width:96vw;max-height:94vh;padding:0 12px 12px;border:0;border-radius:13px;overflow:auto;background:#fff;color:#1d4436;margin:auto}
+dialog.gd-light::backdrop{background:#11241fba}
+.gd-light div{position:sticky;top:0;left:0;display:flex;align-items:center;gap:18px;justify-content:space-between;padding:9px 0;background:#fff;font-size:14px}
+.gd-light span{max-width:min(64vw,55ch);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gd-light button{border:0;border-radius:8px;background:#e7f3eb;color:#1e6045;min-height:34px;padding:0 14px}
+.gd-light img{display:block;max-width:calc(96vw - 26px);max-height:calc(94vh - 72px);width:auto;height:auto;object-fit:contain;cursor:zoom-in;margin:auto}
+.gd-light img.gd-full{max-width:none;max-height:none;cursor:zoom-out}
+@media(max-width:680px){.gd-thumbs [data-remove-photo]{width:28px;height:28px}.gd-thumbs span{padding-right:13px}}
+
 </style>
 </head>
 <body>
@@ -4266,7 +4289,7 @@ function journalArt(){
 
 
 // 工作台目录。模块归属只在这里登记，空数组就是预留的分类。
-const workbenchVersion='v1.4.1';
+const workbenchVersion='v1.5.0';
 const workspaceSections=[
  {id:'life',title:'生活效率',icon:'house',modules:['ledger','habits','agenda','subscriptions']},
  {id:'create',title:'内容创作',icon:'feather',modules:['topics','assets','article','headline','analysis','rednote','wechat','cases']},
@@ -16052,6 +16075,272 @@ const gardenFigures=(()=>{
  }
  return {examples,render}
 })();
+// 本地插图先核对文件头与尺寸，再解码重绘。笔记只保留静态像素，不保留原文件或其元数据。
+const gardenPhoto=(()=>{
+ const limit=192*1024,goal=120*1024,edge=1800;
+ const inputOK=(w,h)=>w>0&&h>0&&w<=16384&&h<=16384&&w*h<=32000000;
+ function inspect(bytes,stored=false){
+  const a=new DataView(bytes),size=a.byteLength;
+  const b=i=>a.getUint8(i),u=i=>a.getUint32(i),le=i=>a.getUint32(i,true),v=i=>a.getUint16(i,true),v3=i=>v(i)+b(i+2)*65536;
+  if(size<14)return;
+  if(u(0)===0x89504e47&&u(4)===0x0d0a1a0a&&size>=45&&u(8)===13&&u(12)===0x49484452){
+   if(stored){
+    let data=false;
+    for(let p=8;p+12<=size;){
+     const n=u(p),tag=u(p+4);
+     if(p+12+n>size||tag===0x6163544c)return;
+     if(tag===0x49444154&&n)data=true;
+     if(tag===0x49454e44)break;
+     p+=12+n
+    }
+    if(!data||u(size-12)!==0||u(size-8)!==0x49454e44||u(size-4)!==0xae426082)return
+   }
+   return ['png',u(16),u(20)]
+  }
+  if(!stored&&(u(0)===0x47494638)&&(v(4)===0x6137||v(4)===0x6139))return ['gif',v(6),v(8)];
+  if(a.getUint16(0)===0xffd8){
+   if(stored&&a.getUint16(size-2)!==0xffd9)return;
+   for(let p=2;p+4<size&&b(p)===255;){
+    while(p<size&&b(p)===255)p++;
+    if(p+3>size)return;
+    const tag=b(p++),n=a.getUint16(p);
+    if(n<2||p+n>size||tag===0xda||tag===0xd9)return;
+    if(tag>=0xc0&&tag<=0xcf&&![0xc4,0xc8,0xcc].includes(tag)){
+     if(n<8||p+n+2>=size)return;
+     return ['jpeg',a.getUint16(p+5),a.getUint16(p+3)]
+    }
+    p+=n
+   }
+  }
+  if(u(0)===0x52494646&&u(8)===0x57454250&&le(4)+8===size){
+   let width=0,height=0;
+   for(let p=12;p+8<=size;){
+    const tag=u(p),n=le(p+4),i=p+8;
+    if(i+n>size)return;
+    let w,h;
+    if(tag===0x56503858&&n===10){
+     if(p!==12)return;
+     width=v3(i+4)+1;height=v3(i+7)+1;
+     if(b(i)&2)return stored?null:['webp',width,height]
+    }else if(tag===0x56503820&&n>=10&&b(i+3)===157&&b(i+4)===1&&b(i+5)===42){
+     w=v(i+6)&16383;h=v(i+8)&16383
+    }else if(tag===0x5650384c&&n>=5&&b(i)===47){
+     const bits=le(i+1);w=(bits&16383)+1;h=((bits>>>14)&16383)+1
+    }
+    if(w&&h){
+     if(width&&(width!==w||height!==h))return;
+     return ['webp',w,h]
+    }
+    p=i+n+(n&1)
+   }
+  }
+ }
+ function valid(s){
+  if(typeof s!=='string'||s.length>262200)return false;
+  const m=/^data:image\/(webp|jpeg|png);base64,/.exec(s);
+  if(!m)return false;
+  const payload=s.slice(m[0].length);
+  if(!payload||payload.length%4||payload.length>4*limit/3||!/^[a-zA-Z0-9+/]+={0,2}$/.test(payload))return false;
+  try{
+   const binary=atob(payload);
+   if(btoa(binary)!==payload)return false;
+   const bytes=new Uint8Array(binary.length);
+   for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);
+   const info=inspect(bytes.buffer,true);
+   return !!info&&info[0]===m[1]&&info[1]>0&&info[2]>0&&Math.max(info[1],info[2])<=edge
+  }catch{return false}
+ }
+ function read(blob,asURL=false){
+  return new Promise((resolve,reject)=>{
+   const r=new FileReader();
+   r.onerror=r.onabort=()=>reject(Error('图片读取失败，请重新选择文件。'));
+   r.onload=()=>resolve(r.result);
+   if(asURL)r.readAsDataURL(blob);else r.readAsArrayBuffer(blob)
+  })
+ }
+ async function decode(blob){
+  if(typeof createImageBitmap==='function'){
+   try{return await createImageBitmap(blob)}catch{}
+  }
+  const url=await read(blob,true),img=new Image();
+  return new Promise((resolve,reject)=>{
+   img.onload=()=>resolve(img);
+   img.onerror=()=>reject(Error('图片损坏或浏览器无法解码，请换一张图片。'));
+   img.src=url
+  })
+ }
+ const compress=(canvas,type,q)=>new Promise((resolve,reject)=>{
+  canvas.toBlob(blob=>blob?resolve(blob):reject(Error('图片处理失败，请尝试较小的图片。')),type,q)
+ });
+ async function encode(file){
+  if(!file?.size)throw Error('图片为空，请重新选择。');
+  if(file.size>20*1024*1024)throw Error('单张图片不能超过 20 MB，请先缩小。');
+  const info=inspect(await read(file));
+  if(!info||file.type&&file.type!=='application/octet-stream'&&!/^image\/(?:jpeg|jpg|pjpeg|png|x-png|webp|gif)$/i.test(file.type))throw Error('请选择 JPEG、PNG、WebP 或 GIF 图片。');
+  const large='图片过大，请使用 3200 万像素以内、长边不超过 16384 像素的图片。';
+  if(!inputOK(info[1],info[2]))throw Error(large);
+  const img=await decode(file.slice(0,file.size,'image/'+info[0])),canvas=document.createElement('canvas');
+  try{
+   const w=img.width,h=img.height;
+   if(!inputOK(w,h))throw Error(large);
+   let scale=Math.min(1,edge/Math.max(w,h)),type='image/webp',blob;
+   for(let pass=0;pass<5;pass++){
+    canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw Error('浏览器可用内存不足，请尝试更小的图片。');
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    // 文字截图先尝试无损 WebP，密集小字在缩放后仍保持清晰。
+    const screenshot=info[0]==='png'&&file.size<=1024*1024;
+    blob=await compress(canvas,type,pass===0?(screenshot?1:.92):.77);
+    if(blob.type==='image/png'&&info[0]==='jpeg'){
+     type='image/jpeg';blob=await compress(canvas,type,.82)
+    }
+    if(screenshot&&blob.size<=limit)break;
+    if(pass===0&&blob.size>goal&&blob.type!=='image/png')blob=await compress(canvas,type,.78);
+    if(blob.size<=goal||(screenshot||pass>0)&&blob.size<=limit)break;
+    scale*=Math.min(.85,Math.max(.4,Math.sqrt(goal/blob.size)))
+   }
+   if(!blob?.size||blob.size>limit)throw Error('压缩后仍超过 192 KB，请先裁剪图片。');
+   const data=await read(blob,true);
+   if(!valid(data))throw Error('当前浏览器生成的图片无法保存，请换用 JPEG 或 PNG 图片。');
+   return data
+  }finally{
+   canvas.width=canvas.height=0;
+   if(typeof img.close==='function')img.close();else img.removeAttribute('src')
+  }
+ }
+ return {encode,valid}
+})();
+
+// 图片随笔记保存，正文只记录本篇内的短引用。复制和导出时还原为自包含的 Markdown。
+const gardenPictures=(()=>{
+ const maxFile=16*1024*1024;
+ const reference=/!\[([^[\]\n]{0,400})\]\(qhimg:([0-9a-f]{12})\)/g;
+ const refs=body=>Array.from(body.matchAll(reference));
+ function check(note,images){
+  const ids=new Set(refs(note.body).map(m=>m[2]));
+  if(images===undefined&&!ids.size)return;
+  assertC(images&&typeof images==='object'&&!Array.isArray(images)&&Object.keys(images).length===ids.size&&
+   [...ids].every(id=>gardenPhoto.valid(images[id])),'笔记插图缺失或损坏，请检查图片引用或重新插入');
+  if(ids.size)note.images=images
+ }
+ function portable(note){
+  if(!note.images)return note.body;
+  let out='',from=0;
+  for(const m of refs(note.body)){
+   const src=note.images[m[2]];
+   out+=note.body.slice(from,m.index)+'!['+m[1]+']('+src+')';
+   if(out.length>maxFile-120003){notify('重复引用过多，请减少重复图片或导出 JSON 备份',true);return ''}
+   from=m.index+m[0].length
+  }
+  return out+note.body.slice(from)
+ }
+ function zoom(src,alt){
+  const d=document.createElement('dialog');
+  d.className='gd-light';d.setAttribute('aria-label','查看大图');
+  d.innerHTML='<div><span></span><button type="button" aria-label="关闭大图" autofocus>关闭</button></div><img>';
+  const img=$('img',d);img.src=src;img.alt=alt;$('span',d).textContent=alt||'笔记插图';
+  d.onclick=e=>{if(e.target===img)img.classList.toggle('gd-full');else if(e.target===d||e.target.closest('button'))d.close()};
+  d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()
+ }
+ function mount(root,images={}){
+  for(const b of $$('.gd-pic',root)){
+   const src=images[b.dataset.photoId],img=$('img',b);
+   if(!src){b.disabled=true;b.textContent='未找到插图，请检查图片引用';continue}
+   img.src=src;b.onclick=()=>zoom(src,img.alt)
+  }
+ }
+ function editor({root,ta,form,initialImages,replace}){
+  const images={...initialImages},picker=el('image-file'),strip=el('photos'),submit=$('button[type=submit]',form);
+  let busy=false,signature;
+  function attach(data){
+   const known=Object.keys(images).find(id=>images[id]===data);
+   if(known)return known;
+   let id;do{id=uid().replace(/-/g,'').slice(0,12)}while(id in images);
+   images[id]=data;return id
+  }
+  function unpack(text){
+   return text.replace(/!\[([^[\]\n]{0,400})\]\((data:image\/(?:webp|jpeg|png);base64,[\w+/]+=*)\)/g,(s,alt,data)=>
+    gardenPhoto.valid(data)?'!['+alt+'](qhimg:'+attach(data)+')':s)
+  }
+  function refresh(){
+   const list=refs(ta.value),key=JSON.stringify([busy,list.map(m=>m[0])]);
+   if(signature===key)return;
+   signature=key;strip.hidden=!list.length&&!busy;
+   const ids=[...new Set(list.map(m=>m[2]))],size=ids.reduce((n,id)=>n+(images[id]?.length||0),0);
+   strip.innerHTML='<div class="gd-thumbs"></div><small aria-live="polite"></small>';
+   for(const [i,m] of list.entries()){
+    const label=m[1]||'图片 '+(i+1),src=images[m[2]],item=document.createElement('span');
+    item.innerHTML=`<button type="button" class="gd-thumb" aria-label="查看 ${esc(label)}" title="查看大图">${src?'<img alt="">':'缺图'}</button><button type="button" data-remove-photo="${i}" aria-label="移除 ${esc(label)}" title="移除插图">×</button>`;
+    if(src){$('img',item).src=src;$('.gd-thumb',item).onclick=()=>zoom(src,label)}
+    else $('.gd-thumb',item).disabled=true;
+    $('[data-remove-photo]',item).onclick=()=>{
+     const now=refs(ta.value)[i];
+     if(now&&confirm('从正文移除这张插图？保存笔记后生效。'))replace(now.index,now.index+now[0].length,'')
+    };
+    $('.gd-thumbs',strip).appendChild(item)
+   }
+   $('small',strip).textContent=busy?'正在压缩图片…':list.length+' 张插图 · 约 '+Math.ceil(size/1024)+' KB 编码数据，占用本机存储'
+  }
+  async function insert(files){
+   if(busy)return notify('请等待图片处理完成',true);
+   const src=ta.value,pos=ta.selectionEnd,start=refs(src).length;
+   const active=()=>root.isConnected&&modal.open;
+   busy=true;submit.disabled=true;refresh();
+   try{
+    const lines=[];
+    for(const file of files){
+     if(!active())return;
+     const data=await gardenPhoto.encode(file);
+     if(!active())return;
+     if(ta.value!==src)return notify('正文有改动，图片未插入，请重新选择',true);
+     lines.push('![图片 '+(start+lines.length+1)+'](qhimg:'+attach(data)+')')
+    }
+    const text=(pos&&!src.slice(0,pos).endsWith('\n')?'\n':'')+lines.join('\n\n')+'\n';
+    if(src.length+text.length>ta.maxLength)return notify('正文空间不足，请精简后再插图',true);
+    replace(pos,pos,text);
+    notify('已插入 '+lines.length+' 张图片，保存笔记后生效')
+   }catch(e){if(active())notify(e.message||'图片处理失败，请换一张重试',true)}
+   finally{busy=false;if(active()){submit.disabled=false;refresh()}}
+  }
+  picker.onchange=()=>{const files=Array.from(picker.files||[]);picker.value='';if(files.length)insert(files)};
+  ta.addEventListener('paste',e=>{
+   const data=e.clipboardData;
+   if(!data)return;
+   const files=Array.from(data.files||[]).filter(f=>f.type.startsWith('image/'));
+   if(files.length){e.preventDefault();insert(files);return}
+   const text=data.getData('text/plain');
+   if(text.includes('](data:image/')){
+    e.preventDefault();
+    if(text.length>maxFile)return notify('粘贴内容过大，请分次插入',true);
+    replace(ta.selectionStart,ta.selectionEnd,unpack(text.replace(/\r\n?/g,'\n')))
+   }
+  });
+  root.addEventListener('dragover',e=>{
+   if(!Array.from(e.dataTransfer?.types||[]).includes('Files'))return;
+   e.preventDefault();e.dataTransfer.dropEffect='copy';root.classList.add('gd-drag')
+  });
+  root.addEventListener('dragleave',e=>{if(!root.contains(e.relatedTarget))root.classList.remove('gd-drag')});
+  root.addEventListener('drop',e=>{
+   root.classList.remove('gd-drag');
+   const files=Array.from(e.dataTransfer?.files||[]);
+   if(files.length){e.preventDefault();insert(files)}
+  });
+  return {refresh,unpack,maxFile,pick:()=>picker.click(),render:target=>mount(target,images),save(note){
+   assertC(!busy,'图片处理中，请稍后保存');
+   // 只有整个引用被移除才清理图片，防止修改说明时意外丢图。
+   const leftover=note.body.replace(reference,'');
+   assertC(!Object.keys(images).some(id=>leftover.includes(id))&&!leftover.includes('](qhimg:'),
+    '图片引用不完整。请检查方括号和图片编号，说明限单行 400 字以内，不能含半角方括号。');
+   const used={};
+   for(const m of refs(note.body))used[m[2]]=images[m[2]];
+   check(note,used)
+  }}
+ }
+ return {mount,editor,check,portable}
+})();
+
 // 数字花园的 Markdown 子集。源文只作为文本，标签、样式、链接均由渲染器构造。
 const gardenMD=(()=>{
  const emphasis={'**':'strong','__':'strong','*':'em','_':'em','==':'mark','~~':'del'};
@@ -16123,6 +16412,14 @@ const gardenMD=(()=>{
      out.push(wiki(w[1].trim(),w[2]?.trim()));last=special.lastIndex=wikiLink.lastIndex;continue
     }
     if(raw==='['||raw==='!['){
+     if(raw==='!['){
+      const pic=/^([^[\]\n]{0,400})\]\(qhimg:([0-9a-f]{12})\)/.exec(s.slice(last,last+430));
+      if(pic){
+       const alt=pic[1]||'图片';
+       out.push(plain?alt:`<button type="button" class="gd-pic" data-photo-id="${pic[2]}" title="查看大图"><img loading="lazy" alt="${esc(alt)}"></button>`);
+       last=special.lastIndex=last+pic[0].length;continue
+      }
+     }
      link.lastIndex=last;const l=link.exec(s);
      if(!l){out.push(raw);continue}
      const url=urlOf(l[2]),label=text(l[1].trim()||(raw==='!['?'图片链接':l[2]));
@@ -16273,7 +16570,8 @@ function mentionsOf(note){
 }
 function downloadMD(note){
  if(!note)return;
- const a=document.createElement('a'),url=URL.createObjectURL(new Blob([note.body],{type:'text/markdown;charset=utf-8'}));
+ const body=gardenPictures.portable(note);if(!body)return;
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));
  a.href=url;a.download=(note.title.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,100)||'数字花园')+'.md';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  notify('已请求下载 Markdown 正文')
@@ -16292,16 +16590,19 @@ function mdEditor(label,max,required){
     <span class="gd-divider"></span>
     ${tool('quote','引用',icon('lQuote'))}${tool('list','无序列表',icon('list'))}${tool('task','任务列表',icon('tickSquare'))}
     ${tool('code','代码','&lt;/&gt;')}${tool('link','链接',icon('lLink'))}
+    ${required?tool('image','插入图片','<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3" width="16" height="14" rx="2"/><circle cx="7" cy="8" r="1.4"/><path d="m3 15 4-4 3 3 4-5 4 5"/></svg>图片','gd-picture-tool'):''}
     ${tool('table','表格')}${tool('chart','插入图表','<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 16V8m6 8V3m6 13v-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>图表','gd-chart-tool')}
     ${tool('more','更多格式与帮助','•••','gd-more')}
    </div>
    <div id="gd-shelf" hidden></div><input id="gd-file" type="file" accept=".md,.markdown,text/markdown" hidden>
+   ${required?'<input id="gd-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>':''}
    <div class="gd-panes"><textarea id="gd-body" aria-label="${label} Markdown" maxlength="${max}" aria-required="${required}" spellcheck="false" rows="10" placeholder="写下你的想法，或用上方工具插入标题、高亮与图表…"></textarea>
    <div class="gd-prose" id="gd-preview" tabindex="0" role="region" aria-label="Markdown 预览"></div></div>
+   ${required?'<div id="gd-photos" hidden></div>':''}
    <div class="gd-status"><span id="gd-tip"></span><span id="gd-count"></span></div>
   </div></div>`
 }
-function setupEditor(value,id,note){
+function setupEditor(value,id,note,initialImages){
  modal.classList.add('gd-edit');
  const root=$('.gd-write',modal),ta=el('body'),preview=el('preview'),shelf=el('shelf'),level=el('level'),form=el('form');
  const desktop=matchMedia('(min-width:880px)'),resolve=linkResolver();
@@ -16316,7 +16617,7 @@ function setupEditor(value,id,note){
   chart:()=>`<div class="gd-options">${mini('bar','柱状图')}${mini('line','折线图')}${mini('pie','饼图')}${mini('flow','流程图')}</div><small>插入示例后，可在源码里修改标题、数值或连线。流程图支持 Mermaid 常用 TD 和 LR 写法。</small>`,
   link:()=>`<div class="gd-options">${mini('url','网页链接')}${mini('wiki','[[笔记链接]]')}<select aria-label="选择要链接的笔记" id="gd-wiki"><option value="">选择已有笔记</option>${C().notes.filter(t=>t.id!==id&&resolve(t.title)&&!/[\[\]|\n]/.test(t.title)).map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')}</select></div><small>保存后在详情中点击跳转。按唯一标题匹配，手动关联可在下方设置。</small>`,
   more:()=>`<div class="gd-options">${mini('ordered','有序列表')}${mini('block','代码块')}${mini('rule','分隔线')}${mini('callout','提示框')}${mini('file','插入 .md 文件')}</div>
-   <small>选中文字再点格式按钮，或直接写 **加粗**、==重点==、[[笔记名]]。Ctrl / ⌘ + B 加粗，I 斜体，S 保存。图表和颜色随源码保存，其他编辑器的显示效果可能不同。</small>`
+   <small>${note?'点「图片」选图，也可在正文粘贴或拖入。图片会压缩，GIF 仅保留首帧。方括号内可写图片说明。':''}选中文字再点格式按钮，或直接写 **加粗**、==重点==、[[笔记名]]。Ctrl / ⌘ + B 加粗，I 斜体，S 保存。图表和颜色随源码保存，其他编辑器的显示效果可能不同。</small>`
  };
  function showPanel(name=''){
   panel=name===panel?'':name;
@@ -16327,6 +16628,7 @@ function setupEditor(value,id,note){
   if(!root.isConnected||current==='edit')return;
   const top=preview.scrollTop;
   preview.innerHTML=ta.value.trim()?gardenMD.render(ta.value,resolve):'<p class="gd-no-text">写下正文后，在这里查看排版。</p>';
+  photos?.render(preview);
   for(const b of $$('.gmd-wiki',preview)){b.removeAttribute('data-c');b.disabled=true;b.title='保存后在详情中打开关联笔记'}
   preview.scrollTop=top
  }
@@ -16339,6 +16641,7 @@ function setupEditor(value,id,note){
  }
  function update(){
   $('.gd-status span:last-child',root).textContent=ta.value.length.toLocaleString('zh-CN')+' / '+ta.maxLength.toLocaleString('zh-CN');
+  photos?.refresh();
   clearTimeout(timer);
   if(current!=='edit')timer=setTimeout(renderPreview,110)
  }
@@ -16356,6 +16659,7 @@ function setupEditor(value,id,note){
  function format(cmd,arg){
   if(panels[cmd])return showPanel(cmd);
   showPanel();
+  if(cmd==='image')return photos?.pick();
   let a=ta.selectionStart,b=ta.selectionEnd;
   const src=ta.value,raw=src.slice(a,b);
   if(cmd==='file'){
@@ -16363,13 +16667,13 @@ function setupEditor(value,id,note){
    picker.onchange=async()=>{
     const file=picker.files?.[0];picker.value='';
     if(!file)return;
-    if(!/\.(md|markdown)$/i.test(file.name)||file.size>ta.maxLength*4+3)return notify('请选择符合正文长度限制的 Markdown 文件',true);
+    if(!/\.(md|markdown)$/i.test(file.name)||file.size>(photos?.maxFile||ta.maxLength*4+3))return notify('请选择符合正文长度限制的 Markdown 文件',true);
     try{
      const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()).replace(/\r\n?/g,'\n');
      if(!root.isConnected||!modal.open)return;
      if(ta.value!==src)return notify('正文有改动，请重新选择文件',true);
      if(!text.trim())return notify('文件没有正文',true);
-     const insert=(b?'\n\n':'')+text+(b<src.length?'\n\n':'');
+     const insert=(b?'\n\n':'')+(photos?photos.unpack(text):text)+(b<src.length?'\n\n':'');
      if(insert.length+src.length>ta.maxLength)return notify('插入后将超过字数限制，已保留当前内容',true);
      replace(b,b,insert);
      if(note&&!el('title').value.trim())el('title').value=file.name.replace(/\.[^.]+$/,'').slice(0,160);
@@ -16455,7 +16759,8 @@ function setupEditor(value,id,note){
  });
  watcher.observe(modal,{childList:true,attributes:true,attributeFilter:['open']});
  desktop.addListener(adjust);
- setMode(note&&desktop.matches?'split':'edit');update()
+ const photos=note?gardenPictures.editor({root,ta,form,initialImages,replace}):null;
+ setMode(note&&desktop.matches?'split':'edit');update();return photos
 }
  const blank=()=>({notes:[],topics:[],links:[],sources:[]});
  const types=['想法','概念','摘录','观察','问题','方法','干货','知识'],stages=['种子','生长中','常青'],sourceTypes=['书籍','文章','视频','课程','播客','访谈','其他'],topicStates=['活跃','归档'];
@@ -16475,9 +16780,10 @@ function setupEditor(value,id,note){
    if(url){let u;try{u=new URL(url)}catch{}assertC(u&&['http:','https:'].includes(u.protocol),'请填写以 https:// 或 http:// 开头的链接')}
    return x
   });
-  const notes=b.notes.map(({id,title,kind,stage,topic,source,cite,date,tags,body,next,updated})=>{
+  const notes=b.notes.map(({id,title,kind,stage,topic,source,cite,date,tags,body,next,updated,images})=>{
    const x={id,title,kind,stage,topic,source,cite,date,tags,body,next,updated};
    check(x,{title:160,cite:500,body:30000,next:1000},'title body');
+   gardenPictures.check(x,images);
    assertC(validDate(date)&&date<=today&&stages.includes(stage)&&types.includes(kind),'请核对笔记日期、类型与成熟度');
    assertC((topic===''||topicIds.has(topic))&&(source===''||sourceIds.has(source)),'未找到笔记对应的主题或来源');return x
   });
@@ -16607,7 +16913,8 @@ function setupEditor(value,id,note){
     <div class="l-head"><h3>相关笔记 · ${notes.length}</h3>${add('notes','link',x.id)}</div>
     <div>${notes.map(row).join('')||'<p class="gx-tip">暂时没有笔记。</p>'}</div>`
   }
-  openModal(labels[k]+'详情',`<div class="gx-detail"><div class="l-head"><h2>${esc(k==='links'?'两篇笔记的联系':x.title)}</h2>${tools(k,x.id)}</div>${body}</div>`,'wider gd-reading')
+  openModal(labels[k]+'详情',`<div class="gx-detail"><div class="l-head"><h2>${esc(k==='links'?'两篇笔记的联系':x.title)}</h2>${tools(k,x.id)}</div>${body}</div>`,'wider gd-reading');
+  if(k==='notes')gardenPictures.mount($('.gd-prose',modal),x.images)
  }
  function edit(k,old,seed=''){
   if(k==='links'&&C().notes.length<2){return openModal('再添加一篇笔记',empty('需要两篇不同的笔记','写下另一个想法后，再建立联系。',add('notes'),'lLink'))}
@@ -16636,6 +16943,7 @@ function setupEditor(value,id,note){
   else content=title+select('kind','来源类型',sourceTypes,x.kind,true)+input('author','作者或发布者',x.author)+input('url','资料链接',x.url,'url',false,true,1200,'https://')+input('date','收录日期',x.date,'date',true,true)+tags(x)+area('资料摘要与备注',6000);
   form((old?'编辑':'新建')+labels[k],content,()=>{
    const v={id:x.id||uid(),updated:stampC(),body:el('body').value};
+   if(n)photos.save(v);
    if(n&&!v.body.trim()){el('md-edit').click();return formError('请输入笔记正文',el('body'))}
    if(!l)Object.assign(v,{title:val('title'),tags:tagsC(val('tags'))});
    if(!t)v.date=val('date');
@@ -16663,7 +16971,7 @@ function setupEditor(value,id,note){
    if(count)return ask('移除双向关联？','将删除 '+count+' 条关联及说明，保留两端笔记。','确认并保存',save);
    save()
   });
-  setupEditor(x.body||'',x.id,n)
+  const photos=setupEditor(x.body||'',x.id,n,x.images)
  }
  function remove(k,x){
   const b=cloneC();b[k]=b[k].filter(r=>r.id!==x.id);
@@ -16680,7 +16988,7 @@ function setupEditor(value,id,note){
  function click(node){
   const {c,id}=node.dataset,[,action,k]=c.split('-'),x=k&&find(k,id);
   switch(action){
-   case 'mdcopy':return copyC(find('notes',id).body);
+   case 'mdcopy':return copyC(gardenPictures.portable(find('notes',id)));
    case 'mdfile':return downloadMD(find('notes',id));
    case 'add':return edit(k,null,id);
    case 'view':return detail(k,x);

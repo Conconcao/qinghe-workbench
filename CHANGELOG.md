@@ -2,6 +2,14 @@
 
 [打开工作台](https://conconcao.github.io/qinghe-workbench/) · [下载已发布版本](https://github.com/Conconcao/qinghe-workbench/releases) · [更新前备份](docs/guide.md#备份与恢复)
 
+## v1.5.0 · 2026-12-25
+
+[数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden)支持在笔记正文中插入图片。点「图片」可多选，也可以粘贴截图或拖入文件。点缩略图或预览图查看大图。
+
+工作台在本机压缩图片，GIF 只保留首帧。图片跟随笔记备份和同步，复制 Markdown 和导出 `.md` 也会带上图片。[查看格式、大小限制与操作方法](docs/guide.md#数字花园)
+
+使用 OneDrive 同步时，请先保存编辑，关闭旧页面，在电脑和手机分别联网刷新到 v1.5.0，再编辑带图笔记。旧版无法读取新插图。
+
 ## v1.4.1 · 2026-12-17
 
 [数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden)新增「干货」和「知识」两种笔记类型。新建和编辑时可以选择，在「全部笔记」和「待培育笔记」中可以按类型筛选。已有笔记的类型保持不变。

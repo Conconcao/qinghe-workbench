@@ -44,7 +44,7 @@
 | 个人成长 | [电子手账](https://conconcao.github.io/qinghe-workbench/#growth/journal) · [决策日志](https://conconcao.github.io/qinghe-workbench/#growth/decision) · [个人技能树](https://conconcao.github.io/qinghe-workbench/#growth/skills) · [读书笔记](https://conconcao.github.io/qinghe-workbench/#growth/reading) · [数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden) · [每周复盘](https://conconcao.github.io/qinghe-workbench/#growth/weekly) |
 | 兴趣娱乐 | [追剧清单](https://conconcao.github.io/qinghe-workbench/#fun/series) · [书影音收藏](https://conconcao.github.io/qinghe-workbench/#fun/media) · [旅行规划](https://conconcao.github.io/qinghe-workbench/#fun/travel) |
 
-在[数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden)中，可以用 Markdown 整理读书摘录、链接笔记和绘制图表。[查看格式与图表示例](docs/guide.md#数字花园)
+在[数字花园](https://conconcao.github.io/qinghe-workbench/#growth/garden)中，可以用 Markdown 整理读书摘录、插入图片、链接笔记和绘制图表。[查看插图方法与格式示例](docs/guide.md#数字花园)
 
 文案和大纲由本地规则与模板组合，可自行修改和复制。工作台不会自动发布内容。
 
